@@ -3,18 +3,26 @@ import { mountField } from './field.js';
 import { icon } from './icons.js';
 import { toolsPage, bindTools } from './guide.js';
 
-import {phases,scenario,preview,companion,creditLine,rights} from './showcase.js';
+import {creditLine,rights} from './showcase.js';
+import {phases,scenario,preview,readPreview,validClock,suggestedTime,timeline,mountSearch,tripTime} from './travel.js';
+import {mountCompanion,displaySettings} from './companion.js';
+import {mountInstall,shareURL} from './install.js';
+import {mountAudit} from './audit.js';
 const main = document.querySelector('main');
 const nav = document.querySelector('nav');
 const header = document.querySelector('header');
 const key = 'tripweave:' + new URL('.',location.href).pathname + ':language';
 let lang = navigator.language.startsWith('zh') ? 'zh-TW' : 'en';
 try { if(['en','zh-TW'].includes(localStorage.getItem(key))) lang = localStorage.getItem(key); } catch { /* session only */ }
-let edition=false, phase='before';
+const params = new URL(location.href).searchParams;
+if(['zh-TW','en'].includes(params.get('lang'))) lang=params.get('lang');
+let edition=false, phase='before', selected=6, demoTime='', clock='';
+let savedPreview={};
 const phaseKey=key+':phase';
 try {
   const saved=sessionStorage.getItem(phaseKey);
-  if(phases.includes(saved)) phase=saved;
+  if(phases.includes(saved)) savedPreview={phase:saved};
+  else if(saved) savedPreview=JSON.parse(saved) || {};
 } catch { /* no session storage */ }
 let trip, t, state, day, stop, view, installPrompt, offline = 'waiting';
 const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
@@ -39,7 +47,11 @@ function connection() {
     element.hidden = navigator.onLine;
   }
 }
-async function verifyOffline() {
+let auditFailed=false, verification=0;
+async function verifyOffline(verified) {
+  const id=++verification;
+  if(typeof verified==='boolean') auditFailed=!verified;
+  if(auditFailed){offline='failed';connection();return;}
   let timer;
   try {
     const registration = await navigator.serviceWorker.getRegistration();
@@ -51,8 +63,8 @@ async function verifyOffline() {
       registration.active.postMessage('tripweave:verify',[port2]);
     });
     port1.close();
-    offline=complete?'ready':'failed';
-  } catch { offline='failed'; }
+    if(id===verification) offline=complete?'ready':'failed';
+  } catch { if(id===verification)offline='failed'; }
   finally { clearTimeout(timer); connection(); }
 }
 async function register() {
@@ -79,20 +91,25 @@ async function register() {
   connection();
 }
 function home() {
+  const dynamic = edition && phase!=='before';
+  const focus = trip.days[state.index];
+  const cover = dynamic ? focus.stops[0].image : trip.cover;
+  const title = dynamic ? (state.active ? localized(focus.city) : t('Looking back','回望旅程')) : localized(trip.title);
+  const subtitle = dynamic ? (state.active ? localized(focus.title) : t('From the first walk to the last riverside stop.','從第一天的散步，到最後一次去河邊。')) : localized(trip.subtitle);
   const last = trip.days.length-1;
   const count = trip.days.length;
   const status = edition && phase==='before' ? t('5 days to go · Preview','模擬 · 還有 5 天出發') : state.active ? t('Today · ','今天 · ')+dayTitle(state.index) : state.offset < 0 ?
     t(Math.abs(state.offset)+' day'+(state.offset === -1 ? '' : 's')+' to go','還有 '+Math.abs(state.offset)+' 天出發') : t('Trip complete','旅程已結束');
   return `<div class="hero">
-    <img alt="" src="${trip.cover}">
+    <img alt="" src="${cover}">
     <span class="stamp">${icon('day')}${status}</span>
     <div class="intro">
       <div class="eyebrow">${localized(trip.country)} &nbsp; / &nbsp; ${t(count+' day'+(count===1?'':'s'),count+' 天')}</div>
-      <h1>${localized(trip.title)}</h1>
-      <p>${localized(trip.subtitle)}</p>
+      <h1>${title}</h1>
+      <p>${subtitle}</p>
       <div class="dates">${edition?t('Sample dates · ','示範日期 · '):''}${date(0,{year:'numeric'})}${last ? ' — '+date(last,{year:'numeric'}) : ''}</div>
     </div></div>
-    ${edition ? preview({trip,t,phase,state}) : ''}
+    ${edition ? preview({trip,t,phase,state,clock}) : timeline({trip,t,state,clock})}
     <div class="sectionhead"><h2>${t('Day by day','每日行程')}</h2><a href="#/offline" data-cache></a></div>
     <div class="days">${trip.days.map((d,i)=>`<a class="tile${edition && state.offset===i?' current':''}" href="${path('day',i)}">
       <img src="${d.stops[0].image}" alt="" loading="lazy">
@@ -115,6 +132,7 @@ function switcher() {
 }
 function schedule() {
   return `${switcher()}${edition?banner(trip.days[day].stops[0].image):''}<div class="duo">${link('map',t('Route map','路線地圖'),'map')}${link('weather',t('Weather','天氣'),'sun','action light')}</div>
+  ${state.active && state.index===day ? `<div class="tw-today"><small>${edition?t('Simulated time','模擬時間'):t('Local time','當地時間')} · ${clock}</small>${timeline({trip,t,state,clock})}</div>`:''}
   <div class="timeline">${trip.days[day].stops.map((s,i)=>`<a class="stop" href="${path('place',day,i)}"><time>${s.time}</time>
     <div>${edition?'':`<img src="${s.image}" alt="">`}<h3>${localized(s.title)}${icon('chevron')}</h3></div></a>`).join('')}</div>
     ${link('journal',t('Write in your journal','記下今天的旅行'),'note','row')}`;
@@ -129,37 +147,62 @@ function detail() {
     ${link('journal',t('Add a note','寫筆記'),'note','action light')}</div>`;
 }
 const primary = ['home','day','map','journal','more'];
-const secondary = ['guide','install','offline','customize','changes','privacy','about'];
-function render() {
+const secondary = ['search','guide','install','offline','customize','changes','privacy','about'];
+const positions=new Map();
+let lastRoute='', returnTo='', current;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function rememberScenario() {
+  try {sessionStorage.setItem(phaseKey,JSON.stringify({phase,day:selected,clock:demoTime}));} catch { /* optional */ }
+}
+async function askInstall(){
+  const event=installPrompt;
+  installPrompt=null;
+  if(!event)return 'dismissed';
+  await event.prompt();
+  return (await event.userChoice).outcome;
+}
+function openCamera(){
+  if(view!=='journal'){
+    history.pushState(null,'',path('journal'));
+    render();
+  }
+  main.querySelector('[data-camera]')?.click();
+}
+function render(keep=false) {
   if(!trip) return;
   t = translator(lang);
-  state = edition ? scenario(trip,phase) : timing(trip);
+  state = edition ? scenario(trip,phase,selected) : timing(trip);
+  clock=edition?(demoTime||suggestedTime(trip.days[state.index].stops)):tripTime(trip.timeZone);
   const [section,a,b] = location.hash.replace(/^#\//,'').split('/');
   view = [...primary,...secondary,'weather','place'].includes(section) ? section : !edition && state.active?'day':'home';
   if(edition && section==='credits') view='credits';
   if(edition && view==='customize') view='more';
   day = ['day','map','weather','journal','place'].includes(view) && /^\d+$/.test(a) && +a<trip.days.length ? +a : (edition || state.active) ? state.index : 0;
   stop = /^\d+$/.test(b) && +b<trip.days[day].stops.length ? +b : 0;
-  const names = { home:t('Overview','總覽'),day:t('Itinerary','行程'),map:t('Map','地圖'),journal:t('Journal','筆記'),more:t('More','更多'),
+  const route=path(view,day,stop);
+  if(lastRoute)positions.set(lastRoute,window.scrollY||0);
+  if(lastRoute==='#/search' && ['day','place'].includes(view)) returnTo=route;
+  else if(lastRoute!==route) returnTo='';
+  const y=(keep===true || route!==lastRoute) ? positions.get(route)||0 : 0;
+  lastRoute=route;
+  const names = { search:t('Search','搜尋'),home:t('Overview','總覽'),day:t('Itinerary','行程'),map:t('Map','地圖'),journal:t('Journal','筆記'),more:t('More','更多'),
     weather:t('Weather','天氣'),place:localized(trip.days[day].stops[stop].title),guide:t('Field guide','使用指南'),
     install:t('Install the app','安裝 App'),offline:t('Offline access','離線使用'),customize:t('Make it yours','自訂旅程'),
     changes:t('What’s new','版本紀錄'),privacy:t('Privacy','隱私權'),about:t('About','關於'),credits:t('Credits','影像出處') };
   document.documentElement.lang = lang;
   document.title = (view==='place' ? t(trip.days[day].stops[stop].title) : names[view])+' · '+trip.brand;
   header.innerHTML = `<a href="#/home" class="brand"><img src="${trip.logo}" alt="">${esc(trip.brand)}</a><span data-network hidden></span>
+    <a class="tw-find-link" href="#/search" aria-label="${names.search}">${icon('search')}<span>${names.search}</span></a>
     <button type="button" class="language" data-lang>${icon('globe')}${t('繁中','EN')}</button>`;
-  if(edition){
-    header.insertAdjacentHTML('beforeend',companion({trip,t,day,view,phase}));
-    const dialog=header.querySelector('dialog');
-    header.querySelector('[data-buddy]').onclick=()=>dialog.showModal();
-    dialog.onclick=e=>{if(e.target===dialog || e.target.closest('[data-close],a'))dialog.close();};
-  }
   const active = (view==='credits'||secondary.includes(view))?'more':['weather','place'].includes(view)?'day':view;
   nav.setAttribute('aria-label',t('Main','主要選單'));
   nav.innerHTML = primary.map(n=>`<a href="${path(n)}" ${n===active?'aria-current="page"':''}>${icon(n==='journal'?'note':n)}${names[n]}</a>`).join('');
-  const ctx={edition,view,trip,day,lang,t,esc,icon,go,link,names,heading,installed,prompt:installPrompt};
+  const ctx={edition,view,trip,day,lang,t,esc,icon,go,link,names,heading,installed,prompt:installPrompt,
+    state,stop,phase,clock,openCamera,askInstall,verifyOffline};
+  current=ctx;
   if(view==='credits') main.innerHTML=rights(ctx);
   else if(view==='home') main.innerHTML=home();
+  else if(view==='search') mountSearch(main,ctx);
   else if(view==='day') main.innerHTML=schedule();
   else if(view==='place') main.innerHTML=detail();
   else if(['map','weather','journal'].includes(view)){
@@ -167,44 +210,87 @@ function render() {
     mountField(document.querySelector('#field'),ctx);
   } else {
     main.innerHTML=toolsPage(ctx);
+    if(view==='more')main.querySelector('#display-settings').innerHTML=displaySettings(ctx);
+    if(view==='offline')mountAudit(ctx);
     bindTools(ctx);
+  }
+  if(returnTo===route)main.insertAdjacentHTML('afterbegin',`<a class="return" href="#/search">${icon('back')}${t('Search results','返回搜尋結果')}</a>`);
+  if(['day','place','map'].includes(view)){
+    main.insertAdjacentHTML('beforeend',`<div class="tw-share"><button class="under" data-public-link>${icon('share')}${t('Copy link to this page','複製這一頁的連結')}</button><output role="status"></output></div>`);
+    const button=main.querySelector('[data-public-link]');
+    button.onclick=async()=>{
+      const url=shareURL(ctx), message=button.nextElementSibling;
+      try{await navigator.clipboard.writeText(url);message.textContent=ctx.t('Link copied','已複製連結');}
+      catch{message.textContent=url;}
+    };
   }
   connection();
   main.focus({preventScroll:true});
-  window.scrollTo(0,0);
+  ctx.showBuddy=mountCompanion(ctx);
+  window.scrollTo(0,y);
+  mountInstall(ctx);
 }
 window.addEventListener('online',connection);
 window.addEventListener('offline',()=>{connection(); verifyOffline();});
-window.addEventListener('hashchange',render);
+window.addEventListener('hashchange',()=>render());
 window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault(); installPrompt=e;
-  if(view==='install') render();
+  if(current){current.prompt=e;mountInstall(current);}
 });
 window.addEventListener('appinstalled',()=>{
   installPrompt=null;
-  if(view==='install') document.querySelector('[data-install-message]').textContent=t('Installed','已安裝');
+  if(current)current.prompt=null;
 });
 document.addEventListener('click',event=>{
   const el=event.target.closest('button');
   if(!el) return;
   if(edition && phases.includes(el.dataset.phase)) {
     phase=el.dataset.phase;
-    try {sessionStorage.setItem(phaseKey,phase);}catch{ /* optional */ }
-    render();
+    rememberScenario();
+    render(true);
     main.querySelector('[data-phase][aria-pressed=true]').focus({preventScroll:true});
   }
   if(el.hasAttribute('data-lang')){
     lang=lang==='en'?'zh-TW':'en';
     try { localStorage.setItem(key,lang); } catch { /* restricted browser */ }
-    render();
+    render(true);
   }
   if(el.dataset.step) go(view,day+Number(el.dataset.step));
-  if(el.hasAttribute('data-install')) installPrompt=null;
+
 });
-main.addEventListener('change',e=>{ if(e.target.id==='day') go(view,Number(e.target.value)); });
+main.addEventListener('change',e=>{
+  const input=e.target;
+  if(input.id==='day') go(view,Number(input.value));
+  if(!edition)return;
+  if(input.matches('[data-preview-day]')){
+    selected=Number(input.value);
+    demoTime='';
+    rememberScenario();
+    render(true);
+    main.querySelector('[data-preview-day]').focus({preventScroll:true});
+  }else if(input.matches('[data-preview-time]')){
+    if(!validClock(input.value)){input.value=clock;return;}
+    demoTime=clock=input.value;
+    rememberScenario();
+    main.querySelector('[data-now]').outerHTML=timeline({trip,t,clock,state});
+  }
+});
+// Only update the live journey's clock. Never reset an editor or dialog.
+function refreshClock(){
+  if(!trip || edition || document.hidden || !['home','day'].includes(view) || document.querySelector('dialog[open]'))return;
+  if(localDate(trip.timeZone)!==state.today){render();return;}
+  const now=tripTime(trip.timeZone);
+  if(now!==clock && main.querySelector('[data-now]')){
+    clock=now;
+    const stamp=main.querySelector('.tw-today>small');
+    if(stamp)stamp.textContent=t('Local time','當地時間')+' · '+clock;
+    main.querySelector('[data-now]').outerHTML=timeline({trip,state,t,clock});
+  }
+}
+window.setInterval(refreshClock,15000);
 document.addEventListener('visibilitychange',()=>{
   if(trip && !document.hidden) {
-    if(!edition && (!location.hash || view==='home' || view==='day') && localDate(trip.timeZone)!==state.today) render();
+    refreshClock();
     if(offline==='ready') verifyOffline();
   }
 });
@@ -213,7 +299,15 @@ async function start() {
   if(!res.ok) throw new Error('Trip not found');
   trip=validateTrip(await res.json());
   edition=trip.edition==='showcase' && Array.isArray(trip.credits) && trip.credits.length===trip.days.length;
-  if(edition) document.body.classList.add('showcase');
+  if(edition){
+    document.body.classList.add('showcase');
+    ({phase,index:selected,clock:demoTime}=readPreview(params,trip,savedPreview));
+    rememberScenario();
+  }
+  // Apply shared parameters on entry only. An old link must not undo later choices.
+  const url=new URL(location.href);
+  for(const k of ['lang','demo','day'])url.searchParams.delete(k);
+  if(url.href!==location.href)try{history.replaceState(history.state,'',url.href);}catch{ /* optional */ }
   for(const [property,value] of Object.entries(trip.theme)) {
     if(['primary','accent'].includes(property)) document.documentElement.style.setProperty('--'+property,value);
   }

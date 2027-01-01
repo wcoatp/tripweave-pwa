@@ -1,5 +1,6 @@
 // A single stroke grid for navigation and actions.
 const shapes = {
+  search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0ZM16 15.5 22 22',
   map: 'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15m6-12v15',
   pin: 'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1114 0M15 10a3 3 0 11-6 0 3 3 0 016 0',
   locate: 'M20 12a8 8 0 11-16 0 8 8 0 0116 0M12 2v5m0 10v5M2 12h5m10 0h5M11 12h2',
