@@ -36,6 +36,13 @@ async function ready(page, base, lang) {
 }
 
 async function layout(page, width) {
+  // A phase change replaces the day cards. The browser may still be choosing a
+  // source for a lazy image, so decode only after the new frame has loaded.
+  await page.waitForFunction(() => Array.from(document.images).every(img => {
+    const r=img.getBoundingClientRect()
+    return !r.width || !r.height || r.top >= innerHeight || r.bottom <= 0 ||
+      (img.complete && img.currentSrc && img.naturalWidth > 0)
+  }))
   const result = await page.evaluate(async () => {
     await document.fonts.ready
     const inView = el => {
@@ -103,6 +110,15 @@ async function run(lang, width) {
   await ready(page, europe, lang)
   await page.locator('.hero').waitFor()
   assert.equal(await page.locator('.tile').count(), 14)
+  // Check the entire image list, including the cards below the fold.
+  await page.evaluate(async () => {
+    const urls = new Set(Array.from(document.images, img => img.src))
+    await Promise.all(Array.from(urls, async src => {
+      const probe = new Image()
+      probe.src = src
+      try { await probe.decode() } catch { throw Error('Could not decode ' + src) }
+    }))
+  })
   await capture('home')
   for (const phase of ['during', 'after', 'before']) {
     const selector = '[data-phase="' + phase + '"]'
