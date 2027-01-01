@@ -6,7 +6,9 @@ import { validateTrip } from '../src/core.js'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const src = join(root, 'src')
-const dist = join(root, 'dist')
+const showcase = process.argv.includes('--showcase')
+const dist = showcase ? join(root,'dist','central-europe') : join(root,'dist')
+const exhibition = join(root,'.artifacts','edition')
 const files = new Map()
 
 function readFile(path) {
@@ -32,6 +34,27 @@ for (const name of ['index.html', 'app.js', 'core.js', 'trip.json', 'sw.js',
                     'assets/icon-192.png', 'assets/icon-512.png']) {
   if (!files.get(name)?.length) throw new Error('Missing required file: src/' + name)
 }
+if(showcase) {
+  const trip = JSON.parse(readFile(join(exhibition,'trip.json')))
+  const credits = JSON.parse(readFile(join(exhibition,'credits.json')))
+  validateTrip(trip)
+  if (trip.id !== 'rivers-and-rail' || trip.days.length !== 14 || trip.weather !== false ||
+      trip.assistant?.image !== 'assets/guide.png' || credits.length !== 14 ||
+      new Set(credits.map(c=>c.file)).size !== 14) throw Error('Invalid showcase')
+  for(const [i,c] of credits.entries()) {
+    const image = 'assets/' + c.file
+    if(!/^[a-z]+\.jpg$/.test(c.file) || !c.author || !c.title || !c.license ||
+       !c.url.startsWith('https://commons.wikimedia.org/wiki/File:') ||
+       !c.licenseUrl.startsWith('https://creativecommons.org/') ||
+       trip.days[i].stops.some(stop=>stop.image !== image)) throw Error('Credit mismatch for day '+(i+1))
+    files.set(image,readFile(join(exhibition,image)))
+  }
+  files.set('assets/guide.png',readFile(join(exhibition,'assets','guide.png')))
+  files.set('trip.json',Buffer.from(JSON.stringify({...trip,credits,edition:'showcase'})))
+  files.set('index.html', Buffer.from(files.get('index.html').toString()
+    .replace('<title>TripWeave</title>', '<title>TripWeave · Central Europe · 中歐，沿水而行</title>')
+    .replace('#195749',trip.theme.primary)))
+}
 const trip = JSON.parse(files.get('trip.json'))
 validateTrip(trip)
 const images = [trip.logo, trip.cover, ...trip.days.flatMap(day => day.stops.map(s => s.image))]
@@ -41,7 +64,7 @@ for (const image of new Set(images)) {
 }
 // Do not distribute unreferenced photos, editing drafts or exported credentials.
 const allowed = new Set(['trip.json','index.html','app.js','sw.js','core.js','guide.js','field.js',
-  'ui.css','field.css','icons.js','assets/icon-192.png','assets/icon-512.png', ...images])
+  'ui.css','field.css','showcase.js','showcase.css','icons.js','assets/icon-192.png','assets/icon-512.png', ...images])
 for (const name of files.keys()) {
   if (allowed.has(name)) continue
   if (name.startsWith('assets/') && /\.(svg|webp|png|jpg)$/i.test(name)) files.delete(name)
@@ -50,7 +73,7 @@ for (const name of files.keys()) {
 const brand = typeof trip.brand === 'string' && trip.brand.trim() || 'TripWeave'
 const manifest = {
   id: './', start_url: './', scope: './', display: 'standalone',
-  name: brand, short_name: brand, background_color: '#ffffff',
+  name: showcase ? 'TripWeave · Central Europe' : brand, short_name: showcase ? 'Central Europe' : brand, background_color: '#ffffff',
   theme_color: trip.theme.primary,
   icons: [192, 512].map(size => ({
     src: './assets/icon-' + size + '.png',
@@ -62,6 +85,9 @@ for (const name of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
   files.set(name, readFile(join(root, name)))
 }
 
+if(showcase) {
+  files.set('THIRD_PARTY_NOTICES.md',Buffer.concat([readFile(join(exhibition,'RIGHTS.md')),Buffer.from('\n'),files.get('THIRD_PARTY_NOTICES.md')]))
+}
 // Hash all resources, including the worker implementation. Moving this build to a
 // different host or subdirectory does not change its bytes or its offline URLs.
 const names = [...files.keys()].sort()
