@@ -1,5 +1,18 @@
 # Changelog · 版本紀錄
 
+## [1.2.0](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.2.0)
+
+### Smart Travel Companion · 智慧旅行小幫手
+
+- Reach six travel shortcuts and return to the top with floating controls. Choose a theme, larger text, high contrast and reduced motion. The showcase adds four Xiaoli poses.
+- Open a shared stop from LINE, continue the illustrated guide in Safari or Chrome and manage reminders in that browser. The shared link keeps its destination and language.
+- Preview any of 14 days and adjust local time for the next stop. Find places offline by day, date or local name. Return to the previous reading position.
+- Verify stored files and image decoding. Repair only damaged items. Upgrades check file integrity before activating the new version.
+
+小栗新增四種姿勢與浮動工具，另有回頂、大字、深色、高對比及減少動態選項。LINE 七步安裝圖解保留景點與語言，可自訂提醒。模擬日期與時間可自由調整，也能離線搜尋、返回閱讀位置，或逐檔檢查與修復離線指南。
+
+Both URLs and journal identifiers stay the same. 兩版原網址及筆記識別碼不變。 [Upgrade guide · 更新說明](docs/VERSIONS.md) · [Screens and walkthroughs · 截圖與動畫](docs/SCREENSHOTS.md)
+
 ## [1.1.0](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.1.0)
 
 ### Central Europe showcase · 中歐旗艦展示

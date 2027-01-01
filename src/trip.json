@@ -16,7 +16,7 @@
   },
   "days": [
     {
-      "city": {"en":"Lisbon","zh-TW":"里斯本"},
+      "localName": "Lisboa", "city": {"en":"Lisbon","zh-TW":"里斯本"},
       "title": {"en":"Hills above the Tagus","zh-TW":"在山城看見塔霍河"},
       "stops": [
         {
@@ -26,7 +26,7 @@
         },
         {
           "time":"11:30","lat":38.7118,"lng":-9.1301,"image":"assets/tiles.svg",
-          "title":{"en":"Santa Luzia lookout","zh-TW":"聖露西亞觀景台"},
+          "localName":"Miradouro de Santa Luzia", "title":{"en":"Santa Luzia lookout","zh-TW":"聖露西亞觀景台"},
           "text":{"en":"Rest beneath the pergola and look for the changing blues in the tiles and the river beyond. Save a photograph with your journal entry while the morning light is soft.","zh-TW":"在花架下歇腳，看看近處的藍瓷磚，再望向遠方河面，比較兩種藍。趁上午光線柔和，拍一張照片留在筆記裡。"}
         },
         {
@@ -52,7 +52,7 @@
         },
         {
           "time":"14:30","lat":38.7876,"lng":-9.3905,"image":"assets/sintra.svg",
-          "title":{"en":"Pena Palace","zh-TW":"佩納宮"},
+          "localName":"Palácio da Pena", "title":{"en":"Pena Palace","zh-TW":"佩納宮"},
           "text":{"en":"Look back as you climb. The palace changes shape at every bend, its red and yellow walls slipping in and out of the treetops. Check admission arrangements before the day trip.","zh-TW":"往上走時偶爾回頭，紅黃相間的宮牆會從樹梢間忽隱忽現。出發前先確認入場時段，再安排山上的散步時間。"}
         }
       ]
@@ -63,7 +63,7 @@
       "stops":[
         {
           "time":"12:00","lat":41.1456,"lng":-8.6109,"image":"assets/tiles.svg",
-          "title":{"en":"São Bento station","zh-TW":"聖本篤車站"},
+          "localName":"Estação de São Bento", "title":{"en":"São Bento station","zh-TW":"聖本篤車站"},
           "text":{"en":"Even if you arrive at another station, make a stop here. Start at one end of the tiled hall and read the scenes slowly as you walk.","zh-TW":"即使搭到別的車站，也值得繞來這裡。從大廳一端開始，沿著藍白瓷磚牆，像翻故事書一樣慢慢看。"}
         },
         {
@@ -73,7 +73,7 @@
         },
         {
           "time":"18:00","lat":41.1399,"lng":-8.6095,"image":"assets/porto.svg",
-          "title":{"en":"Dom Luís I Bridge","zh-TW":"路易一世大橋"},
+          "localName":"Ponte Luís I", "title":{"en":"Dom Luís I Bridge","zh-TW":"路易一世大橋"},
           "text":{"en":"End the trip beside the bridge. Wait for the evening light to catch the ironwork, then turn around for one last view of the city.","zh-TW":"把旅程的終點留在橋邊。等傍晚的光爬上鋼架，再回頭，把整座山城收進最後一張照片。"}
         }
       ]

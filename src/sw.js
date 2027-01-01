@@ -1,4 +1,4 @@
-// scripts/build.mjs injects REVISION and ASSETS. Use the registration scope so
+// The build injects REVISION, ASSETS and INTEGRITY. Use the registration scope so
 // two trips on the same host never evict one another's offline guides.
 const scope = self.registration.scope
 const prefix = 'tripweave:' + scope + '|'
@@ -7,9 +7,9 @@ const urls = new Set(ASSETS.map(path => new URL(path, scope).href))
 const home = new URL('index.html', scope).href
 
 self.addEventListener('install', event => {
-  // addAll is atomic. A failed update leaves the previous worker in charge.
-  const requests = [...urls].map(url => new Request(url, {
-    cache: 'reload', mode: 'same-origin', redirect: 'error'
+  // Keep addAll atomic and reject mixed-version bytes during rollout.
+  const requests = ASSETS.map(name => new Request(new URL(name, scope), {
+    cache: 'reload', mode: 'same-origin', redirect: 'error', integrity: INTEGRITY[name]
   }))
   event.waitUntil(caches.open(current).then(cache => cache.addAll(requests)))
 })
@@ -33,6 +33,8 @@ self.addEventListener('fetch', event => {
   if (request.mode === 'navigate') url.search = ''
   const key = url.href === scope ? home : url.href
   if (!urls.has(key)) return
+  // A user-requested repair must bypass the exact stale entry it is fixing.
+  if (request.headers.get('X-TripWeave-Repair') === REVISION) return
   event.respondWith((async () => {
     const response = await caches.match(key, { cacheName: current })
     return response || fetch(request)
@@ -41,6 +43,10 @@ self.addEventListener('fetch', event => {
 
 // A registration alone does not prove a guide is still available on disk.
 self.addEventListener('message', event => {
+  if (event.data === 'tripweave:audit' && event.ports[0]) {
+    event.ports[0].postMessage({ revision: REVISION, integrity: INTEGRITY })
+    return
+  }
   if (event.data !== 'tripweave:verify' || !event.ports[0]) return
   event.waitUntil((async () => {
     try {

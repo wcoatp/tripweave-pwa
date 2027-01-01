@@ -10,11 +10,11 @@ MIT 涵蓋預設分支的 TripWeave 程式、文件文字、原創向量插畫�
 
 A separate branch serves the [showcase](https://wcoatp.github.io/tripweave-pwa/central-europe/) and its screenshots. The READMEs link to those images. The showcase assets are excluded from the default branch and deployment ZIP.
 
-Xiaoli (小栗) and the new travel stories are reserved for reading and viewing in the showcase, including offline. The character artwork, editorial text and their appearances in screenshots are excluded from the MIT grant. The small character image is for display. Original artwork files and earlier article manuscripts are not distributed. Each photograph retains its own terms.
+Xiaoli (小栗) and the new travel stories are reserved for reading and viewing in the showcase, including offline. The character artwork, editorial text and their appearances in screenshots are excluded from the MIT grant. The two display files, `guide.png` and `poses.png`, show four poses. They and the linked walkthroughs are reserved for the official showcase. Original artwork files and earlier article manuscripts are not distributed. Each photograph retains its own terms.
 
 [中歐展示](https://wcoatp.github.io/tripweave-pwa/central-europe/)與畫面截圖由獨立分支提供。中英文首頁以外部連結呈現截圖，預設分支和部署 ZIP 均未收錄這些展示素材。
 
-小栗形象與本次新寫的旅行短文保留權利，供展示站線上及離線閱覽。角色、文章及截圖中呈現的這些內容均不適用 MIT 授權。網站只使用小栗的展示小圖，未提供角色原始設計檔及原創文章母稿。各張照片保留個別授權條件。
+小栗形象與本次新寫的旅行短文保留權利，供展示站線上及離線閱覽。角色、文章及截圖中呈現的這些內容均不適用 MIT 授權。展示站使用兩張小栗小圖（`guide.png`、`poses.png`）呈現四種姿勢。小圖與示範動畫中的角色、短文均保留權利，未提供角色原始設計檔及原創文章母稿。各張照片保留個別授權條件。
 
 ### Photographs in linked screenshots · 截圖攝影出處
 

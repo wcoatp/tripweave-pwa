@@ -1,7 +1,7 @@
 name: Publish TripWeave
 on:
   push:
-    branches: ['feature/v1.1.0']
+    branches: ['feature/v1.2.0']
     tags: ['v*']
   release:
     types: [published]
@@ -10,7 +10,7 @@ on:
       tag:
         description: Stable release tag
         required: true
-        default: v1.1.0
+        default: v1.2.0
         type: string
       new_tag:
         description: Create this release at the selected main commit after verification
@@ -38,7 +38,7 @@ jobs:
       - id: validate
         name: Select a stable version or verify the feature branch
         env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name || (github.ref_type == 'branch' && 'v1.1.0') || github.ref_name }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name || (github.ref_type == 'branch' && 'v1.2.0') || github.ref_name }}
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
@@ -66,29 +66,66 @@ jobs:
           if-no-files-found: error
       # The open-source ZIP is sealed before adding the separately licensed exhibition.
       - name: Fetch only the reviewed display assets
-        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.1.0'
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.2.0'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: refs/heads/display-v1.1.0
+          ref: 7a67b68706e99c0b60d886dbb11c5cae0c759b89 # display-v1.2.0
           path: .artifacts/catalog
           sparse-checkout: display
           persist-credentials: false
+      - name: Check out the previous public version for upgrade testing
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.2.0'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 80025b8992e232d168d5cd4e290850ba88003170 # v1.1.0
+          path: .artifacts/baseline
+          persist-credentials: false
+      - name: Fetch the original v1.1.0 display for the isolated upgrade profile
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.2.0'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 668783eb634abb841cdf14de5ee796be2a250865
+          path: .artifacts/old-display
+          sparse-checkout: display
+          persist-credentials: false
       - name: Verify licensed files, exercise both offline guides and capture screens
-        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.1.0'
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.2.0'
         run: |
           set -euo pipefail
           (cd .artifacts/catalog/display && sha256sum --strict -c ../../../scripts/display.sha256)
           mkdir -p .artifacts/edition/assets
           cd .artifacts/catalog/display
           cp trip.json credits.json RIGHTS.md ../../edition/
-          cp *.jpg guide.png ../../edition/assets/
+          cp *.jpg guide.png poses.png ../../edition/assets/
           cd ../../..
           node scripts/build.mjs --showcase
+          (
+            cd .artifacts/baseline
+            mkdir -p .artifacts/edition/assets
+            (cd ../old-display/display && sha256sum --strict -c ../../baseline/scripts/display.sha256)
+            cp ../old-display/display/{trip.json,credits.json,RIGHTS.md} .artifacts/edition/
+            cp ../old-display/display/{*.jpg,guide.png} .artifacts/edition/assets/
+            node scripts/build.mjs
+            node scripts/build.mjs --showcase
+          )
           sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk ffmpeg
           npm install --no-save --package-lock=false --ignore-scripts playwright@1.60.0
           ./node_modules/.bin/playwright install chromium --only-shell
           node scripts/check-showcase.mjs
+          node scripts/check-upgrade.mjs
+          # Animate only real app captures. These files are outside the MIT archive.
+          for lang in en zh-TW; do
+            i=0
+            for scene in home helper during day map search story reading; do
+              cp ".artifacts/screens/$lang-$scene.png" ".artifacts/frame-$i.png"
+              i=$((i+1))
+            done
+            ffmpeg -loglevel error -framerate 2/3 -i '.artifacts/frame-%d.png' -filter_complex \
+              'scale=351:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer' \
+              -loop 0 ".artifacts/screens/$lang-tour.gif"
+          done
+          test "$(find .artifacts/screens -name '*.png' | wc -l)" -eq 24
           cp -R .artifacts/screens dist/central-europe/screens
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

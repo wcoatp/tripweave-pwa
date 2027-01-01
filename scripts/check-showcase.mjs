@@ -55,12 +55,126 @@ async function layout(page, width) {
       const box = a.getBoundingClientRect()
       return inView(a) && box.left >= -1 && box.right <= innerWidth + 1 && box.bottom <= innerHeight + 1
     })
-    return { fits, width: innerWidth, content: document.documentElement.scrollWidth }
+    const bar = document.querySelector('nav').getBoundingClientRect()
+    const clear = [...document.querySelectorAll('#trip-shortcuts > button:not([hidden])')].every(button => {
+      const r = button.getBoundingClientRect()
+      const outsideContent = innerWidth >= 920 || (r.top >= bar.top - 1 && r.bottom <= bar.bottom + 1)
+      return outsideContent && r.left >= 0 && r.right <= innerWidth && nav.every(a => {
+        const b = a.getBoundingClientRect()
+        return r.bottom <= b.top || r.right <= b.left || r.left >= b.right
+      })
+    })
+    return { fits, clear, width: innerWidth, content: document.documentElement.scrollWidth }
   })
   const message = page.url() + ' ' + JSON.stringify(result)
   assert.equal(result.width, width, message)
-  assert.ok(result.fits && result.content <= width + 1, message)
+  assert.ok(result.fits && result.clear && result.content <= width + 1, message)
 }
+
+async function audit(page,base,lang){
+  await page.goto(base+'#/offline')
+  await ready(page,base,lang)
+  const state=value=>page.locator('[data-audit-result][data-state='+value+']').waitFor()
+  await page.locator('[data-audit]').click()
+  await state('ready')
+  // Work only in this new, disposable test profile.
+  const removed=await page.evaluate(async url=>{
+    const name=(await caches.keys()).find(k=>k.startsWith('tripweave:'+url+'|'))
+    const cache=await caches.open(name)
+    return cache.delete(url+'assets/icon-512.png')
+  },base)
+  assert.equal(removed,true)
+  await page.locator('[data-audit]').click()
+  await state('damaged')
+  await page.locator('[data-repair]').click()
+  await state('ready')
+  await page.locator('[data-cache]').filter({hasText:lang==='en'?'Saved offline':'已備妥離線行程'}).first().waitFor()
+}
+
+async function lineTest(lang,ios,width){
+  const profile=devices[ios?'iPhone 13':'Pixel 7']
+  const opts={...profile,userAgent:profile.userAgent+' Line/14.0.0',locale:lang,deviceScaleFactor:2,
+    viewport:{width,height:width===320?568:844},reducedMotion:'reduce',colorScheme:'light'}
+  // Use the real Pages address in the illustrated address bar. Serve every
+  // request from this build on loopback, never from the published site.
+  // The 320px run keeps the ordinary origin and service worker path.
+  const illustrated = width === 390
+  const base = illustrated ? europe.replace(origin,'https://wcoatp.github.io') : europe
+  async function phone(options) {
+    if (!illustrated) {
+      const local = await browser.newContext(options)
+      await local.route(/^https?:\/\/(?!127\.0\.0\.1:4173\/)/, route => route.abort())
+      return local
+    }
+    const profile = await browser.newContext({...options,serviceWorkers:'block'})
+    await profile.route('**/*', async route => {
+      const url = new URL(route.request().url())
+      if (!url.href.startsWith(base)) return route.abort()
+      const response = await fetch(origin + url.pathname + url.search, {redirect:'error'})
+      await route.fulfill({
+        status:response.status, contentType:response.headers.get('content-type') || 'application/octet-stream',
+        body:Buffer.from(await response.arrayBuffer())
+      })
+    })
+    return profile
+  }
+  async function closePhone(tab) {
+    // Lazy images may still be loading when the article heading is visible.
+    // Stop new requests, then drain route handlers before disposing the profile.
+    const profile = tab.context()
+    await tab.close()
+    await profile.unrouteAll({behavior:'wait'})
+    await profile.close()
+  }
+  const context=await phone(opts)
+  context.setDefaultTimeout(12000)
+  const page=await context.newPage()
+  page.on('pageerror',e=>errors.push(e.message))
+  await page.goto(base+'?lang='+lang+'&demo=during&day=12#/place/6/1')
+  const dlg=page.locator('dialog[data-install-root][open]')
+  await dlg.waitFor()
+  const link=new URL(await dlg.locator('[data-ig=external]').getAttribute('href'))
+  assert.equal(link.origin+link.pathname,base)
+  assert.equal(link.hash,'#/place/6/1')
+  assert.equal(link.searchParams.get('lang'),lang)
+  assert.equal(link.searchParams.get('day'),'12')
+  assert.equal(link.searchParams.get('openExternalBrowser'),'1')
+  assert.equal(await dlg.locator('[data-ig-platform][aria-pressed=true]').getAttribute('data-ig-platform'),ios?'ios':'android')
+  for(let i=1;i<=7;i++){
+    await dlg.locator('[data-ig-slide="'+i+'"]').waitFor()
+    assert.ok(await dlg.evaluate(el=>el.scrollWidth<=el.clientWidth+1))
+    if(i===4){
+      await dlg.locator('[data-ig=lang]').click()
+      await dlg.locator('[data-ig-slide="4"]').waitFor()
+      await dlg.locator('[data-ig=lang]').click()
+    }
+    if(width===390 && (i===1||i===4)){
+      await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.querySelectorAll('dialog[open] img')].map(el=>el.decode()))})
+      const suffix=i===1?'install':'step4'
+      const name=lang+'-'+(ios?'ios':'android')+'-'+suffix+'.png'
+      await page.screenshot({path:fileURLToPath(new URL(name,screens)),animations:'disabled'})
+    }
+    if(i<7)await dlg.locator('[data-ig=next]').click()
+  }
+  await dlg.locator('[data-ig=today]').click()
+  await page.reload()
+  await page.locator('article').waitFor()
+  assert.equal(await dlg.count(),0)
+  await closePhone(page)
+  const outside=await phone({...opts,userAgent:profile.userAgent})
+  outside.setDefaultTimeout(12000)
+  const web=await outside.newPage()
+  await web.goto(link.href)
+  await web.locator('dialog[open] [data-ig-slide="4"]').waitFor()
+  await web.locator('[data-ig=already]').click()
+  assert.equal(await web.locator('article h1').innerText(),trip.days[6].stops[1].title[lang])
+  await web.goto(link.href)
+  await web.locator('article h1').waitFor()
+  assert.equal(await web.locator('dialog[open]').count(),0)
+  await closePhone(web)
+  console.log('LINE handoff passed',lang,width,ios?'iOS':'Android')
+}
+
 
 async function run(lang, width) {
   const mobile = width <= 390
@@ -128,9 +242,77 @@ async function run(lang, width) {
     assert.equal(await page.locator('.tile').count(), 14)
     await layout(page, width)
   }
+  // Every day is reachable without moving the real device clock.
+  await press('[data-phase=during]')
+  const picker=page.locator('[data-preview-day]')
+  for(let i=0;i<trip.days.length;i++){
+    await picker.selectOption(String(i))
+    await page.locator('.tile.current[href="#/day/'+i+'"]').waitFor({state:'attached'})
+    assert.ok((await page.locator('.tw-now a').first().getAttribute('href')).startsWith('#/place/'+i+'/'))
+  }
+  await picker.selectOption('6')
+  await page.locator('[data-preview-time]').fill('10:58')
+  await page.locator('[data-preview-time]').press('Tab')
+  await page.locator('.tw-now a[href="#/place/6/1"]').waitFor()
+  await page.evaluate(()=>scrollTo(0,0))
+  await capture('during')
+  await press('[data-phase=before]')
+  // The selected day's scroll position survives entering and leaving a story.
+  await page.locator('.tile[href="#/day/9"]').evaluate(el=>el.scrollIntoView({block:'center'}))
+  const beforeY=await page.evaluate(()=>scrollY)
+  await page.locator('.tile[href="#/day/9"]').click()
+  await page.locator('#day').waitFor()
+  await page.goBack()
+  await page.locator('.tile').first().waitFor()
+  await page.waitForFunction(y=>Math.abs(scrollY-y)<8,beforeY)
+  await page.locator('[data-top]').waitFor()
+  await layout(page,width)
+  await page.locator('[data-top]').click()
+  await page.waitForFunction(()=>scrollY===0)
+  await press('.tw-find-link')
+  const query=page.locator('[data-query]')
+  for(const name of ['D7維也納','Wien','Vienna','Stephansdom']){
+    await query.fill(name)
+    await page.locator('[data-results] a[href="#/place/6/0"]').waitFor()
+  }
+  await query.fill('10/5')
+  assert.equal(await page.locator('[data-results] a[href="#/day/10"]').count(),0)
+  await query.fill('Wien')
+  await query.blur()
+  await capture('search')
+  await page.goto(europe+'#/more')
+  await page.locator('[data-pref=theme]').selectOption('dark')
+  for(const pref of ['large','contrast'])await page.locator('[data-pref='+pref+']').check()
+  await page.locator('[data-pref=motion]').uncheck()
+  await page.locator('[data-pref=mascot]').uncheck()
+  assert.equal(await page.locator('[data-buddy] [data-pose]').count(),0)
+  await page.locator('[data-buddy]').click()
+  await page.locator('#quick-tools[open]').waitFor()
+  await page.locator('[data-close]').click()
+  await page.locator('[data-pref=mascot]').check()
+  await page.locator('html[data-large][data-tone=dark][data-contrast][data-still]').waitFor({state:'attached'})
+  for(const view of ['home','install','weather/6','place/6/0','map/6','more']){
+    await page.goto(europe+'#/'+view)
+    await page.waitForFunction(v=>location.hash==='#/'+v && document.querySelector('main h1'),view)
+    await layout(page,width)
+  }
+  await page.locator('[data-pref=contrast]').uncheck()
+  await page.goto(europe+'#/place/6/0')
+  await page.locator('article').waitFor()
+  await page.evaluate(()=>scrollTo(0,0))
+  await capture('reading')
+  await page.goto(europe+'#/more')
+  await page.locator('[data-pref=large]').uncheck()
+  await page.locator('[data-pref=theme]').selectOption('light')
+  await page.locator('[data-pref=motion]').check()
+  await page.goto(europe+'#/home')
+  await page.locator('.tile').first().waitFor()
+  await page.evaluate(()=>scrollTo(0,0))
+
   await press('[data-buddy]')
   await page.getByRole('dialog').waitFor()
   await capture('helper')
+  assert.equal(await page.locator('[data-quick]').count(),8)
   await page.keyboard.press('Escape')
   await page.getByRole('dialog').waitFor({ state: 'hidden' })
 
@@ -139,6 +321,7 @@ async function run(lang, width) {
   await press('.tile[href="#/day/6"]')
   await heading(day.title[lang])
   assert.equal(await page.locator('#day').inputValue(), '6')
+  await page.evaluate(()=>scrollTo(0,0))
   await capture('day')
   await press('nav a[href="#/map/6"]')
   await page.locator('.atlas').waitFor()
@@ -163,6 +346,10 @@ async function run(lang, width) {
   await links.first().waitFor({ state: 'detached' })
   assert.equal(await page.locator('.maker, form [type=submit], a[download="trip.json"]').count(), 0)
 
+  if(width===390){
+    await audit(page,portugal,lang)
+    await audit(page,europe,other)
+  }
   // Leave the app before switching off the network so this cannot pass via a hash change.
   await page.goto('about:blank')
   await context.setOffline(true)
@@ -177,6 +364,9 @@ async function run(lang, width) {
   await page.goto(europe + '#/place/6/0')
   await heading(story.title[other])
   await layout(page, width)
+  await page.goto(europe+'#/search')
+  await query.fill('karluv most')
+  await page.locator('[data-results] a[href="#/place/11/0"]').waitFor()
   await context.close()
   console.log(lang, width, 'passed both guides and offline reopen')
 }
@@ -187,9 +377,10 @@ try {
   browser = await chromium.launch()
   for (const lang of ['en', 'zh-TW']) {
     for (const width of [390, 320, 1440]) await run(lang, width)
+    for (const ios of [true,false])for(const width of [390,320]) await lineTest(lang,ios,width)
   }
   assert.deepEqual(errors, [])
-  console.log('Showcase passed. 10 screenshots in .artifacts/screens/')
+  console.log('Showcase passed. 24 screenshots in .artifacts/screens/')
 } finally {
   try { await browser?.close() } finally {
     server.close()

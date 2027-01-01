@@ -45,11 +45,13 @@ export function validateTrip(trip) {
   check(/^\d{4}-\d{2}-\d{2}$/.test(dateAt(trip.start,trip.days.length-1)),'date range');
   trip.days.forEach((d,i)=>{
     const prefix = 'days['+i+'].';
+    check(d?.localName===undefined || string(d.localName),prefix+'localName');
     localized(d?.city,prefix+'city');
     localized(d?.title,prefix+'title');
     check(Array.isArray(d.stops) && d.stops.length >= 1 && d.stops.length <= 50,prefix+'stops');
     d.stops.forEach((s,j)=>{
       const key = prefix+'stops['+j+'].';
+      check(s?.localName===undefined || string(s.localName),key+'localName');
       localized(s?.title,key+'title');
       localized(s.text,key+'text');
       image(s.image,key+'image');
