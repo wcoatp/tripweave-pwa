@@ -4,7 +4,7 @@
 
 **Turn an itinerary into a bilingual travel guide you can install and read offline.** Join Xiaoli at 41 stops in seven towns and cities across three countries, from Budapest to Prague. Then build your own guide with the Portugal starter.
 
-[**Explore 14 days in Central Europe**](https://wcoatp.github.io/tripweave-pwa/central-europe/) · [Try the Portugal starter](https://wcoatp.github.io/tripweave-pwa/) · [Get started](docs/QUICKSTART.md) · [Download v1.1.0](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.1.0)
+[**Explore 14 days in Central Europe**](https://wcoatp.github.io/tripweave-pwa/central-europe/) · [Try the Portugal starter](https://wcoatp.github.io/tripweave-pwa/) · [Get started](docs/QUICKSTART.md) · [Download v1.2.0](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.2.0)
 
 | Central Europe by the water | Meet Xiaoli | A roof above Vienna |
 | :---: | :---: | :---: |
@@ -12,12 +12,20 @@
 
 Photo credits for resized and cropped images · Danube by [Florian Fèvre](https://commons.wikimedia.org/wiki/File:Danube_and_Hungarian_Parliament_Building_by_night.jpg) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) · cathedral roof by [Trafoberk~commonswiki](https://commons.wikimedia.org/wiki/File:Stephansdom_Wien_Roof.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)). [All photo credits](https://wcoatp.github.io/tripweave-pwa/central-europe/#/credits) · [Rights to Xiaoli and the stories](THIRD_PARTY_NOTICES.md)
 
+## v1.2.0 · A minute in Vienna
+
+Open [day 7 on the road](https://wcoatp.github.io/tripweave-pwa/central-europe/?lang=en&demo=during&day=7#/home). Set the clock to **10:58** and see where you're heading in two minutes. Search for **Stephansdom** to find St Stephen’s Cathedral, then choose **Copy link to this page** to send someone the same stop.
+
+Xiaoli changes poses as you explore. Opening a public stop in LINE can bring up an illustrated, seven-step guide to Safari or Chrome. You can skip it for the day. Prefer a plain **+** button? Hide Xiaoli under **More → Reading & display**. Portugal uses the same tools with a **+** from the start.
+
+[Watch the 12-second tour](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-tour.gif) · [24 mobile screenshots](docs/SCREENSHOTS.md) · [Check offline files](https://wcoatp.github.io/tripweave-pwa/central-europe/#/offline) · [Install guide](https://wcoatp.github.io/tripweave-pwa/central-europe/#/install)
+
 ## Try three moments from the same trip
 
 Open the [Central Europe showcase](https://wcoatp.github.io/tripweave-pwa/central-europe/) and switch between previews. Each of the 41 stops has a story in English and Traditional Chinese. Dates, times and weather are simulated.
 
 1. **Before** · Choose **Check offline access** and wait for **Saved offline**.
-2. **On the road** · Open [day 7 in Vienna](https://wcoatp.github.io/tripweave-pwa/central-europe/#/day/6). Tap Xiaoli for the [route map](https://wcoatp.github.io/tripweave-pwa/central-europe/#/map/6), then visit the first stop to read about the cathedral roof. Tap **繁中** to switch languages without losing your place.
+2. **On the road** · Choose any day and time, or open [day 7 in Vienna](https://wcoatp.github.io/tripweave-pwa/central-europe/#/day/6). Tap Xiaoli for the [route map](https://wcoatp.github.io/tripweave-pwa/central-europe/#/map/6), then visit the first stop to read about the cathedral roof. Tap **繁中** to switch languages without losing your place.
 3. **Back home** · Choose **Write about Prague** and try a sample journal entry about the last afternoon by the river. Notes and photos stay in this browser. Keep your own backup of anything important.
 
 [Day plan screenshot](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-day.png) · [Map screenshot](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-map.png) · [Install on a phone](docs/USER_GUIDE.md)

@@ -4,7 +4,7 @@
 
 **把行程做成能裝進手機、離線翻閱的雙語旅行指南。** 先跟小栗從布達佩斯走到布拉格，逛過三國七座城鎮的 41 個景點，再用葡萄牙範例做自己的版本。
 
-[**體驗中歐 14 天旗艦版**](https://wcoatp.github.io/tripweave-pwa/central-europe/) · [試用葡萄牙開源版](https://wcoatp.github.io/tripweave-pwa/) · [快速上手](docs/QUICKSTART.md#在本機試用) · [下載 v1.1.0](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.1.0)
+[**體驗中歐 14 天旗艦版**](https://wcoatp.github.io/tripweave-pwa/central-europe/) · [試用葡萄牙開源版](https://wcoatp.github.io/tripweave-pwa/) · [快速上手](docs/QUICKSTART.md#在本機試用) · [下載 v1.2.0](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.2.0)
 
 | 中歐，沿水而行 | 小栗的旅途工具 | 維也納的彩瓦 |
 | :---: | :---: | :---: |
@@ -12,12 +12,20 @@
 
 畫面照片經縮圖、裁切。多瑙河攝影 [Florian Fèvre](https://commons.wikimedia.org/wiki/File:Danube_and_Hungarian_Parliament_Building_by_night.jpg) ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)) · 教堂屋頂攝影 [Trafoberk~commonswiki](https://commons.wikimedia.org/wiki/File:Stephansdom_Wien_Roof.jpg) ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/))。 [完整影像出處](https://wcoatp.github.io/tripweave-pwa/central-europe/#/credits) · [小栗與故事的權利說明](THIRD_PARTY_NOTICES.md)
 
+## v1.2.0 · 用一分鐘逛維也納
+
+打開[旅途中第 7 天](https://wcoatp.github.io/tripweave-pwa/central-europe/?lang=zh-TW&demo=during&day=7#/home)，把時間調到 **10:58**，看看兩分鐘後要去哪裡。點右上角放大鏡，輸入 **Stephansdom**，就能找到聖史蒂芬大教堂。進入文章後，點「複製這一頁的連結」，把同一站分享給旅伴。
+
+右下角小栗會依頁面切換姿勢。從 LINE 首次打開公開行程時，可以跟著七步圖解前往 Safari 或 Chrome，也可以選「今日不再提醒」。想直接用「＋」開啟工具，請到「更多 → 閱讀與顯示」關閉小栗。葡萄牙版預設使用「＋」。
+
+[觀看 12 秒操作動畫](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-tour.gif) · [24 張雙語截圖](docs/SCREENSHOTS.md) · [離線健檢](https://wcoatp.github.io/tripweave-pwa/central-europe/#/offline) · [安裝教學](https://wcoatp.github.io/tripweave-pwa/central-europe/#/install)
+
 ## 一分鐘體驗三個旅程時段
 
 在[中歐總覽](https://wcoatp.github.io/tripweave-pwa/central-europe/)切換時段，試試同一份行程在不同日子怎麼用。日期、時刻與天氣都是模擬資料。
 
 1. **行前** · 點「確認離線準備」，等畫面顯示「已備妥離線行程」。
-2. **旅途中** · 開啟[第 7 天的維也納](https://wcoatp.github.io/tripweave-pwa/central-europe/#/day/6)，點小栗查看[路線地圖](https://wcoatp.github.io/tripweave-pwa/central-europe/#/map/6)。選第一站，讀一段關於教堂彩瓦的故事。按 EN 就能在原頁切換語言。
+2. **旅途中** · 任選一天與時刻，或開啟[第 7 天的維也納](https://wcoatp.github.io/tripweave-pwa/central-europe/#/day/6)，點小栗查看[路線地圖](https://wcoatp.github.io/tripweave-pwa/central-europe/#/map/6)。選第一站，讀一段關於教堂彩瓦的故事。按 EN 就能在原頁切換語言。
 3. **回程後** · 選「寫下布拉格」，用一段範例文字記下最後一天的河景。筆記與照片存在目前瀏覽器，重要內容請另行備份。
 
 [查看每日行程截圖](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-day.png) · [查看地圖截圖](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-map.png) · [手機安裝教學](docs/USER_GUIDE.md#出發前先準備好)
