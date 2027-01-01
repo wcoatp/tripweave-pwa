@@ -1,0 +1,278 @@
+.field {
+  --panel: #fffefa;
+  --wash: color-mix(in srgb, var(--primary) 7%, var(--panel));
+  color: var(--ink);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.field :is(button, a) {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.field button {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+}
+.field button:disabled { opacity: .57; cursor: progress; }
+.field :is(button, a, textarea, [data-marker]):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.field :is(button, a, .field-kicker, .atlas-head span) svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.field .field-kicker, .field .atlas-head span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.field .field-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.field .field-action {
+  flex: 1 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--primary);
+  color: white;
+  font-size: 14px;
+  line-height: 1.2;
+  font-weight: 600;
+  text-decoration: none;
+}
+.field .field-action.light {
+  background: var(--panel);
+  color: var(--primary);
+  border-color: var(--line);
+}
+.field .field-action:active { transform: translateY(1px); }
+.field .field-status, .field .field-help {
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 14px 1px;
+  color: var(--muted);
+}
+.field .field-status:not(:empty) {
+  padding: 9px 14px;
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--wash);
+}
+.field .field-help a { text-underline-offset: 3px; }
+
+/* Map */
+.field .atlas {
+  overflow: hidden;
+  background-color: var(--wash);
+  background-image:
+    linear-gradient(#205d4711 1px, transparent 1px),
+    linear-gradient(90deg, #205d4711 1px, transparent 1px);
+  background-size: 22px 22px;
+  border-radius: 22px;
+  border: 1px solid var(--line);
+}
+.field .atlas-head, .field .atlas-card, .field .field-entry > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+}
+.field .atlas-head {
+  background: var(--panel);
+  padding: 8px 12px 8px 16px;
+  color: var(--primary);
+  flex-wrap: wrap;
+}
+.field .atlas-head .field-action, .field .atlas-card .field-action {
+  flex: none;
+  padding-inline: 12px;
+  font-size: 13px;
+}
+.field .atlas-plot > svg {
+  display: block;
+  width: 100%;
+  max-height: 330px;
+  margin: 0 auto;
+  fill: var(--primary);
+  font: 600 13px system-ui, sans-serif;
+  text-anchor: middle;
+}
+.field .route-line {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.field .compass { font-size: 10px; }
+.field .atlas-user { fill: #1266cd; pointer-events: none; }
+.field [data-marker] { cursor: pointer; }
+.field .route-pin { fill: var(--panel); stroke: var(--primary); stroke-width: 2px; }
+.field [data-marker][aria-pressed="true"] .route-pin {
+  stroke: var(--panel);
+  stroke-width: 3px;
+  fill: var(--accent);
+}
+.field [data-marker][aria-pressed="true"] text { fill: white; }
+.field .atlas-caption {
+  padding: 9px 12px;
+  background: var(--wash);
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.field .atlas-card {
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 2px 2px 13px;
+}
+.field .atlas-card > div { flex: 1 1 135px; min-width: 0; }
+.field .atlas-card small { color: var(--muted); font-size: 13px; }
+.field .atlas-card button {
+  display: flex;
+  align-items: center;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 18px;
+  text-align: left;
+  line-height: 1.25;
+}
+.field .atlas-list { display: grid; gap: 4px; }
+.field .atlas-list button {
+  display: grid;
+  grid-template-columns: 30px minmax(0,1fr) auto;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px;
+  border-radius: 14px;
+  line-height: 1.4;
+}
+.field .atlas-list [aria-pressed="true"] { background-color: var(--wash); font-weight: 600; }
+.field .atlas-badge {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--panel);
+  color: var(--primary);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.field [aria-pressed="true"] .atlas-badge { background: var(--accent); color: white; }
+.field time { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Forecast */
+.field .sky-card {
+  position: relative;
+  padding: 24px 20px 18px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background:
+    radial-gradient(circle 35px at calc(100% - 58px) 58px, #ffca6d 98%, transparent),
+    radial-gradient(circle 57px at calc(100% - 58px) 58px, #fce6ab94 98%, transparent),
+    linear-gradient(160deg, #d7ece9, #f5ebcd 125%);
+  color: #142f2e;
+}
+.field .sky-card h3 {
+  margin: 18px 0 0;
+  font: 500 clamp(30px, 7vw, 42px)/1.1 Georgia, serif;
+  padding-right: 48px;
+  color: inherit;
+}
+.field .sky-card p { margin: 6px 0 8px; font-size: 14px; }
+.field .sky-label {
+  margin: 20px 0 4px;
+  padding: 6px 10px;
+  display: inline-block;
+  background: #fff9;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.field .sky-day {
+  border-top: 1px solid #17382626;
+  padding: 12px 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 14px;
+  align-items: center;
+  line-height: 1.45;
+}
+.field .sky-day:last-child { padding-bottom: 0; }
+.field .sky-day span { display: block; font-size: 13px; }
+.field .sky-day b { font-size: 16px; font-variant-numeric: tabular-nums; }
+
+/* Notebook */
+.field .field-book, .field .field-entry {
+  background: var(--panel);
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+.field .field-book label { color: var(--primary); }
+.field textarea {
+  display: block;
+  margin-block: 10px 20px;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px);
+  font: inherit;
+  font-size: 16px;
+  line-height: 32px;
+  color: inherit;
+  resize: vertical;
+}
+.field textarea::placeholder { color: var(--muted); }
+.field .field-preview { position: relative; margin-bottom: 14px; }
+.field .field-preview button { position: absolute; top: 8px; right: 8px; }
+.field :is(.field-preview, .field-entry) img {
+  display: block;
+  border-radius: 12px;
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: var(--wash);
+}
+.field .field-entries { display: grid; gap: 14px; }
+.field .field-entry { padding-top: 10px; }
+.field .field-entry p { margin: 0 0 12px; white-space: pre-wrap; line-height: 1.6; }
+.field .field-entry button {
+  width: 44px;
+  flex: none;
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+@media(max-width: 380px) {
+  .field .sky-card, .field .field-book { padding-inline: 13px; }
+  .field .sky-day { gap: 7px; }
+  .field .sky-day b { font-size: 14px; }
+  .field .field-actions .field-action { padding-inline: 9px; }
+}
