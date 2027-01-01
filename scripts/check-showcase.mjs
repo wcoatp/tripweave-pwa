@@ -55,11 +55,20 @@ async function layout(page, width) {
       const box = a.getBoundingClientRect()
       return inView(a) && box.left >= -1 && box.right <= innerWidth + 1 && box.bottom <= innerHeight + 1
     })
-    return { fits, width: innerWidth, content: document.documentElement.scrollWidth }
+    const bar = document.querySelector('nav').getBoundingClientRect()
+    const clear = [...document.querySelectorAll('#trip-shortcuts > button:not([hidden])')].every(button => {
+      const r = button.getBoundingClientRect()
+      const outsideContent = innerWidth >= 920 || (r.top >= bar.top - 1 && r.bottom <= bar.bottom + 1)
+      return outsideContent && r.left >= 0 && r.right <= innerWidth && nav.every(a => {
+        const b = a.getBoundingClientRect()
+        return r.bottom <= b.top || r.right <= b.left || r.left >= b.right
+      })
+    })
+    return { fits, clear, width: innerWidth, content: document.documentElement.scrollWidth }
   })
   const message = page.url() + ' ' + JSON.stringify(result)
   assert.equal(result.width, width, message)
-  assert.ok(result.fits && result.content <= width + 1, message)
+  assert.ok(result.fits && result.clear && result.content <= width + 1, message)
 }
 
 async function audit(page,base,lang){
@@ -86,14 +95,35 @@ async function lineTest(lang,ios,width){
   const profile=devices[ios?'iPhone 13':'Pixel 7']
   const opts={...profile,userAgent:profile.userAgent+' Line/14.0.0',locale:lang,deviceScaleFactor:2,
     viewport:{width,height:width===320?568:844},reducedMotion:'reduce',colorScheme:'light'}
-  const context=await browser.newContext(opts)
+  // Use the real Pages address in the illustrated address bar. Serve every
+  // request from this build on loopback, never from the published site.
+  // The 320px run keeps the ordinary origin and service worker path.
+  const illustrated = width === 390
+  const base = illustrated ? europe.replace(origin,'https://wcoatp.github.io') : europe
+  async function phone(options) {
+    if (!illustrated) {
+      const local = await browser.newContext(options)
+      await local.route(/^https?:\/\/(?!127\.0\.0\.1:4173\/)/, route => route.abort())
+      return local
+    }
+    const profile = await browser.newContext({...options,serviceWorkers:'block'})
+    await profile.route('**/*', async route => {
+      const url = new URL(route.request().url())
+      if (!url.href.startsWith(base)) return route.abort()
+      const response = await profile.request.get(origin + url.pathname + url.search, {maxRedirects:0})
+      await route.fulfill({response})
+    })
+    return profile
+  }
+  const context=await phone(opts)
   context.setDefaultTimeout(12000)
   const page=await context.newPage()
   page.on('pageerror',e=>errors.push(e.message))
-  await page.goto(europe+'?lang='+lang+'&demo=during&day=12#/place/6/1')
+  await page.goto(base+'?lang='+lang+'&demo=during&day=12#/place/6/1')
   const dlg=page.locator('dialog[data-install-root][open]')
   await dlg.waitFor()
   const link=new URL(await dlg.locator('[data-ig=external]').getAttribute('href'))
+  assert.equal(link.origin+link.pathname,base)
   assert.equal(link.hash,'#/place/6/1')
   assert.equal(link.searchParams.get('lang'),lang)
   assert.equal(link.searchParams.get('day'),'12')
@@ -120,7 +150,7 @@ async function lineTest(lang,ios,width){
   await page.locator('article').waitFor()
   assert.equal(await dlg.count(),0)
   await context.close()
-  const outside=await browser.newContext({...opts,userAgent:profile.userAgent})
+  const outside=await phone({...opts,userAgent:profile.userAgent})
   outside.setDefaultTimeout(12000)
   const web=await outside.newPage()
   await web.goto(link.href)
@@ -224,6 +254,8 @@ async function run(lang, width) {
   await page.goBack()
   await page.locator('.tile').first().waitFor()
   await page.waitForFunction(y=>Math.abs(scrollY-y)<8,beforeY)
+  await page.locator('[data-top]').waitFor()
+  await layout(page,width)
   await page.locator('[data-top]').click()
   await page.waitForFunction(()=>scrollY===0)
   await press('.tw-find-link')
