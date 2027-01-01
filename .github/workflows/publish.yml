@@ -1,16 +1,21 @@
 name: Publish TripWeave
 on:
   push:
+    branches: ['feature/v1.1.0']
     tags: ['v*']
   release:
     types: [published]
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing stable release tag
+        description: Stable release tag
         required: true
-        default: v1.0.0
+        default: v1.1.0
         type: string
+      new_tag:
+        description: Create this release at the selected main commit after verification
+        type: boolean
+        default: false
 
 permissions: {}
 concurrency:
@@ -23,7 +28,7 @@ jobs:
       github.event.repository.visibility == 'public' &&
       (github.event_name != 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch) &&
       (github.event_name != 'release' || github.event.release.prerelease == false)
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
@@ -31,15 +36,15 @@ jobs:
       tag: ${{ steps.validate.outputs.tag }}
     steps:
       - id: validate
-        name: Select an existing, stable version
+        name: Select a stable version or verify the feature branch
         env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name || github.ref_name }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name || (github.ref_type == 'branch' && 'v1.1.0') || github.ref_name }}
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: refs/tags/${{ steps.validate.outputs.tag }}
+          ref: ${{ ((github.event_name == 'push' && github.ref_type == 'branch') || inputs.new_tag) && github.sha || format('refs/tags/{0}', steps.validate.outputs.tag) }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
@@ -59,11 +64,38 @@ jobs:
           path: release/
           retention-days: 3
           if-no-files-found: error
+      # The open-source ZIP is sealed before adding the separately licensed exhibition.
+      - name: Fetch only the reviewed display assets
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.1.0'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/heads/display-v1.1.0
+          path: .artifacts/catalog
+          sparse-checkout: display
+          persist-credentials: false
+      - name: Verify licensed files, exercise both offline guides and capture screens
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.1.0'
+        run: |
+          set -euo pipefail
+          (cd .artifacts/catalog/display && sha256sum --strict -c ../../../scripts/display.sha256)
+          mkdir -p .artifacts/edition/assets
+          cd .artifacts/catalog/display
+          cp trip.json credits.json RIGHTS.md ../../edition/
+          cp *.jpg guide.png ../../edition/assets/
+          cd ../../..
+          node scripts/build.mjs --showcase
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.60.0
+          ./node_modules/.bin/playwright install chromium --only-shell
+          node scripts/check-showcase.mjs
+          cp -R .artifacts/screens dist/central-europe/screens
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist/
 
   release:
+    if: github.event_name != 'push' || github.ref_type == 'tag'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -76,12 +108,21 @@ jobs:
       - name: Publish missing assets and verify their bytes
         env:
           TAG: ${{ needs.build.outputs.tag }}
+          NEW_TAG: ${{ inputs.new_tag }}
           GH_REPO: ${{ github.repository }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           archive="tripweave-pwa-$TAG.zip"
-          if gh release view "$TAG" --json assets,isDraft,isPrerelease > existing.json; then
+          if [[ "$NEW_TAG" == true ]]; then
+            if gh api "repos/$GH_REPO/git/ref/tags/$TAG" > /dev/null 2>&1; then
+              echo "This tag already exists. Rerun with new_tag disabled."
+              exit 1
+            fi
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "TripWeave $TAG" \
+              --notes-file notes.md "$archive" SHA256SUMS.txt
+            test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
+          elif gh release view "$TAG" --json assets,isDraft,isPrerelease > existing.json; then
             jq -e '(.isDraft or .isPrerelease) | not' existing.json
             missing=()
             for file in "$archive" SHA256SUMS.txt; do
@@ -102,6 +143,8 @@ jobs:
           cmp "$archive" "verified/$archive"
 
   pages:
+    # GitHub Pages on the upstream repository is restricted to the default branch.
+    if: github.repository != 'wcoatp/tripweave-pwa' || github.event_name == 'workflow_dispatch'
     needs: [build, release]
     runs-on: ubuntu-latest
     timeout-minutes: 10
