@@ -50,6 +50,7 @@ if(showcase) {
     files.set(image,readFile(join(exhibition,image)))
   }
   files.set('assets/guide.png',readFile(join(exhibition,'assets','guide.png')))
+  files.set('assets/poses.png',readFile(join(exhibition,'assets','poses.png')))
   files.set('trip.json',Buffer.from(JSON.stringify({...trip,credits,edition:'showcase'})))
   files.set('index.html', Buffer.from(files.get('index.html').toString()
     .replace('<title>TripWeave</title>', '<title>TripWeave · Central Europe · 中歐，沿水而行</title>')
@@ -59,11 +60,13 @@ const trip = JSON.parse(files.get('trip.json'))
 validateTrip(trip)
 const images = [trip.logo, trip.cover, ...trip.days.flatMap(day => day.stops.map(s => s.image))]
 if (trip.assistant) images.push(trip.assistant.image)
+if (showcase) images.push('assets/poses.png')
 for (const image of new Set(images)) {
   if (!files.get(image)?.length) throw new Error('Missing trip image: src/' + image)
 }
 // Do not distribute unreferenced photos, editing drafts or exported credentials.
 const allowed = new Set(['trip.json','index.html','app.js','sw.js','core.js','guide.js','field.js',
+  'companion.js','companion.css','install.js','install.css','travel.js','travel.css','audit.js',
   'ui.css','field.css','showcase.js','showcase.css','icons.js','assets/icon-192.png','assets/icon-512.png', ...images])
 for (const name of files.keys()) {
   if (allowed.has(name)) continue
@@ -88,6 +91,24 @@ for (const name of ['LICENSE', 'THIRD_PARTY_NOTICES.md']) {
 if(showcase) {
   files.set('THIRD_PARTY_NOTICES.md',Buffer.concat([readFile(join(exhibition,'RIGHTS.md')),Buffer.from('\n'),files.get('THIRD_PARTY_NOTICES.md')]))
 }
+// Check the local static imports used by this app, including re-exports and
+// HTML links. Do this after pruning assets but before replacing the preview.
+const base = 'https://build.invalid/guide/'
+function requiredBy(page, path) {
+  const url = new URL(path, new URL(page, base))
+  if (url.origin !== new URL(base).origin) return
+  if (!url.href.startsWith(base) || !files.get(url.pathname.slice('/guide/'.length))?.length)
+    throw Error('Missing local dependency: ' + path + ' referenced by ' + page)
+}
+for (const [name,bytes] of files) {
+  if (!name.endsWith('.js')) continue
+  const imports = /(?:^|;)\s*(?:import\b|export\s*(?=[{*]))\s*(?:[^'";\x60]*?\bfrom\s*)?['"](\.{1,2}\/[^'"]+)['"]/gm
+  for (const [,path] of bytes.toString().matchAll(imports)) requiredBy(name, path)
+}
+const tags = /<(?:script|link)\b[^>]*?\s(?:src|href)\s*=\s*['"]([^'"]+)['"]/gi
+for (const [,path] of files.get('index.html').toString().replace(/<!--[\s\S]*?-->/g,'').matchAll(tags)) {
+  requiredBy('index.html', path)
+}
 // Hash all resources, including the worker implementation. Moving this build to a
 // different host or subdirectory does not change its bytes or its offline URLs.
 const names = [...files.keys()].sort()
@@ -98,8 +119,17 @@ for (const name of names) {
 }
 const revision = hash.digest('hex')
 const assets = names.filter(name => name !== 'sw.js')
+// Bind the page to this worker, then checksum the actual bytes that will be
+// served. The manifest lives in the worker so a broken cache can be restored.
+if (files.has('audit.js')) {
+  files.set('audit.js', Buffer.from(files.get('audit.js').toString().replace('__TRIPWEAVE_BUILD__', revision)))
+}
+const integrity = Object.fromEntries(assets.map(name => [
+  name, 'sha256-' + createHash('sha256').update(files.get(name)).digest('base64')
+]))
 const header = 'const REVISION = ' + JSON.stringify(revision) + '\n' +
-               'const ASSETS = ' + JSON.stringify(assets) + '\n'
+               'const ASSETS = ' + JSON.stringify(assets) + '\n' +
+               'const INTEGRITY = ' + JSON.stringify(integrity) + '\n'
 files.set('sw.js', Buffer.concat([Buffer.from(header), files.get('sw.js')]))
 
 // Never clear an existing preview until the new build passes validation.
