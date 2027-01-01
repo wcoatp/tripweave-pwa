@@ -160,3 +160,43 @@ html[data-large] .mode button{min-width:3.5rem}
   html[data-large] .mode button{min-width:0}
   html[data-large] .tile img{width:56px}
 }
+
+/* On narrow screens float in reserved slots at the ends of the bottom bar.
+   A shortcut above the bar could cover a line of text or a journal action. */
+@media screen and (max-width:919px) {
+  :root {
+    --tw-size:50px;
+    --tw-edge:8px;
+    --tw-space:calc(var(--tw-nav) + 24px);
+  }
+  nav {
+    padding-right:calc(max(var(--tw-edge),env(safe-area-inset-right)) + var(--tw-size) + 6px);
+    padding-left:max(var(--tw-edge),env(safe-area-inset-left));
+  }
+  body:has(#trip-shortcuts [data-top]:not([hidden])) nav {
+    padding-left:calc(max(var(--tw-edge),env(safe-area-inset-left)) + 48px);
+  }
+  #trip-shortcuts>button {
+    z-index:6;
+    bottom:calc((var(--tw-nav) + env(safe-area-inset-bottom) - var(--tw-size))/2);
+  }
+  #trip-shortcuts>[data-top] {
+    bottom:calc((var(--tw-nav) + env(safe-area-inset-bottom) - 44px)/2);
+  }
+}
+@media screen and (max-width:370px) {
+  :root{--tw-size:44px;--tw-edge:4px}
+  nav:lang(en){grid-template-columns:1.03fr .92fr .85fr 1.25fr .95fr}
+}
+
+@media screen and (max-width:919px) {
+  @supports not selector(body:has(nav)) {
+    nav{padding-left:calc(max(var(--tw-edge),env(safe-area-inset-left)) + 48px)}
+  }
+}
+nav .tw-abbr{display:none}
+@media screen and (max-width:419px) {
+  nav .tw-full{display:none}
+  nav .tw-abbr{display:inline}
+  nav:lang(en) a{letter-spacing:-.025em}
+}

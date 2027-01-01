@@ -196,7 +196,11 @@ function render(keep=false) {
     <button type="button" class="language" data-lang>${icon('globe')}${t('繁中','EN')}</button>`;
   const active = (view==='credits'||secondary.includes(view))?'more':['weather','place'].includes(view)?'day':view;
   nav.setAttribute('aria-label',t('Main','主要選單'));
-  nav.innerHTML = primary.map(n=>`<a href="${path(n)}" ${n===active?'aria-current="page"':''}>${icon(n==='journal'?'note':n)}${names[n]}</a>`).join('');
+  const compact = {home:'Home',day:'Days'};
+  const navLabel = n => lang==='en' && compact[n]
+    ? `<span class="tw-full">${names[n]}</span><span class="tw-abbr">${compact[n]}</span>`
+    : names[n];
+  nav.innerHTML = primary.map(n=>`<a href="${path(n)}" ${n===active?'aria-current="page"':''}>${icon(n==='journal'?'note':n)}${navLabel(n)}</a>`).join('');
   const ctx={edition,view,trip,day,lang,t,esc,icon,go,link,names,heading,installed,prompt:installPrompt,
     state,stop,phase,clock,openCamera,askInstall,verifyOffline};
   current=ctx;
