@@ -1,0 +1,74 @@
+name: Verify the demo and capture screens
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/media.yml', 'scripts/media.mjs']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-media
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts && npm run release
+      - name: Install isolated capture tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.60.0
+          ./node_modules/.bin/playwright install chromium --only-shell
+      - name: Check the running guide
+        run: |
+          rm -rf docs/media/en docs/media/zh-TW
+          node scripts/media.mjs
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: demo-media
+          path: |
+            docs/media/en/*.png
+            docs/media/zh-TW/*.png
+            docs/media/*.gif
+          if-no-files-found: error
+          retention-days: 7
+
+  save:
+    needs: verify
+    if: github.event.repository.private == true && github.repository == 'wcoatp/tripweave-pwa'
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: demo-media
+          path: docs/media
+      - name: Save only the reviewed media types to this private branch
+        run: |
+          set -euo pipefail
+          for f in docs/media/{en,zh-TW}/{01..12}.png docs/media/{journey,route,offline}.gif; do
+            test -s "$f" && test ! -L "$f" || exit 1
+            git add -- "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Capture both languages and three guided walkthroughs'
+            git push origin HEAD:"$GITHUB_REF"
+          fi
