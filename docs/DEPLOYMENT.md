@@ -19,14 +19,14 @@ Run in the source root with Node.js 22.2.0 or later (24 recommended). This build
 
 ### A. Upload a ready-made site
 
-1. Download **tripweave-pwa-v1.1.0.zip** and **SHA256SUMS.txt** together from [the release](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.1.0). For your own build, use the two files under `release/` instead. The automatically generated source archive is for development.
+1. Download **tripweave-pwa-v1.2.0.zip** and **SHA256SUMS.txt** together from [the release](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.2.0). For your own build, use the two files under `release/` instead. The automatically generated source archive is for development.
 2. In the folder containing those two files, run the matching verification command. Stop if it fails.
 
    | Platform | Command |
    | --- | --- |
    | macOS | `shasum -a 256 -c SHA256SUMS.txt` |
    | Linux | `sha256sum --check SHA256SUMS.txt` |
-   | Windows PowerShell | `Get-FileHash .\tripweave-pwa-v1.1.0.zip -Algorithm SHA256` and compare the full hash with the first field in `SHA256SUMS.txt`. |
+   | Windows PowerShell | `Get-FileHash .\tripweave-pwa-v1.2.0.zip -Algorithm SHA256` and compare the full hash with the first field in `SHA256SUMS.txt`. |
 
 3. Extract the ZIP into an empty folder. Upload its **contents** to a fresh directory on your HTTPS host. For example, under `/walk/`, serve `/walk/index.html`, `/walk/sw.js`, `/walk/manifest.webmanifest`, `/walk/trip.json` and the other bundled files in place. Keep `LICENSE` and `THIRD_PARTY_NOTICES.md` accessible.
 4. Serve the directory URL with a trailing slash. Deliver `.js` as JavaScript, `.webmanifest` as `application/manifest+json` and `.json` as `application/json`. Return missing resources as 404. Allow revalidation of `sw.js` and the site's unversioned files. The offline installer requests every packaged file, so redirects and missing assets can break installation.
@@ -40,7 +40,7 @@ This route publishes a **public site and GitHub Release** from a reviewed tag. P
 3. Push a new stable version tag or publish its stable release. To run an **existing tag** manually, use **Actions → Publish TripWeave → Run workflow**, select the repository's default branch and enter the tag. Private repositories skip the publishing jobs. Changing visibility alone does not start a run.
 4. Check the build, release and Pages jobs. Confirm both assets appear on the release, verify the checksum and open the deployment URL from the Pages job. A typical project path is `https://OWNER.github.io/REPOSITORY/`. The workflow checks existing asset bytes and stops on mismatches. Investigate differences before releasing a new version.
 
-The upstream project keeps Portugal at the original address and hosts Central Europe at `central-europe/`. Its Pages environment accepts the default branch. The maintainer runs **Publish TripWeave** from main after checking the release commit. Enable **new_tag** only to publish that exact commit as a new stable version. For an existing tag leave it off. The official v1.1.0 job seals the MIT ZIP first, verifies the separately licensed display files against the SHA-256 list, then builds the second guide, tests both and generates screenshots for Pages. Forks and the normal release package contain just the open starter. Do not merge the display branch into your template.
+The upstream project keeps Portugal at the original address and hosts Central Europe at `central-europe/`. Its Pages environment accepts the default branch. The maintainer runs **Publish TripWeave** from main after checking the release commit. Enable **new_tag** only to publish that exact commit as a new stable version. For an existing tag leave it off. The official v1.2.0 job seals the MIT ZIP first, verifies the separately licensed display files against the SHA-256 list, then builds the second guide, tests both and generates screenshots for Pages. Forks and the normal release package contain just the open starter. Do not merge the display branch into your template.
 
 ### C. Firebase Hosting
 
@@ -75,7 +75,7 @@ Open the Hosting URL printed by the CLI. Keep project aliases and credentials ou
 
 ### A. 直接上傳部署包
 
-1. 從[正式版本](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.1.0)下載 **tripweave-pwa-v1.1.0.zip** 和 **SHA256SUMS.txt**，或使用本機 `release/` 內的這一對檔案。GitHub 自動產生的原始碼壓縮檔供開發使用。
+1. 從[正式版本](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.2.0)下載 **tripweave-pwa-v1.2.0.zip** 和 **SHA256SUMS.txt**，或使用本機 `release/` 內的這一對檔案。GitHub 自動產生的原始碼壓縮檔供開發使用。
 2. 在這兩個檔案所在的資料夾依上方平台表格驗證 SHA-256。Windows 使用者請把 PowerShell 顯示的完整雜湊值與校驗檔第一欄逐字核對。結果不符時先停止部署。
 3. 解壓縮至空資料夾，把**裡面所有檔案**上傳至新的 HTTPS 網站目錄。例如架在 `/walk/`，則 `index.html`、`sw.js`、`manifest.webmanifest`、`trip.json` 等檔案應直接位於這一層。保留 `LICENSE` 與 `THIRD_PARTY_NOTICES.md`。
 4. 網址以斜線結尾。確認伺服器正確回傳 JavaScript、Web App Manifest 和 JSON 的媒體類型。找不到檔案時回傳 404。讓瀏覽器能重新檢查 `sw.js` 和未帶版號的檔案是否更新。離線安裝時會讀取整包檔案，缺檔或重新導向都可能造成失敗。
@@ -89,7 +89,7 @@ Open the Hosting URL printed by the CLI. Keep project aliases and credentials ou
 3. 推送新的穩定版標籤或發布該正式版本。若要用**既有標籤**手動發布，開啟 **Actions → Publish TripWeave → Run workflow**，選擇預設分支並填入標籤。私有倉庫會略過發布工作，單純將倉庫改為公開不會啟動發布。
 4. 依序檢查建置、版本發布與 Pages 部署。確認兩個附件都能下載並通過校驗，再開啟 Pages 工作顯示的網址。專案網址通常是 `https://OWNER.github.io/REPOSITORY/`。若既有附件與建置內容不同，流程會停止，請先釐清差異。
 
-本專案保留葡萄牙原網址，中歐展示使用 `central-europe/`。本倉庫的 Pages 只接受預設分支啟動的發布。維護者在 main 核對提交後執行 **Publish TripWeave**，只有要用這筆提交建立新版本時才勾選 **new_tag**。既有標籤請維持未勾選。官方 v1.1.0 先封裝 MIT 部署包，再依 SHA-256 清單驗證另行授權的展示素材，建置第二份指南、執行瀏覽器驗收與截圖。一般分支倉庫與部署包只提供開源範例。請勿把展示素材分支合併進範本。
+本專案保留葡萄牙原網址，中歐展示使用 `central-europe/`。本倉庫的 Pages 只接受預設分支啟動的發布。維護者在 main 核對提交後執行 **Publish TripWeave**，只有要用這筆提交建立新版本時才勾選 **new_tag**。既有標籤請維持未勾選。官方 v1.2.0 先封裝 MIT 部署包，再依 SHA-256 清單驗證另行授權的展示素材，建置第二份指南、執行瀏覽器驗收與截圖。一般分支倉庫與部署包只提供開源範例。請勿把展示素材分支合併進範本。
 
 ### C. Firebase Hosting
 
