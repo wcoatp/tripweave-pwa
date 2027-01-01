@@ -1,4 +1,22 @@
-# A trip in 12 screens · 十二個旅行畫面
+# Central Europe · 中歐旗艦展示 v1.1.0
+
+[Open the showcase · 體驗中歐版](https://wcoatp.github.io/tripweave-pwa/central-europe/) · [Credits and terms · 影像來源與授權](../THIRD_PARTY_NOTICES.md)
+
+These captures use simulated mobile screens. Xiaoli and the editorial content are reserved. See the [individual photo credits](https://wcoatp.github.io/tripweave-pwa/central-europe/#/credits) for the terms of the resized and cropped photographs.
+
+以下為 Chromium 手機模擬畫面。小栗與旅行文章保留權利，攝影作品與縮圖裁切另依原作授權。
+
+| View · 畫面 | English | 繁體中文 |
+| --- | --- | --- |
+| Overview · 總覽 | [<img alt="Overview · 總覽 en" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-home.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-home.png) | [<img alt="Overview · 總覽 zh-TW" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-home.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-home.png) |
+| Xiaoli · 小栗 | [<img alt="Xiaoli · 小栗 en" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-helper.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-helper.png) | [<img alt="Xiaoli · 小栗 zh-TW" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-helper.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-helper.png) |
+| Vienna · 維也納 | [<img alt="Vienna · 維也納 en" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-day.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-day.png) | [<img alt="Vienna · 維也納 zh-TW" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-day.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-day.png) |
+| Route · 路線 | [<img alt="Route · 路線 en" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-map.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-map.png) | [<img alt="Route · 路線 zh-TW" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-map.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-map.png) |
+| Reading · 故事 | [<img alt="Reading · 故事 en" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-story.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-story.png) | [<img alt="Reading · 故事 zh-TW" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-story.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-story.png) |
+
+## Portugal · 葡萄牙開源版 v1.0.0
+
+### A trip in 12 screens · 十二個旅行畫面
 
 [How to use the app](USER_GUIDE.md) · [操作指南](USER_GUIDE.md#出發前先準備好) · [Privacy](PRIVACY.md)
 

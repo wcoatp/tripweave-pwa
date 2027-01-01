@@ -1,23 +1,23 @@
-# TripWeave v1.0.0 · Your Journey, Your App
+# TripWeave v1.1.0 · Central Europe by the water
 
-[Explore Portugal](https://wcoatp.github.io/tripweave-pwa/) · [Screens and walkthroughs](https://github.com/wcoatp/tripweave-pwa/blob/v1.0.0/docs/SCREENSHOTS.md) · [繁體中文](https://github.com/wcoatp/tripweave-pwa/blob/v1.0.0/README.zh-TW.md)
+[**Explore Central Europe · 中歐旗艦展示**](https://wcoatp.github.io/tripweave-pwa/central-europe/) · [Portugal starter · 葡萄牙開源版](https://wcoatp.github.io/tripweave-pwa/) · [繁體中文](https://github.com/wcoatp/tripweave-pwa/blob/v1.1.0/README.zh-TW.md)
 
-Take a three-day journey through Lisbon, Sintra and Porto. Change languages as you explore, tap a stop on the route and save notes or a picture on the device. Open **More → Offline access** before you leave.
+Follow the Danube in Budapest, look for Vienna’s tiled roofs and end beside the Vltava in Prague. The new showcase follows 41 stops over 14 days, with a short story at every stop in English and Traditional Chinese.
 
-- **Travelers** can open the demo in a browser or follow the in-app steps to add it to their Home Screen.
-- **Creators** can edit the itinerary, dates and artwork in the source. Use Node.js 22.2+ and run `npm ci`, then `npm run release`.
-- **Hosts** can download `tripweave-pwa-v1.0.0.zip` and `SHA256SUMS.txt`, verify the checksum, then extract the archive contents to an HTTPS directory. See the [deployment guide](https://github.com/wcoatp/tripweave-pwa/blob/v1.0.0/docs/DEPLOYMENT.md).
+- Choose **Before** to check offline access, **On the road** to explore day 7 in Vienna or **Back home** to write about Prague. Dates, times and weather are simulated.
+- **Tap Xiaoli** for the day plan, route, photo journal, weather sample, installation steps and offline help. [See the mobile screens](https://github.com/wcoatp/tripweave-pwa/blob/v1.1.0/README.md).
+- **Build your own** with the three-day Portugal starter. Its URL is unchanged. Open each guide online once and wait for **Saved offline**. Journal entries stay in the browser and do not transfer between guides.
 
-This is the first public baseline. No migration is needed. The guide uses one trip time zone. Route sketches show the order of stops. External directions and live forecasts need a connection. Browser data can be cleared. Keep originals separately. Chromium phone profiles and example data illustrate the flows. Camera prompts, installation menus and storage behavior vary by browser and device.
+The deployment files are `tripweave-pwa-v1.1.0.zip` and `SHA256SUMS.txt`. Verify the checksum before extracting to an HTTPS directory. The ZIP contains the MIT core and Portugal starter. The Central Europe showcase uses a separate branch. Xiaoli and the showcase stories are reserved. [Photo credits](https://wcoatp.github.io/tripweave-pwa/central-europe/#/credits) list the terms for each image.
 
 ## 繁體中文
 
-從里斯本、辛特拉到波多，試著用三天走一趟葡萄牙。點選景點、切換語言，為每天留一段文字或照片。出發前到「更多 → 離線使用」確認準備狀態。
+從布達佩斯的多瑙河岸出發，抬頭看看維也納的彩瓦，最後回到布拉格的伏爾塔瓦河畔。中歐旗艦展示跨越三國七座城鎮，14 天共 41 站，每一站都有中英雙語短文。
 
-- 旅伴可直接開啟示範站，依 App 內指引加到手機主畫面。
-- 製作者可下載原始碼，修改行程、日期和插畫後重新建置。
-- 架站時請下載部署 ZIP 與校驗清單，驗證 SHA-256 後解壓到獨立的 HTTPS 目錄。
+- **切換時段** · 「行前」先確認離線準備，「旅途中」走進第 7 天的維也納，「回程後」為布拉格留一筆回憶。日期、時刻與天氣均為模擬。
+- **點小栗** · 打開當天行程、路線地圖、拍照與筆記、模擬天氣、安裝教學與離線使用。
+- **製作自己的旅程** · 沿用原網址的葡萄牙三日範例。兩個版本各自開啟一次，等到「已備妥離線行程」。筆記保存在目前瀏覽器，兩版之間不會自動移轉。
 
-這是首個公開版本，沒有舊版資料需要移轉。一趟行程共用一個時區，路線圖用來呈現站點順序。外部導航與即時預報需要網路。筆記存在目前瀏覽器，請另存重要照片。教學使用 Chromium 手機模擬與示範資料，實機選單、相機權限和儲存行為可能不同。
+架站請下載 `tripweave-pwa-v1.1.0.zip` 與 `SHA256SUMS.txt`，驗證後再解壓至 HTTPS 網站目錄。部署包提供 MIT 核心與葡萄牙範例。中歐展示素材使用獨立分支，小栗及展示短文保留權利，照片請見[各自的授權與來源](https://wcoatp.github.io/tripweave-pwa/central-europe/#/credits)。
 
-[MIT](https://github.com/wcoatp/tripweave-pwa/blob/v1.0.0/LICENSE) · [Service terms and credits](https://github.com/wcoatp/tripweave-pwa/blob/v1.0.0/THIRD_PARTY_NOTICES.md)
+[Upgrade guide · 版本差異](https://github.com/wcoatp/tripweave-pwa/blob/v1.1.0/docs/VERSIONS.md) · [Deployment · 部署](https://github.com/wcoatp/tripweave-pwa/blob/v1.1.0/docs/DEPLOYMENT.md) · [MIT](https://github.com/wcoatp/tripweave-pwa/blob/v1.1.0/LICENSE) · [Rights and services · 權利說明](https://github.com/wcoatp/tripweave-pwa/blob/v1.1.0/THIRD_PARTY_NOTICES.md)
