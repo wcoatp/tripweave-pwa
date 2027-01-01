@@ -110,10 +110,21 @@ async function lineTest(lang,ios,width){
     await profile.route('**/*', async route => {
       const url = new URL(route.request().url())
       if (!url.href.startsWith(base)) return route.abort()
-      const response = await profile.request.get(origin + url.pathname + url.search, {maxRedirects:0})
-      await route.fulfill({response})
+      const response = await fetch(origin + url.pathname + url.search, {redirect:'error'})
+      await route.fulfill({
+        status:response.status, contentType:response.headers.get('content-type') || 'application/octet-stream',
+        body:Buffer.from(await response.arrayBuffer())
+      })
     })
     return profile
+  }
+  async function closePhone(tab) {
+    // Lazy images may still be loading when the article heading is visible.
+    // Stop new requests, then drain route handlers before disposing the profile.
+    const profile = tab.context()
+    await tab.close()
+    await profile.unrouteAll({behavior:'wait'})
+    await profile.close()
   }
   const context=await phone(opts)
   context.setDefaultTimeout(12000)
@@ -149,7 +160,7 @@ async function lineTest(lang,ios,width){
   await page.reload()
   await page.locator('article').waitFor()
   assert.equal(await dlg.count(),0)
-  await context.close()
+  await closePhone(page)
   const outside=await phone({...opts,userAgent:profile.userAgent})
   outside.setDefaultTimeout(12000)
   const web=await outside.newPage()
@@ -160,7 +171,7 @@ async function lineTest(lang,ios,width){
   await web.goto(link.href)
   await web.locator('article h1').waitFor()
   assert.equal(await web.locator('dialog[open]').count(),0)
-  await outside.close()
+  await closePhone(web)
   console.log('LINE handoff passed',lang,width,ios?'iOS':'Android')
 }
 
