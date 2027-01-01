@@ -1,0 +1,9 @@
+dist/
+node_modules/
+.DS_Store
+release/
+.artifacts/
+.firebase/
+.firebaserc
+.env*
+*.log
