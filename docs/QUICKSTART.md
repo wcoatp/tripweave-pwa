@@ -10,7 +10,7 @@ Use sample notes in the demo. Journal entries belong to that browser’s storage
 
 ## Run your own copy
 
-Install [Node.js](https://nodejs.org/) 22.2.0 or later with npm (24 recommended). Download and extract [the v1.0.0 source](https://github.com/wcoatp/tripweave-pwa/archive/refs/tags/v1.0.0.zip), or clone the repository. Open a terminal in the folder containing `package.json`.
+Install [Node.js](https://nodejs.org/) 22.2.0 or later with npm (24 recommended). Download and extract [the v1.1.0 source](https://github.com/wcoatp/tripweave-pwa/archive/refs/tags/v1.1.0.zip), or clone the repository. Open a terminal in the folder containing `package.json`.
 
 ```sh
 npm ci
@@ -27,7 +27,7 @@ Open [the local preview](http://127.0.0.1:4173/) on the **same computer**. The [
 2. Stop the preview with Ctrl+C. Run `npm run build`, `npm test` and `npm start` again.
 3. Visit the preview online and check the title in **Overview** in both languages. If you still see the old guide, let the new version download, close every tab and installed window using this preview, then reopen it.
 
-Continue with [dates, stops and branding](CUSTOMIZATION.md). For a prebuilt site, use the **tripweave-pwa-v1.0.0.zip** release asset and [deployment guide](DEPLOYMENT.md).
+Continue with [dates, stops and branding](CUSTOMIZATION.md). For a prebuilt site, use the **tripweave-pwa-v1.1.0.zip** release asset and [deployment guide](DEPLOYMENT.md).
 
 | Symptom | What to check |
 | --- | --- |
@@ -46,7 +46,7 @@ Continue with [dates, stops and branding](CUSTOMIZATION.md). For a prebuilt site
 
 ### 想製作自己的行程
 
-安裝含 npm 的 [Node.js](https://nodejs.org/) 22.2.0 以上版本（建議 24），下載並解壓縮 [v1.0.0 原始碼](https://github.com/wcoatp/tripweave-pwa/archive/refs/tags/v1.0.0.zip)，或複製程式倉庫。在有 `package.json` 的目錄開啟終端機，依序執行上方四個指令。
+安裝含 npm 的 [Node.js](https://nodejs.org/) 22.2.0 以上版本（建議 24），下載並解壓縮 [v1.1.0 原始碼](https://github.com/wcoatp/tripweave-pwa/archive/refs/tags/v1.1.0.zip)，或複製程式倉庫。在有 `package.json` 的目錄開啟終端機，依序執行上方四個指令。
 
 在**同一台電腦**開啟[本機預覽](http://127.0.0.1:4173/)。另有[子路徑預覽](http://127.0.0.1:4173/tripweave-pwa/)可模擬 GitHub Pages 的目錄結構。確認封面、每日清單和景點頁都能顯示。本機伺服器僅接受這台電腦的連線，手機實測請使用[自己架設的 HTTPS 網站](DEPLOYMENT.md)。
 
@@ -56,7 +56,7 @@ Continue with [dates, stops and branding](CUSTOMIZATION.md). For a prebuilt site
 2. 按 Ctrl+C 停止預覽，再依序執行 `npm run build`、`npm test`、`npm start`。
 3. 連線開啟預覽，在「總覽」切換語言核對標題。若仍顯示舊版，等新版下載完成，關閉所有開著這份預覽的分頁與已安裝 App 視窗，再重新開啟。
 
-接著可調整[日期、景點與品牌](CUSTOMIZATION.md)。若要直接架站，可下載正式發布附件 **tripweave-pwa-v1.0.0.zip**，並參閱[部署說明](DEPLOYMENT.md)。
+接著可調整[日期、景點與品牌](CUSTOMIZATION.md)。若要直接架站，可下載正式發布附件 **tripweave-pwa-v1.1.0.zip**，並參閱[部署說明](DEPLOYMENT.md)。
 
 | 遇到的狀況 | 建議檢查 |
 | --- | --- |

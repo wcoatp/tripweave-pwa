@@ -21,7 +21,7 @@ export async function serve(req, res) {
     if (path === '/tripweave-pwa') {
       return res.writeHead(308, { Location: '/tripweave-pwa/' }).end()
     }
-    const file = path.replace(/^\/(?:tripweave-pwa\/)?/, '') || 'index.html'
+    const file = (path.endsWith('/') ? path + 'index.html' : path).replace(/^\/(?:tripweave-pwa\/)?/, '') || 'index.html'
     if (!file.split('/').every(part => /^[A-Za-z0-9_-][A-Za-z0-9_.-]*$/.test(part))) {
       return res.writeHead(404).end()
     }

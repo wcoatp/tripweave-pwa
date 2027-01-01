@@ -1,8 +1,10 @@
-# Privacy in TripWeave v1.0.0 · 隱私與資料
+# Privacy in TripWeave v1.1.0 · 隱私與資料
 
 [繁體中文](#資料放在哪裡) · [User guide](USER_GUIDE.md) · [Security reports](../SECURITY.md)
 
-This page describes the code distributed in v1.0.0. Each person who hosts a copy controls its contents, hosting provider and any changes they make. The original app has no sign-in, analytics script, automatic journal upload or continuous location tracking.
+This page describes the code distributed in v1.1.0. Each person who hosts a copy controls its contents, hosting provider and any changes they make. The original app has no sign-in, analytics script, automatic journal upload or continuous location tracking.
+
+The showcase remembers the selected preview in session storage for this tab. Its weather is simulated and the itinerary export form is only in the open starter. The two guides use separate paths but share a web origin. Use sample notes only.
 
 ## What stays on your device
 
@@ -29,9 +31,11 @@ Saved entries have no automatic expiration set by TripWeave. Storage limits, bro
 
 If you suspect unexpected sharing or exposure, [report it privately](../SECURITY.md). Please use an invented example and leave out personal details.
 
+展示版的模擬階段存在目前分頁的工作階段儲存空間。天氣為模擬資料，行程匯出表單只在開源範例提供。兩個入口使用不同路徑，但共用同一網站來源，請只填寫示範筆記。
+
 ## 資料放在哪裡
 
-以下說明適用於 v1.0.0 發布的程式。自行架站的人可以更換主機、內容或程式，請一併確認你使用的網站如何處理資料。原版無需登入，也沒有分析追蹤腳本、自動上傳筆記或持續追蹤位置的功能。
+以下說明適用於 v1.1.0 發布的程式。自行架站的人可以更換主機、內容或程式，請一併確認你使用的網站如何處理資料。原版無需登入，也沒有分析追蹤腳本、自動上傳筆記或持續追蹤位置的功能。
 
 | 資料 | 保存方式 | 如何管理 |
 | --- | --- | --- |

@@ -1,45 +1,45 @@
 # Editions and upgrades · 版本差異與更新
 
-[繁體中文](#兩條版本線)
+[繁體中文](#兩條版本線) · [Changelog](../CHANGELOG.md) · [Release notes](RELEASE.md)
 
-**TripWeave v1.0.0 is the first open-source release.** The Central Europe guide and TripWeave have independent version histories. A larger version number on the bespoke guide does not imply an upgrade for TripWeave users.
+TripWeave v1.1.0 offers two ways to try the app. Open the Central Europe showcase to follow a journey, or start with Portugal to publish your own.
 
-| Area | Central Europe v3.67.1 | TripWeave v1.0.0 |
+| Feature | [Central Europe showcase](https://wcoatp.github.io/tripweave-pwa/central-europe/) | [Portugal starter](https://wcoatp.github.io/tripweave-pwa/) |
 | --- | --- | --- |
-| Audience | Travelers on a specific 14-day itinerary | People building and using their own guides |
-| Trip | Fixed dates and regional editorial coverage | A three-day Portugal example, with configurable dates, stops and destination labels |
-| Language | Traditional Chinese and English | English and Traditional Chinese, including sample content |
-| Brand | A dedicated character and artwork | Replaceable logo, colors and optional guide illustration |
-| Offline use | Dedicated trip materials | Built-in itinerary, local artwork and route diagram after initial download |
-| Distribution | A separately managed Firebase site | Static site for GitHub Pages, Firebase Hosting or your own HTTPS server |
-| Rights | Owners retain their content and character rights | MIT for the distributed project, with [separate service terms](../THIRD_PARTY_NOTICES.md) |
+| Journey | 14 days, 7 towns and cities, 41 bilingual stories | 3 days in Lisbon, Sintra and Porto |
+| Time | Preview five days before departure, day 7 in Vienna or the return home | Follow the current date in the trip’s time zone |
+| On the road | Tap Xiaoli for the day, route, journal, sample weather, installation or offline help | Browse the daily plan and optionally request a live forecast |
+| Imagery | One credited photograph per day, from several seasons | Original vector illustrations you can replace |
+| Customization | Read the showcase online or offline | Download settings in **More → Make it yours**, edit the stops and rebuild |
+| Distribution | Separate publishing branch and site path | Default branch, source release and deployment ZIP |
+| Rights | Xiaoli and the stories are reserved. [Photo terms](https://wcoatp.github.io/tripweave-pwa/central-europe/#/credits) vary by image. | [MIT](../LICENSE) code, documentation text and sample. [Service terms](../THIRD_PARTY_NOTICES.md) apply separately. |
 
-### What transfers?
+Both guides support English and Traditional Chinese, route sketches, offline reading after the initial download, and photo journals stored in the browser. The Central Europe dates and times are fictional.
 
-A new installation starts with its own guide. No previous site is contacted to import its schedule, private notes or photos. Existing travelers can keep using their original address. If you maintain your own guide, start from the [sample format](CUSTOMIZATION.md) with text and artwork you have permission to distribute.
+### Upgrading from v1.0.0
 
-### Before a future update
+The [Portugal URL](https://wcoatp.github.io/tripweave-pwa/) is unchanged. Existing Portugal users can keep their bookmark or Home Screen icon. Visit the [showcase URL](https://wcoatp.github.io/tripweave-pwa/central-europe/) separately and wait for **Saved offline** there too. The app keeps each guide’s journal separate by site path, trip ID and day position. It does not copy entries between guides. Both public demos share a web origin, so use sample entries. See [privacy and storage](PRIVACY.md).
 
-Use the [release notes](https://github.com/wcoatp/tripweave-pwa/releases) for version-specific changes, limits and migration steps. Back up your source, editable trip data and artwork. Keep a copy of the currently deployed build. Check the update with sample data in a separate preview before publishing. A copy of the website files does **not** back up travelers’ local journal entries.
+For a custom deployment, back up your source, artwork, itinerary and important journal entries first. Test the update on a separate preview. Keep the existing site path, trip ID and day order to retain the journal associations. A website backup excludes browser data. The [24 Portugal screenshots and three walkthroughs](SCREENSHOTS.md) document v1.0.0.
 
 ## 兩條版本線
 
-**TripWeave v1.0.0 是第一個開源版本。** 中歐專屬站與 TripWeave 各自編號、各自更新，兩邊的版號無法直接比較新舊。
+TripWeave v1.1.0 提供兩種體驗。想看完整旅程，先開中歐旗艦展示。想自己做一本指南，從葡萄牙開源範例開始。
 
-| 項目 | 中歐專屬版 v3.67.1 | TripWeave v1.0.0 |
+| 項目 | [中歐旗艦展示](https://wcoatp.github.io/tripweave-pwa/central-europe/) | [葡萄牙開源範例](https://wcoatp.github.io/tripweave-pwa/) |
 | --- | --- | --- |
-| 使用對象 | 參加固定 14 天旅程的旅伴 | 想製作或使用自己旅行指南的人 |
-| 行程 | 既定日期及專屬地區內容 | 內附葡萄牙三日範例，可調整日期、站點及目的地名稱 |
-| 語言 | 繁中、英文 | 英文、繁中，含雙語示範內容 |
-| 品牌 | 專屬角色及圖像 | 可換標誌、配色及選用的助手插圖 |
-| 離線使用 | 該趟旅行的專屬資料 | 首次下載後可看行程、內附插圖及路線示意圖 |
-| 部署 | 獨立管理的 Firebase 網站 | 可架於 GitHub Pages、Firebase Hosting 或自己的 HTTPS 伺服器 |
-| 權利 | 專屬內容和角色權利由原權利人保留 | 隨專案提供的內容採 MIT，另見[外部服務條款](../THIRD_PARTY_NOTICES.md) |
+| 旅程 | 14 天、7 座城鎮、41 篇雙語景點短文 | 3 天遊里斯本、辛特拉與波多 |
+| 日期 | 模擬出發前 5 天、旅途第 7 天的維也納、回程後 | 依旅程時區判斷今天的行程 |
+| 旅途工具 | 點小栗開啟當日行程、地圖、圖文筆記、模擬天氣、安裝及離線教學 | 瀏覽每日行程，也可主動查詢即時預報 |
+| 影像 | 每日一張主題照片，拍攝季節各異 | 可自行替換的原創向量插畫 |
+| 自訂 | 供線上及離線閱覽 | 到「更多 → 自訂旅程」下載設定檔，修改景點後重新建置 |
+| 發布方式 | 獨立展示分支及網站路徑 | 預設分支、版本原始碼與部署 ZIP |
+| 權利 | 小栗與短文保留權利，照片依[個別授權](https://wcoatp.github.io/tripweave-pwa/central-europe/#/credits)使用 | 程式、文件文字和範例採 [MIT](../LICENSE)，另見[外部服務條款](../THIRD_PARTY_NOTICES.md) |
 
-### 舊資料會跟著過來嗎？
+兩版都能切換繁中與英文、查看路線示意圖、下載完成後離線閱讀，並在瀏覽器保存圖文筆記。中歐版日期與時刻僅供模擬。
 
-新安裝的 App 會載入自己的行程，不會連回舊站匯入行程、筆記或照片。原有旅伴繼續使用原網址即可。想自建一份新指南，請依[範例格式](CUSTOMIZATION.md)填入有權公開散布的文字和圖像。
+### 從 v1.0.0 更新
 
-### 往後更新前
+[葡萄牙版網址](https://wcoatp.github.io/tripweave-pwa/)維持不變，可繼續使用原有書籤或主畫面圖示。請另開[中歐版](https://wcoatp.github.io/tripweave-pwa/central-europe/)，等到出現「已備妥離線行程」。App 依網站路徑、旅程識別碼與天數順序區分筆記，兩版之間不會自動複製內容。兩個公開範例共用網站來源，建議用示範資料試寫。詳見[隱私與儲存](PRIVACY.md)。
 
-請先看[版本發布說明](https://github.com/wcoatp/tripweave-pwa/releases)，核對該版改動、已知限制與移轉步驟。備份原始碼、行程資料和圖像，保留目前已部署的網站檔案。先用示範資料在獨立環境驗證，再更新網站。備份網站檔案**不會**一併備份旅伴手機裡的筆記。
+自行架站時，請先備份原始碼、圖像、行程和重要筆記，在獨立環境測試。保留原有路徑、旅程識別碼與天數順序，筆記才能對應到原本的行程。網站備份不含瀏覽器內的資料。[葡萄牙版 24 張截圖與 3 段動畫](SCREENSHOTS.md)為 v1.0.0 存檔。

@@ -28,16 +28,17 @@ function installation({t,icon,installed,prompt}) {
 export function toolsPage(ctx) {
   const {view,trip,t,icon,link,names,heading,esc}=ctx;
   const row = (key,glyph)=>link(key,names[key],glyph,'row');
-  const title = heading(esc(trip.brand)+' · v1.0.0',names[view]);
+  const title = heading(esc(trip.brand)+' · v1.1.0',names[view]);
   const body = {
-    more:()=>`<div class="menu">${row('guide','note')}${row('install','phone')}${row('offline','download')}${row('weather','sun')}${row('customize','plus')}${row('changes','day')}${row('privacy','privacy')}${row('about','info')}
+    more:()=>`<div class="menu">${row('guide','note')}${row('install','phone')}${row('offline','download')}${row('weather','sun')}${ctx.edition ? row('credits','info') : row('customize','plus')}${row('changes','day')}${row('privacy','privacy')}${row('about','info')}
+      ${ctx.edition ? `<a href="../" class="row">${icon('globe')}${t('Portugal · MIT starter','葡萄牙 · MIT 範例')}</a>` : ''}
       ${external(repo+'/issues',t('Report an issue','問題回報'))}</div>`,
     guide:()=>instructions([
-      ['day',t('Find the day','查看每日安排'),t('Open a day from Overview. During the trip a fresh launch opens today in the trip time zone. Tap a stop for its story.','在總覽選日期。旅途中從首頁網址啟動會依旅程時區開啟今天的行程。點景點可閱讀介紹。')],
+      ['day',t('Find the day','查看每日安排'),ctx.edition ? t('Choose Before, On the road or Back home in Overview. All dates are simulated.','從總覽切換行前、旅途中或回程後。行程與日期皆為模擬。') : t('Open a day from Overview. During the trip a fresh launch opens today in the trip time zone. Tap a stop for its story.','在總覽選日期。旅途中從首頁網址啟動會依旅程時區開啟今天的行程。點景點可閱讀介紹。')],
       ['map',t('Follow the route','查看路線'),t('Select a pin to see a stop. Locate me asks for your position once. Use Google Maps online for directions.','選編號查看景點。「我的位置」只定位一次，實際導航請連網開啟 Google 地圖。')],
       ['camera',t('Keep a memory','留下回憶'),t('Open Journal for a day, type a note or choose a photo, then save it on this device.','選好日期，在筆記寫下回憶或選張照片，按「儲存」，保存在這台裝置。')],
       ['globe',t('Read in your language','切換語言'),t('Tap 繁中 above to read in Traditional Chinese. Tap EN to switch back.','點右上角 EN 閱讀英文，按繁中切回中文。')],
-      ['sun',t('Check the weather','查天氣'),t('Weather uses the first stop of the selected day. Forecasts cover the next three days from now.','以所選日第一站作為地點，預報從查詢當天起算三天。')]
+      ['sun',t('Check the weather','查天氣'),ctx.edition ? t('All weather here is fictional.','這裡只提供模擬天氣。') : t('Weather uses the first stop of the selected day. Forecasts cover the next three days from now.','以所選日第一站作為地點，預報從查詢當天起算三天。')]
     ],icon)+row('install','phone')+row('offline','download'),
     install:()=>installation(ctx)+row('offline','download'),
     offline:()=>`<div class="hint">${icon('download')}<b data-cache></b></div>`+instructions([
@@ -54,13 +55,13 @@ export function toolsPage(ctx) {
         <button class="action" type="submit">${icon('download')}${t('Download trip.json','下載 trip.json')}</button>
         <output role="status"></output>
       </form><p>${external(repo+'/blob/main/docs/CUSTOMIZATION.md',t('Customization guide','自訂說明'))}</p>`,
-    changes:()=>`<h2>${t('First open-source release','首個開源版本')}</h2><p>${t('Build a guide from one itinerary file. Switch languages, save days offline and keep a journal on this device.','一份行程檔即可建立指南，支援雙語切換、離線看行程，並在裝置保存圖文筆記。')}</p>
+    changes:()=>`<h2>${t('Two ways to explore','兩種旅行體驗')}</h2><p>${t('Preview two weeks in Central Europe or build your own guide with the Portugal example.','模擬中歐兩週散步，或用葡萄牙開源範例自訂旅程。')}</p><h2>1.0 · ${t('First open-source release','首個開源版本')}</h2><p>${t('Build a guide from one itinerary file. Switch languages, save days offline and keep a journal on this device.','一份行程檔即可建立指南，支援雙語切換、離線看行程，並在裝置保存圖文筆記。')}</p>
       ${external(repo+'/releases',t('All releases','歷次發布'))}`,
     privacy:()=>`<p>${t('Language, journal entries and reduced photos stay in this browser. Clearing site data can erase them. Delete individual entries in Journal. Save originals separately.','語言設定、筆記與縮圖存在目前的瀏覽器。清除網站資料可能刪除紀錄。可在筆記逐筆刪除，請另外保存原始照片。')}</p>
-      <p>${t('Your position is used locally only on request. The optional forecast sends approximate stop coordinates and your IP to Open-Meteo. External maps receive the selected destination.','只有你點選時才取得目前位置，並僅在本機使用。選用預報會將景點的概略座標及 IP 傳給 Open-Meteo。外部地圖會收到所選目的地。')}</p>
+      <p>${ctx.edition ? t('Weather is simulated. Your position stays on this device. Opening an external map shares the selected destination.','天氣是模擬資料。定位只在本機使用，開啟外部地圖會傳送所選的目的地。') : t('Your position is used locally only on request. The optional forecast sends approximate stop coordinates and your IP to Open-Meteo. External maps receive the selected destination.','只有你點選時才取得目前位置，並僅在本機使用。選用預報會將景點的概略座標及 IP 傳給 Open-Meteo。外部地圖會收到所選目的地。')}</p>
       <p>${t('The host receives ordinary web requests. There is no account or analytics script.','主機會收到一般網頁請求。本程式沒有帳號或流量分析腳本。')}</p>`,
     about:()=>`<img alt="" class="badge" src="${trip.logo}"><h2>TripWeave</h2><p>${t('Your journey, your app. A bilingual travel guide you can host yourself.','你的旅程，你的專屬 App。你可以自行架設的雙語旅行指南。')}</p>
-      <p>${external(repo,'GitHub')} · <a href="./LICENSE" download>MIT</a> · <a href="./THIRD_PARTY_NOTICES.md" download>${t('Credits','授權說明')}</a></p>${row('changes','day')}`
+      ${ctx.edition ? row('credits','info') : ''}<p>${external(repo,'GitHub')} · <a href="./LICENSE" download>${t('Code · MIT','程式 · MIT')}</a> · <a href="./THIRD_PARTY_NOTICES.md" download>${t('Credits','授權說明')}</a></p>${row('changes','day')}`
   };
   return `<section class="tools">${view==='more'?'':`<a class="return" href="#/more">${icon('back')}${names.more}</a>`}${title}${body[view]()}</section>`;
 }

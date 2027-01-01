@@ -24,6 +24,10 @@ function collect(prefix = '') {
   }
 }
 collect()
+if(paths.some(name=>name.startsWith('central-europe/')) ||
+    JSON.parse(readFileSync(join(dist,'trip.json'))).edition==='showcase'){
+  throw Error('Keep the showcase out of the MIT archive. Run npm run release.')
+}
 for (const name of ['index.html', 'sw.js', 'LICENSE', 'THIRD_PARTY_NOTICES.md']) {
   if (!paths.includes(name)) throw new Error('Missing ' + name)
 }
