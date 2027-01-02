@@ -1,5 +1,20 @@
 # Changelog · 版本紀錄
 
+## 1.7.0 · Build a guide with AI · 用 AI 做自己的旅遊 App
+
+The following development checkpoints are combined into one release candidate. 中間版本為開發檢查點，統一收錄於本次候選版。
+
+| Version | English | 繁體中文 |
+| --- | --- | --- |
+| 1.2.1 | Keep the selected map stop on language changes and shared links. Separate nearby pins and support more spellings. | 地圖選站可保留與分享，圖釘錯開，搜尋支援別名與語序變化。 |
+| 1.3.0 | Add photo credits, field notes, 14 introductions and seven intercity transitions. | 41 站實景和延伸閱讀、14 天導讀、7 段跨城說明。 |
+| 1.4.0 | Offer opt-in location, destination forecasts, calendar export, checklists and meeting points. | 可選定位、目的地預報、行事曆、行李與集合地點。 |
+| 1.5.0 | Add a private ticket wallet, six-currency expense log, photo journal, print layout and encrypted backup preview. | 本機票券、六幣別支出、圖文回憶錄、列印與加密備份檢閱。 |
+| 1.6.0 | Keep stories expanded across languages. Check both editions, data migration, responsive layouts and release boundaries. | 切換語言保留展開段落，擴充雙版本、資料升級、響應式排版與授權分離驗收。 |
+| 1.7.0 | Add an editable MIT starter, an offline bilingual walkthrough, four AI prompts, a two-day example and a local itinerary checker. Verify a new build from the ZIP. | 新增可編輯的 MIT 範本、雙語離線教學、四種 AI 指令、兩日練習與本機行程檢查，並從下載包重新建置驗收。 |
+
+[Get started](START-HERE.md) · [AI walkthrough](docs/AI_GUIDE.md) · [繁中教學](docs/AI_GUIDE.zh-TW.md)
+
 ## [1.2.0](https://github.com/wcoatp/tripweave-pwa/releases/tag/v1.2.0)
 
 ### Smart Travel Companion · 智慧旅行小幫手
