@@ -42,10 +42,16 @@ function portrait(pose, trip) {
   return `<span class="tw-portrait" data-pose="${pose}" aria-hidden="true"><img alt="" src="${esc(source)}"></span>`;
 }
 
-function tip({t,trip,day,view,edition,phase}) {
+function sampleOnly({trip,edition}) {
+  return !edition && trip.weather === false;
+}
+
+function tip(ctx) {
+  const {t,trip,day,view,edition,phase} = ctx;
   if (view === 'map') return t('Pick a number to see a stop. Location is optional.','點選編號看景點，不必開啟定位。');
   if (view === 'journal' || view === 'place') return t('What would you like to remember from this stop?','這一站，有哪個小細節值得記下來？');
-  if (view === 'weather') return edition ? t('Try the sample forecast before choosing what to pack.','這裡的天氣是示範資料，出門前記得確認實際預報。') :
+  if (view === 'weather' && sampleOnly(ctx)) return t('This guide shows sample weather only. Check a local forecast before you go.','這裡只有模擬天氣，出門前請另查當地預報。');
+  if (view === 'weather') return edition ? t('Check the date above the forecast. The sample is fictional.','先看看預報上方的日期。「示範資料」是模擬天氣。') :
     t('Check the forecast for your first stop.','出發前，看看第一站的天氣。');
   if (edition && phase === 'before') return t('Save the guide while you’re online.','趁還有網路，先確認行程已經存好。');
   if (edition && phase === 'after') return t('Revisit a day in your journal.','挑一天，看看當時留下的筆記。');
@@ -59,7 +65,7 @@ export function companion(ctx, prefs = settings()) {
   const face = hasCharacter(ctx) && prefs.mascot ? portrait(poseFor(view),trip) : '';
   const title = face ? t('Xiaoli','小栗') : name;
   const action = (target, label, glyph, suffix='') =>
-    `<a href="#/${target}${suffix}" data-quick="${target}">${icon(glyph)}${label}</a>`;
+    `<a href="${target==='map' && ctx.mapTarget ? ctx.mapTarget : '#/'+target+suffix}" data-quick="${target}">${icon(glyph)}${label}</a>`;
   const suffix = '/'+day;
   return `<button type="button" data-top hidden aria-label="${t('Back to top','回到頁首')}">${icon('arrow')}</button>
     <button type="button" data-buddy aria-haspopup="dialog" aria-controls="quick-tools" aria-expanded="false"
@@ -72,7 +78,7 @@ export function companion(ctx, prefs = settings()) {
         ${action('map', t('Route map','路線地圖'),'map',suffix)}
         <button type="button" data-quick="camera">${icon('camera')}${t('Camera','拍照')}</button>
         ${action('journal', t('Journal','筆記'),'note',suffix)}
-        ${action('weather', edition ? t('Sample weather','模擬天氣') : t('Weather','天氣'),'sun',suffix)}
+        ${action('weather', sampleOnly(ctx) ? t('Sample weather','模擬天氣') : t('Weather','天氣'),'sun',suffix)}
         ${action('install', t('Install guide','安裝教學'),'phone')}
       </div>
       <div class="tw-links">${action('offline', t('Offline access','離線使用'),'download')}

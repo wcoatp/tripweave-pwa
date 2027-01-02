@@ -1,0 +1,141 @@
+{
+  "id": "harbour-walk-2027",
+  "brand": "Harbour Walks",
+  "title": {
+    "en": "Two days by the harbour",
+    "zh-TW": "河港兩日散步"
+  },
+  "subtitle": {
+    "en": "Two walks to the water, one in Lisbon and one in Porto. Dates and times are for practice.",
+    "zh-TW": "在里斯本和波多各走一段下坡路，終點都在水邊。日期與時間為教學示範。"
+  },
+  "country": {
+    "en": "Portugal",
+    "zh-TW": "葡萄牙"
+  },
+  "start": "2027-09-18",
+  "timeZone": "Europe/Lisbon",
+  "weather": false,
+  "theme": {
+    "primary": "#155064",
+    "accent": "#99401e"
+  },
+  "logo": "assets/mark.svg",
+  "cover": "assets/porto.svg",
+  "assistant": null,
+  "days": [
+    {
+      "localName": "Lisboa",
+      "city": {
+        "en": "Lisbon",
+        "zh-TW": "里斯本"
+      },
+      "title": {
+        "en": "From the rooftops to the Tagus",
+        "zh-TW": "從一片紅瓦走到塔霍河"
+      },
+      "intro": {
+        "en": "Take two pictures of the river this morning. For the first, leave room for the city. For the second, see how close you can get to a picture of nothing but water.",
+        "zh-TW": "今天早上替河拍兩張照片。第一張把城也收進來，第二張試試看，能不能讓畫面裡只剩下水。"
+      },
+      "stops": [
+        {
+          "time": "09:15",
+          "lat": 38.7118,
+          "lng": -9.1301,
+          "localName": "Miradouro de Santa Luzia",
+          "title": {
+            "en": "Santa Luzia lookout",
+            "zh-TW": "聖露西亞觀景台"
+          },
+          "image": "assets/tiles.svg",
+          "text": {
+            "en": "Find a gap between two red roofs where a sliver of the Tagus shows through. Keep both roofs in the frame so you can see how high above the river you started.",
+            "zh-TW": "找找哪兩片紅瓦之間，剛好露出一小截塔霍河。把兩邊屋頂都留在照片裡，到了河邊再看，就知道早上站得有多高。"
+          }
+        },
+        {
+          "time": "10:45",
+          "lat": 38.7076,
+          "lng": -9.1366,
+          "localName": "Praça do Comércio",
+          "aliases": ["Terreiro do Paço"],
+          "title": {
+            "en": "Commerce Square",
+            "zh-TW": "商業廣場"
+          },
+          "image": "assets/lisbon.svg",
+          "text": {
+            "en": "Cross the square towards the river. If a boat has just gone by, zoom in on the wake. Compare that little patch of ripples with the smooth strip of blue in your first picture.",
+            "zh-TW": "穿過廣場往河邊走。剛好有船經過的話，把鏡頭拉近，只拍船尾留下的一小片波紋。翻出第一張照片，看看這些波紋在山坡上看起來有多平。"
+          }
+        }
+      ]
+    },
+    {
+      "localName": "Porto",
+      "aliases": ["Oporto", "波爾圖"],
+      "city": {
+        "en": "Porto",
+        "zh-TW": "波多"
+      },
+      "title": {
+        "en": "A train on the wall, a boat on the Douro",
+        "zh-TW": "牆上的火車，杜羅河上的船"
+      },
+      "intro": {
+        "en": "Today, look for two ways to travel. One is painted on the station wall. With a little luck, the other will pass you on the river.",
+        "zh-TW": "今天找兩種交通工具。一種畫在車站的牆上，另一種，運氣好的話，會從你眼前的河面經過。"
+      },
+      "connection": {
+        "en": "This walk starts in Porto. Arrange your trip from Lisbon separately. The time below is for the walk, not a train arrival.",
+        "zh-TW": "這段散步從波多開始。里斯本到波多的交通請另行安排，下方時間是散步的起點，沒有指定抵達班次。"
+      },
+      "stops": [
+        {
+          "time": "14:00",
+          "lat": 41.1456,
+          "lng": -8.6109,
+          "localName": "Estação de São Bento",
+          "title": {
+            "en": "São Bento station",
+            "zh-TW": "聖本篤車站"
+          },
+          "image": "assets/tiles.svg",
+          "text": {
+            "en": "Can you spot a train without going out to the platforms? Look up past the blue and white panels to the band of colour that runs around the hall.",
+            "zh-TW": "還沒走到月台，就能看見一列火車嗎？視線越過大廳裡的藍白瓷磚，抬頭找繞著牆面的一圈彩色圖帶。"
+          },
+          "story": {
+            "en": "Jorge Colaço used the upper band to tell the story of travel. Start at the train and follow the pictures backwards. What did people use to get around before the railway? Down below, the larger panels take you into scenes from Portuguese history.",
+            "zh-TW": "藝術家 Jorge Colaço 把交通工具的演變畫在牆面上方。不妨從火車那一格倒著看，找找鐵路出現以前，人們靠什麼出遠門。再把視線移到下方，大片瓷磚拼出的場景，說的是葡萄牙的歷史。"
+          },
+          "tip": {
+            "en": "Step out of the stream of passengers before you stop to look. If you have a train to catch, find your platform first.",
+            "zh-TW": "先避開進出站的人潮再停下來看。若還要搭車，先確認月台位置，剩下的時間再留給瓷磚。"
+          },
+          "shot": {
+            "en": "Try a vertical frame where two walls meet. A corner lets you show how the coloured strip turns above the blue tiles.",
+            "zh-TW": "把手機拿直，對準兩面牆交會的角落。讓人一眼就看出彩色圖帶如何在藍白瓷磚上方轉了個彎。"
+          },
+          "source": "https://www.visitportugal.com/en/content/cp-comboios-de-portugal-estacao-de-sao-bento"
+        },
+        {
+          "time": "16:00",
+          "lat": 41.1406,
+          "lng": -8.6131,
+          "localName": "Cais da Ribeira",
+          "title": {
+            "en": "Ribeira waterfront",
+            "zh-TW": "里貝拉河岸"
+          },
+          "image": "assets/porto.svg",
+          "text": {
+            "en": "Pick a stretch of river between two mooring posts and wait for a boat to enter the gap. Which caught your ear first, the boat’s engine or the water against the quay?",
+            "zh-TW": "挑兩根繫船柱當作畫框，等一艘船從中間經過。閉上眼睛回想一下，剛才先聽見的是引擎聲，還是水拍上岸的聲音？"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -15,7 +15,7 @@ function fixture(t) {
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   const write = (path, data) => writeFileSync(join(dir, path), data)
   const read = path => readFileSync(join(dir, path))
-  for (const path of ['package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'scripts/build.mjs',
+  for (const path of ['package.json', 'LICENSE', 'THIRD_PARTY_NOTICES.md', 'scripts/build.mjs','scripts/check-trip.mjs',
                       'scripts/release.mjs', 'scripts/serve.mjs', 'src/core.js', 'src/sw.js']) {
     cpSync(join(root, path), join(dir, path))
   }
@@ -120,11 +120,40 @@ test('web manifest, matching icon dimensions, deterministic ZIP and checksum', t
   assert.ok(!names.some(name => name.startsWith('.') || name.startsWith('docs/')))
 })
 
+test('a one-stop custom guide uses the same brand and colour before and after installation', t => {
+  const { dir, read, write, trip, run } = fixture(t)
+  trip.brand = 'Hike </title> "$&" <b>'
+  trip.assistant = null
+  trip.logo = trip.cover = trip.days[0].stops[0].image
+  write('src/trip.json', JSON.stringify(trip))
+  const check = spawnSync(process.execPath, ['scripts/check-trip.mjs'], { cwd: dir, encoding: 'utf8' })
+  assert.equal(check.status, 0, check.stderr)
+  assert.match(check.stdout, /1 day · 1 stop · 1 image \/ 1 天 · 1 站 · 1 張圖片/)
+  // Use the actual static placeholders, without importing the whole app into this fixture.
+  const head = readFileSync(join(root, 'src/index.html'), 'utf8').split('\n')
+    .filter(line => /<title>|name="(description|theme-color)"/.test(line)).join('\n')
+  write('src/index.html', head)
+  run('build')
+  const html = read('dist/index.html').toString()
+  assert.ok(html.includes('<title>Hike &lt;/title&gt; &quot;$&amp;&quot; &lt;b&gt;</title>'))
+  assert.ok(html.includes('<meta name="theme-color" content="#112233">'))
+  assert.ok(!html.includes(trip.brand))
+  const manifest = JSON.parse(read('dist/manifest.webmanifest'))
+  assert.equal(manifest.name, trip.brand)
+  assert.equal(manifest.short_name, trip.brand)
+  assert.equal(manifest.theme_color, trip.theme.primary)
+  const pages = spawnSync(process.execPath, ['scripts/build.mjs', '--pages'], { cwd: dir, encoding: 'utf8' })
+  assert.equal(pages.status, 0, pages.stderr)
+  assert.equal(read('dist/index.html').toString(), html)
+})
+
 test('a rejected itinerary or stray private file never replaces the last valid preview', t => {
   const { dir, trip, read, write, run } = fixture(t)
   const before = read('dist/sw.js')
   for (const change of [
     obj => { obj.start = 'not a date' },
+    obj => { obj.days[0].stops[0].bookingCode = 'private' },
+    obj => { obj.edition = 'showcase' },
     obj => { obj.logo = 'assets/missing.svg' },
     obj => { obj.cover = 'assets/missing.svg' },
     obj => { obj.assistant.image = 'assets/missing.svg' },

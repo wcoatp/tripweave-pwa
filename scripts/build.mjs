@@ -2,7 +2,8 @@ import { createHash } from 'node:crypto'
 import { lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { validateTrip } from '../src/core.js'
+import { esc, validateTrip } from '../src/core.js'
+import { checkTripData, parseTripJSON } from './check-trip.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const src = join(root, 'src')
@@ -38,27 +39,58 @@ if(showcase) {
   const trip = JSON.parse(readFile(join(exhibition,'trip.json')))
   const credits = JSON.parse(readFile(join(exhibition,'credits.json')))
   validateTrip(trip)
+  const stops = trip.days.flatMap(day=>day.stops)
+  const required = new Set([trip.cover,...trip.days.map(d=>d.cover),...stops.map(s=>s.image)])
   if (trip.id !== 'rivers-and-rail' || trip.days.length !== 14 || trip.weather !== false ||
-      trip.assistant?.image !== 'assets/guide.png' || credits.length !== 14 ||
-      new Set(credits.map(c=>c.file)).size !== 14) throw Error('Invalid showcase')
-  for(const [i,c] of credits.entries()) {
+      trip.assistant?.image !== 'assets/guide.png' || stops.length !== 41 ||
+      new Set(stops.map(s=>s.image)).size !== stops.length ||
+      trip.days.some(d=>!d.intro || !d.cover) || trip.days.filter(d=>d.connection).length !== 7 ||
+      new Set(credits.map(c=>c.file)).size !== required.size ||
+      new Set(credits.map(c=>c.url)).size !== credits.length || credits.length !== required.size)
+    throw Error('Invalid showcase')
+  for (const stop of stops) {
+    const length = ['text','story','tip','shot'].map(k=>stop[k]?.['zh-TW'] || '').join('').length
+    if (!stop.source || length<250 || length>400) throw Error('Incomplete story for '+stop.localName)
+  }
+  const seen = new Set()
+  for(const c of credits) {
     const image = 'assets/' + c.file
-    if(!/^[a-z]+\.jpg$/.test(c.file) || !c.author || !c.title || !c.license ||
+    if(!/^[a-z0-9]+\.jpg$/.test(c.file) || !c.author || !c.title || !c.license ||
+       !c.alt?.en?.trim() || !c.alt?.['zh-TW']?.trim() || !required.has(image) ||
        !c.url.startsWith('https://commons.wikimedia.org/wiki/File:') ||
-       !c.licenseUrl.startsWith('https://creativecommons.org/') ||
-       trip.days[i].stops.some(stop=>stop.image !== image)) throw Error('Credit mismatch for day '+(i+1))
-    files.set(image,readFile(join(exhibition,image)))
+       !c.licenseUrl.startsWith('https://creativecommons.org/')) throw Error('Credit mismatch for '+image)
+    const bytes = readFile(join(exhibition,image))
+    const hash = createHash('sha256').update(bytes).digest('hex')
+    if (seen.has(hash)) throw Error('Repeated photograph '+image)
+    seen.add(hash)
+    files.set(image,bytes)
   }
   files.set('assets/guide.png',readFile(join(exhibition,'assets','guide.png')))
   files.set('assets/poses.png',readFile(join(exhibition,'assets','poses.png')))
   files.set('trip.json',Buffer.from(JSON.stringify({...trip,credits,edition:'showcase'})))
-  files.set('index.html', Buffer.from(files.get('index.html').toString()
-    .replace('<title>TripWeave</title>', '<title>TripWeave · Central Europe · 中歐，沿水而行</title>')
-    .replace('#195749',trip.theme.primary)))
 }
-const trip = JSON.parse(files.get('trip.json'))
-validateTrip(trip)
-const images = [trip.logo, trip.cover, ...trip.days.flatMap(day => day.stops.map(s => s.image))]
+// Never let a custom itinerary opt into the restricted catalogue.
+const trip = showcase ? validateTrip(JSON.parse(files.get('trip.json'))) :
+  checkTripData(parseTripJSON(files.get('trip.json')))
+const brand = trip.brand.trim()
+const pageTitle = showcase ? 'TripWeave · Central Europe · 中歐，沿水而行' : brand
+// Return escaped text from a callback so dollar signs in a name stay literal.
+files.set('index.html', Buffer.from(files.get('index.html').toString()
+  .replace('<meta name="theme-color" content="#195749">', () => '<meta name="theme-color" content="'+trip.theme.primary+'">')
+  .replace('<title>TripWeave</title>', () => '<title>'+esc(pageTitle)+'</title>')))
+// Deployment-specific metadata stays out of the portable ZIP and forks.
+const portugal = trip.id === 'portugal-by-rail' && brand === 'TripWeave' && trip.title.en === 'Portugal by rail'
+if (process.argv.includes('--pages') && (showcase || portugal)) {
+  const url = 'https://wcoatp.github.io/tripweave-pwa/' + (showcase ? 'central-europe/' : '')
+  const title = showcase ? '中歐，沿水而行 · Central Europe | TripWeave' : '葡萄牙鐵道之旅 · Portugal by Rail | TripWeave'
+  const description = showcase ? '跟著小栗走訪中歐 14 天，閱讀雙語故事，離線查看每日路線。 · Explore Central Europe in 14 days with Xiaoli.' :
+    '用雙語行程、離線路線與旅行筆記，開始你的葡萄牙之旅。 · Try the open-source bilingual travel guide.'
+  const values = {type:'website',title,description,url,image:url+'assets/icon-512.png',site_name:'TripWeave'}
+  const meta = Object.entries(values).map(([key,v])=>'<meta property="og:'+key+'" content="'+v+'">').join('\n  ')
+  files.set('index.html',Buffer.from(files.get('index.html').toString()
+    .replace(/<meta name="description"[^>]*>/, '<meta name="description" content="'+description+'">\n  '+meta)))
+}
+const images = [trip.logo, trip.cover, ...trip.days.flatMap(day => [day.cover,...day.stops.map(s=>s.image)].filter(Boolean))]
 if (trip.assistant) images.push(trip.assistant.image)
 if (showcase) images.push('assets/poses.png')
 for (const image of new Set(images)) {
@@ -66,14 +98,13 @@ for (const image of new Set(images)) {
 }
 // Do not distribute unreferenced photos, editing drafts or exported credentials.
 const allowed = new Set(['trip.json','index.html','app.js','sw.js','core.js','guide.js','field.js',
-  'companion.js','companion.css','install.js','install.css','travel.js','travel.css','audit.js',
-  'ui.css','field.css','showcase.js','showcase.css','icons.js','assets/icon-192.png','assets/icon-512.png', ...images])
+  'wallet.js','wallet.css','memories.js','kit.js','kit.css','vault.js','companion.js','companion.css','install.js','install.css','travel.js','travel.css','audit.js',
+  'creator.js','creator.css','ui.css','field.css','showcase.js','showcase.css','icons.js','assets/icon-192.png','assets/icon-512.png', ...images])
 for (const name of files.keys()) {
   if (allowed.has(name)) continue
   if (name.startsWith('assets/') && /\.(svg|webp|png|jpg)$/i.test(name)) files.delete(name)
   else throw new Error('Unexpected source file: ' + name)
 }
-const brand = typeof trip.brand === 'string' && trip.brand.trim() || 'TripWeave'
 const manifest = {
   id: './', start_url: './', scope: './', display: 'standalone',
   name: showcase ? 'TripWeave · Central Europe' : brand, short_name: showcase ? 'Central Europe' : brand, background_color: '#ffffff',

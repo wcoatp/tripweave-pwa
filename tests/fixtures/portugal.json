@@ -1,0 +1,82 @@
+{
+  "id": "portugal-by-rail",
+  "brand": "TripWeave",
+  "title": {"en": "Portugal by rail", "zh-TW": "搭火車，慢遊葡萄牙"},
+  "subtitle": {"en": "From Lisbon's sunlit hills to the tiled façades of Porto.", "zh-TW": "從里斯本的向陽山坡，一路搭到波多的藍瓷街巷。"},
+  "country": {"en": "Portugal", "zh-TW": "葡萄牙"},
+  "start": "2027-05-14",
+  "timeZone": "Europe/Lisbon",
+  "weather": true,
+  "theme": {"primary": "#195749", "accent": "#b84c2d"},
+  "logo": "assets/mark.svg",
+  "cover": "assets/lisbon.svg",
+  "assistant": {
+    "image": "assets/compass.svg",
+    "tip": {"en": "Before you set off, check that your guide is saved offline.", "zh-TW": "出發前，先確認行程已經存好，搭車進隧道也能看。"}
+  },
+  "days": [
+    {
+      "localName": "Lisboa", "city": {"en":"Lisbon","zh-TW":"里斯本"},
+      "title": {"en":"Hills above the Tagus","zh-TW":"在山城看見塔霍河"},
+      "stops": [
+        {
+          "time":"09:00","lat":38.7076,"lng":-9.1366,"image":"assets/lisbon.svg",
+          "aliases":["Commerce Square","Terreiro do Paço"], "title":{"en":"Praça do Comércio","zh-TW":"商業廣場"},
+          "text":{"en":"Start at the water. Stand with your back to the river and frame the arch between the yellow arcades. Follow the paving stones inland for a coffee before the climb.","zh-TW":"先走到河岸，轉身望向廣場。兩側黃色拱廊把視線帶往街口的凱旋門。沿著石板路走進城裡，喝杯咖啡，再慢慢爬坡。"}
+        },
+        {
+          "time":"11:30","lat":38.7118,"lng":-9.1301,"image":"assets/tiles.svg",
+          "localName":"Miradouro de Santa Luzia", "title":{"en":"Santa Luzia lookout","zh-TW":"聖露西亞觀景台"},
+          "text":{"en":"Rest beneath the pergola and look for the changing blues in the tiles and the river beyond. Save a photograph with your journal entry while the morning light is soft.","zh-TW":"在花架下歇腳，看看近處的藍瓷磚，再望向遠方河面，比較兩種藍。趁上午光線柔和，拍一張照片留在筆記裡。"}
+        },
+        {
+          "time":"16:00","lat":38.7143,"lng":-9.1256,"image":"assets/lisbon.svg",
+          "localName":"Alfama", "title":{"en":"Alfama lanes","zh-TW":"阿爾法瑪老街"},
+          "text":{"en":"Leave time to wander. Watch for the small stairways that cut between lanes. Pick a quiet corner and write down one sound you want to remember.","zh-TW":"留一段沒有目的地的時間。巷子之間常藏著短短的階梯，找個安靜的轉角，記下今天最想帶回家的聲音。"}
+        }
+      ]
+    },
+    {
+      "aliases":["辛特拉鎮"],"city":{"en":"Sintra","zh-TW":"辛特拉"},
+      "title":{"en":"A morning in the mist","zh-TW":"山霧裡的宮殿"},
+      "stops":[
+        {
+          "time":"09:30","lat":38.7989,"lng":-9.3863,"image":"assets/tiles.svg",
+          "localName":"Estação de Sintra", "title":{"en":"Sintra station","zh-TW":"辛特拉車站"},
+          "text":{"en":"Step off the train and take the long way into town. Pause where the trees open up to reveal the ridge above the rooftops.","zh-TW":"下車後繞一點遠路走進小鎮。樹影散開的地方，正好能看見屋頂上方起伏的山稜。"}
+        },
+        {
+          "time":"11:00","lat":38.7976,"lng":-9.3908,"image":"assets/sintra.svg",
+          "localName":"Centro Histórico de Sintra", "title":{"en":"Old town walk","zh-TW":"小鎮散步"},
+          "text":{"en":"Follow the curves of the hillside toward the old town. Share a pastry and linger by the square. Leave a generous buffer for the hill roads.","zh-TW":"沿著山勢彎進老街，分一份甜點，在廣場旁坐一會兒。下午還要上山，記得預留一點轉車時間。"}
+        },
+        {
+          "time":"14:30","lat":38.7876,"lng":-9.3905,"image":"assets/sintra.svg",
+          "localName":"Palácio da Pena", "title":{"en":"Pena Palace","zh-TW":"佩納宮"},
+          "text":{"en":"Look back as you climb. The palace changes shape at every bend, its red and yellow walls slipping in and out of the treetops. Check admission arrangements before the day trip.","zh-TW":"往上走時偶爾回頭，紅黃相間的宮牆會從樹梢間忽隱忽現。出發前先確認入場時段，再安排山上的散步時間。"}
+        }
+      ]
+    },
+    {
+      "aliases":["Oporto","波爾圖"],"city":{"en":"Porto","zh-TW":"波多"},
+      "title":{"en":"Down to the Douro","zh-TW":"順著石階走向杜羅河"},
+      "stops":[
+        {
+          "time":"12:00","lat":41.1456,"lng":-8.6109,"image":"assets/tiles.svg",
+          "localName":"Estação de São Bento", "title":{"en":"São Bento station","zh-TW":"聖本篤車站"},
+          "text":{"en":"Even if you arrive at another station, make a stop here. Start at one end of the tiled hall and read the scenes slowly as you walk.","zh-TW":"即使搭到別的車站，也值得繞來這裡。從大廳一端開始，沿著藍白瓷磚牆，像翻故事書一樣慢慢看。"}
+        },
+        {
+          "time":"15:30","lat":41.1406,"lng":-8.6131,"image":"assets/porto.svg",
+          "localName":"Cais da Ribeira", "title":{"en":"Ribeira waterfront","zh-TW":"里貝拉河岸"},
+          "text":{"en":"Follow the lanes downhill until the river fills the view. Find a bench facing the far bank and notice how many colours fit into one row of houses.","zh-TW":"沿小巷一路下坡，直到整片河面出現在眼前。找張面向對岸的長椅，數數一排房子裡有幾種顏色。"}
+        },
+        {
+          "time":"18:00","lat":41.1399,"lng":-8.6095,"image":"assets/porto.svg",
+          "localName":"Ponte Luís I", "title":{"en":"Dom Luís I Bridge","zh-TW":"路易一世大橋"},
+          "text":{"en":"End the trip beside the bridge. Wait for the evening light to catch the ironwork, then turn around for one last view of the city.","zh-TW":"把旅程的終點留在橋邊。等傍晚的光爬上鋼架，再回頭，把整座山城收進最後一張照片。"}
+        }
+      ]
+    }
+  ]
+}

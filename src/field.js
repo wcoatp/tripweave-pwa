@@ -1,3 +1,5 @@
+import { localDate } from './core.js';
+
 // Each view owns a detached-on-navigation element. Late geolocation, network
 // and IndexedDB callbacks never replace a newer day's screen.
 export function mountField(root, options) {
@@ -41,9 +43,49 @@ export function projectRoute(stops, user) {
   }));
 }
 
-function routeMap(node, { itinerary, day, t, esc, icon, go }) {
+// Offset only the badges. The dashed route, navigation links and distances
+// always use the original stops. Selection never changes the layout.
+export function layoutMarkers(points, pin) {
+  const markers = [];
+  const compass = { x: 323, y: 24 };
+  const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  const free = p => distance(p, compass) >= 42 && (!pin || distance(p, pin) >= 44) &&
+    markers.every(m => Math.max(Math.abs(p.x - m.x), Math.abs(p.y - m.y)) >= 56);
+  let height = 256;
+  function place(anchor) {
+    const clear = p => free(p) && points.every(q => q === anchor || distance(p, q) >= 23);
+    if (clear(anchor)) return anchor;
+    // Search nearby first, leaving room for the original anchor dots.
+    for (let radius = 28; radius <= 84; radius += 8) {
+      for (let i = 0; i < 24; i++) {
+        const angle = i * Math.PI / 12;
+        const x = Math.round(anchor.x + radius * Math.cos(angle));
+        const y = Math.round(anchor.y + radius * Math.sin(angle));
+        if (x >= 28 && x <= 320 && y >= 28 && y <= 228 && clear({ x, y })) return { x, y };
+      }
+    }
+    // A very dense custom itinerary can grow downwards without shrinking taps.
+    for (let y = 44; ; y += 56) {
+      for (let x = 34; x <= 314; x += 56) {
+        if (clear({ x, y })) {
+          height = Math.max(height, y + 44);
+          return { x, y };
+        }
+      }
+    }
+  }
+  for (const point of points) markers.push(place(point));
+  return { markers, height };
+}
+
+// If a browser blocks removal, keep the setting off for the rest of this tab.
+const disabledHere = new Set();
+
+function routeMap(node, { itinerary, trip, day, t, esc, icon, go, stop: initial, onMapSelect, mapOpening = true }) {
   const stops = itinerary.stops;
-  let selected = 0, user;
+  let selected = Number.isInteger(initial) && initial >= 0 && initial < stops.length ? initial : 0, user;
+  const key = 'tripweave:locate:' + JSON.stringify([new URL('.', document.baseURI).pathname, trip.id]);
+  let request = 0;
   node.innerHTML = `
     <section class="atlas">
       <div class="atlas-head">
@@ -51,16 +93,31 @@ function routeMap(node, { itinerary, day, t, esc, icon, go }) {
         <button class="field-action light" data-locate>${icon('locate')}${t('Locate me', '我的位置')}</button>
       </div>
       <div class="atlas-plot"></div>
-      <div class="atlas-caption">${t('Straight lines between stops. Use Maps for directions.', '虛線只表示行程順序，導航請開啟地圖。')}</div>
+      <div class="atlas-caption"></div>
     </section>
+    <label class="atlas-option">
+      <input type="checkbox" data-auto-locate autocomplete="off" aria-describedby="locate-help">
+      ${t('Locate me when I reopen the map', '下次開地圖時自動定位')}
+    </label>
+    <p class="field-help" id="locate-help">${t(
+      'With permission, each map opens with one location check. Only this setting is saved. No background tracking.',
+      '已授權時，每次開啟地圖只定位一次。只記住開關設定，不儲存位置，也不在背景追蹤。'
+    )}</p>
     <div role="status" class="field-status"></div>
+    <button class="field-action light" data-nearest hidden>${t('Select nearest stop', '選取最近一站')}</button>
     <div class="atlas-card"></div>
+    <p class="field-help atlas-note">${t(
+      'Google Maps receives the destination and determines your starting point.',
+      '只傳送目的地給 Google 地圖，起點由 Google 地圖判斷。'
+    )}</p>
     <div class="atlas-list">${stops.map((s, i) => `
       <button data-pick="${i}">
         <span class="atlas-badge">${i + 1}</span><span>${esc(t(s.title))}</span>
         <time>${esc(s.time)}</time>
       </button>`).join('')}</div>`;
   const locate = node.querySelector('[data-locate]');
+  const auto = node.querySelector('[data-auto-locate]');
+  const nearest = node.querySelector('[data-nearest]');
   const status = node.querySelector('[role=status]');
   const plot = node.querySelector('.atlas-plot');
   const card = node.querySelector('.atlas-card');
@@ -68,18 +125,24 @@ function routeMap(node, { itinerary, day, t, esc, icon, go }) {
   function draw() {
     const points = projectRoute(stops, user);
     const pin = user && points.pop();
-    // Paint the selected marker last in case two stops share coordinates.
-    const indices = points.map((_, i) => i).filter(i => i !== selected).concat(selected);
+    const { markers, height } = layoutMarkers(points, pin);
+    const leaders = points.map((p, i) => p === markers[i] ? '' : `
+      <line x1="${p.x}" y1="${p.y}" x2="${markers[i].x}" y2="${markers[i].y}"/>
+      <circle cx="${p.x}" cy="${p.y}" r="3"/>`).join('');
+    node.querySelector('.atlas-caption').textContent =
+      (leaders ? t('Solid lines point to the stops. ', '實線連到景點位置。') : '') +
+      t('Dashes show the visit order. Use Maps for directions.', '虛線表示行程順序，導航請開啟地圖。');
     plot.innerHTML = `
-      <svg viewBox="0 0 348 256" role="group" aria-label="${esc(t('Select a stop', '選擇景點'))}">
+      <svg viewBox="0 0 348 ${height}" role="group" aria-label="${esc(t('Select a stop', '選擇景點'))}">
         <g class="compass" aria-hidden="true">
           <text x="323" y="20">N</text><path d="M323 24l-5 13 5-3 5 3z"/>
         </g>
         <polyline class="route-line" points="${points.map(p => p.x + ',' + p.y).join(' ')}"/>
-        ${indices.map(i => `
+        <g class="atlas-leaders" aria-hidden="true">${leaders}</g>
+        ${markers.map((marker, i) => `
           <g data-marker="${i}" role="button" tabindex="0" aria-pressed="${i === selected}"
-             aria-label="${i + 1}. ${esc(t(stops[i].title))}" transform="translate(${points[i].x} ${points[i].y})">
-            <circle r="22" fill="transparent"/><circle class="route-pin" r="${i === selected ? 17 : 14}"/>
+             aria-label="${i + 1}. ${esc(t(stops[i].title))}" transform="translate(${marker.x} ${marker.y})">
+            <circle r="26.5" fill="transparent"/><circle class="route-pin" r="${i === selected ? 17 : 14}"/>
             <text y="5">${i + 1}</text>
           </g>`).join('')}
         ${pin ? `<g class="atlas-user" transform="translate(${pin.x} ${pin.y})" aria-hidden="true">
@@ -90,70 +153,131 @@ function routeMap(node, { itinerary, day, t, esc, icon, go }) {
       button.setAttribute('aria-pressed', String(Number(button.dataset.pick) === selected));
     }
     const stop = stops[selected];
+    const destination = encodeURIComponent(stop.lat + ',' + stop.lng);
     card.innerHTML = `
       <div><small>${esc(stop.time)} · ${esc(t(itinerary.city))}</small>
         <button data-place>${esc(t(stop.title))}${icon('chevron')}</button></div>
-      <a class="field-action" target="_blank" rel="noopener noreferrer"
-         href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(stop.lat + ',' + stop.lng)}">
-        ${icon('pin')}Google Maps</a>`;
+      <div class="field-actions">
+        <a class="field-action light" target="_blank" rel="noopener noreferrer"
+           href="https://www.google.com/maps/search/?api=1&amp;query=${destination}">
+          ${icon('pin')}Google Maps</a>
+        <a class="field-action" data-walk target="_blank" rel="noopener noreferrer"
+           href="https://www.google.com/maps/dir/?api=1&amp;destination=${destination}&amp;travelmode=walking&amp;dir_action=navigate">
+          ${icon('arrow')}${t('Walk there', '步行導航')}</a>
+      </div>`;
     card.querySelector('[data-place]').onclick = () => go('place', day, selected);
   }
-  function select(marker, focus) {
-    selected = Number(marker.dataset.marker);
+  function select(index, focus = false) {
+    selected = index;
+    onMapSelect?.(selected);
     draw();
     if (focus) plot.querySelector(`[data-marker="${selected}"]`).focus();
   }
   plot.onclick = e => {
     const marker = e.target.closest('[data-marker]');
-    if (marker) select(marker, false);
+    if (marker) select(Number(marker.dataset.marker));
   };
   plot.onkeydown = e => {
     const marker = e.target.closest('[data-marker]');
     if (marker && ['Enter', ' '].includes(e.key)) {
       e.preventDefault();
-      select(marker, true);
+      select(Number(marker.dataset.marker), true);
     }
   };
   node.querySelector('.atlas-list').onclick = e => {
     const button = e.target.closest('[data-pick]');
-    if (button) {
-      selected = Number(button.dataset.pick);
-      draw();
+    if (button) select(Number(button.dataset.pick));
+  };
+  function clearPosition() {
+    request++;
+    user = null;
+    nearest.hidden = true;
+    nearest.onclick = null;
+    locate.disabled = false;
+    status.textContent = '';
+    locate.innerHTML = icon('locate') + t('Locate me', '我的位置');
+    draw();
+  }
+  function remembered() {
+    try { return !disabledHere.has(key) && localStorage.getItem(key) === '1'; }
+    catch { return false; }
+  }
+  auto.checked = remembered();
+  auto.onchange = () => {
+    if (!auto.checked) clearPosition();
+    try {
+      if (auto.checked) {
+        localStorage.setItem(key, '1');
+        disabledHere.delete(key);
+        if (!user && !locate.disabled) status.textContent = t(
+          'Saved. To grant permission, tap Locate me.',
+          '已儲存。若尚未授權，請點「我的位置」。'
+        );
+      } else localStorage.removeItem(key);
+    } catch {
+      disabledHere.add(key);
+      auto.checked = false;
+      status.textContent = t(
+        'Could not save the setting. Automatic location is off for this session.',
+        '無法儲存設定，本次瀏覽已停用自動定位。'
+      );
     }
   };
-  locate.onclick = () => {
-    if (user) {
-      user = null;
-      status.textContent = '';
-      locate.innerHTML = icon('locate') + t('Locate me', '我的位置');
-      draw();
-      return;
-    }
+  function locateOnce(automatic) {
+    const id = ++request;
+    const original = selected;
+    const current = () => id === request && node.isConnected !== false;
     locate.disabled = true;
     status.textContent = t('Finding your position…', '正在定位…');
     const fail = () => {
+      if (!current()) return;
       locate.disabled = false;
       status.textContent = t('Location unavailable. Check location permissions or use the stop list.', '無法定位，請檢查定位權限或使用景點清單。');
     };
     try {
       navigator.geolocation.getCurrentPosition(({ coords }) => {
+        if (!current()) return;
+        if (automatic && (!remembered() || document.visibilityState === 'hidden')) return clearPosition();
+        if (!Number.isFinite(coords?.latitude) || Math.abs(coords.latitude) > 90 ||
+            !Number.isFinite(coords.longitude) || Math.abs(coords.longitude) > 180) return fail();
         locate.disabled = false;
         user = { lat: coords.latitude, lng: coords.longitude };
         const km = stops.map(s => distanceKm(s, user));
-        selected = km.indexOf(Math.min(...km));
+        const index = km.indexOf(Math.min(...km));
+        // Preserve deep links and choices made while an automatic fix was pending.
+        if (!automatic && selected === original) select(index);
+        else draw();
         locate.innerHTML = icon('close') + t('Hide position', '隱藏位置');
-        const distance = km[selected] < 1 ? Math.round(km[selected] * 1000) + ' m' : km[selected].toFixed(1) + ' km';
+        const distance = km[index] < 1 ? Math.round(km[index] * 1000) + ' m' : km[index].toFixed(1) + ' km';
+        const name = t(stops[index].title);
         status.textContent = t(
-          `Blue dot · Nearest stop is ${distance} away in a straight line. Position stays on this screen.`,
-          `藍點是你目前的位置，與最近一站相距約 ${distance}（直線距離）。位置僅在此頁顯示。`
+          `The blue dot marks your position. The closest stop is ${name}, about ${distance} away in a straight line.`,
+          `藍點是你目前的位置。最近一站是「${name}」，直線距離約 ${distance}。`
         );
-        draw();
+        nearest.hidden = false;
+        nearest.onclick = () => select(index, true);
       }, fail, { timeout: 10000, maximumAge: 30000 });
     } catch {
       fail();
     }
-  };
+  }
+  locate.onclick = () => user ? clearPosition() : locateOnce(false);
   draw();
+  if (mapOpening && auto.checked && document.visibilityState !== 'hidden') checkPermission();
+
+  async function checkPermission() {
+    const id = request;
+    let permission;
+    try { permission = await navigator.permissions.query({ name: 'geolocation' }); }
+    catch { /* Older browsers can still locate on a manual tap. */ }
+    if (request !== id || node.isConnected === false || document.visibilityState === 'hidden' ||
+        !auto.checked || !remembered()) return;
+    if (permission?.state === 'granted') locateOnce(true);
+    else status.textContent = t(
+      'Automatic location needs existing permission. Tap Locate me to try manually.',
+      '自動定位需要瀏覽器已授權。可點「我的位置」手動定位。'
+    );
+  }
 }
 
 const sample = [
@@ -162,13 +286,31 @@ const sample = [
   { code: 61, lo: 12, hi: 17, rain: 75 }
 ];
 
-export function weatherUrl(stop, timeZone) {
+export function weatherUrl(stop, timeZone = 'auto') {
   const params = new URLSearchParams({
     latitude: stop.lat.toFixed(2), longitude: stop.lng.toFixed(2), timezone: timeZone,
     forecast_days: '3', daily: 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max'
   });
   return 'https://api.open-meteo.com/v1/forecast?' + params;
 }
+
+// Open-Meteo daily WMO codes. Don't turn an unknown or malformed code into rain.
+const weatherLabels = new Map([
+  [[0], 'Clear', '晴天'],
+  [[1], 'Mostly clear', '晴時多雲'],
+  [[2], 'Partly cloudy', '多雲時晴'],
+  [[3], 'Overcast', '陰天'],
+  [[45, 48], 'Fog', '有霧'],
+  [[51, 53, 55], 'Drizzle', '毛毛雨'],
+  [[56, 57], 'Freezing drizzle', '凍毛雨'],
+  [[61, 63, 65], 'Rain', '降雨'],
+  [[66, 67], 'Freezing rain', '凍雨'],
+  [[71, 73, 75, 77], 'Snow', '降雪'],
+  [[80, 81, 82], 'Showers', '陣雨'],
+  [[85, 86], 'Snow showers', '陣雪'],
+  [[95, 97], 'Thunderstorms', '雷雨'],
+  [[96, 99], 'Thunderstorms with hail', '雷雨伴隨冰雹']
+].flatMap(([codes, en, zh]) => codes.map(code => [code, [en, zh]])));
 
 export function readForecast({ daily }) {
   // Civil dates use UTC for arithmetic only. A local DST transition must
@@ -183,24 +325,16 @@ export function readForecast({ daily }) {
         (i > 0 && stamp - previous !== 86400000)) throw Error('Invalid forecast dates');
     previous = stamp;
     if (rain != null && (!Number.isFinite(rain) || rain < 0 || rain > 100)) throw Error('Invalid precipitation probability');
-    if (![code, lo, hi].every(Number.isFinite) || lo > hi) throw Error('Incomplete forecast');
+    if (!weatherLabels.has(code) || ![lo, hi].every(Number.isFinite) || lo > hi) throw Error('Incomplete forecast');
     return { date, code, lo: Math.round(lo), hi: Math.round(hi), rain: rain ?? null };
   });
 }
 
-function conditions(code, t) {
-  if (code === 0) return t('Clear', '晴天');
-  if (code === 1) return t('Mostly clear', '晴時多雲');
-  if (code <= 3) return t('Cloudy', '多雲');
-  if ([45, 48].includes(code)) return t('Fog', '有霧');
-  if (code >= 95) return t('Thunderstorms', '雷雨');
-  if (code >= 85 || (code >= 71 && code <= 77)) return t('Snow', '降雪');
-  return t('Rain', '降雨');
-}
-
-function forecast(node, { itinerary, trip, lang, t, esc, icon }) {
+function forecast(node, { itinerary, trip, edition, lang, t, esc, icon }) {
   const stop = itinerary.stops[0];
-  const enabled = trip.weather !== false;
+  // A custom guide can explicitly opt out of weather requests. The published
+  // showcase starts on the fictional sample with a separate live action.
+  const enabled = edition || trip.weather !== false;
   node.innerHTML = `
     <section class="sky-card">
       <div class="field-kicker">${icon('sun')}${t('Three-day outlook', '三日天氣')}</div>
@@ -209,17 +343,18 @@ function forecast(node, { itinerary, trip, lang, t, esc, icon }) {
       <div class="sky-results"></div>
     </section>
     <div role="status" class="field-status"></div>
-    <div class="field-actions">
-      ${enabled ? `<button class="field-action" data-forecast>${icon('sun')}${t('Check forecast', '查詢即時預報')}</button>` : ''}
+    ${enabled ? `<div class="field-actions">
+      <button class="field-action" data-forecast aria-describedby="forecast-help">${icon('sun')}${t('Get local forecast', '查詢當地實際預報')}</button>
       <button class="field-action light" data-sample>${t('View sample', '查看範例')}</button>
     </div>
-    ${enabled ? `<p class="field-help">${t(
-      'The forecast starts today in the trip time zone. Checking sends the first stop’s approximate coordinates to Open-Meteo. GPS stays off.',
-      '預報從旅程時區的今天開始。查詢時只會傳送第一站的概略座標至 Open-Meteo，不使用手機定位。'
+    <p class="field-help" id="forecast-help">${t(
+      'The forecast starts today at the destination, regardless of the itinerary date. Tap to send Open-Meteo the approximate coordinates of the first stop above. The app never uses your GPS for weather.',
+      '實際預報從目的地的今天起算，與行程日期無關。點選查詢才會連網，只將上方第一站的概略座標傳給 Open-Meteo，不使用你的定位。'
     )}</p>
-    <p class="field-help"><a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">Weather data by Open-Meteo</a>
+    <p class="field-help"><a href="https://open-meteo.com/" rel="noopener noreferrer" target="_blank">${t('Forecast by Open-Meteo', '預報資料來自 Open-Meteo')}</a>
     · <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer" target="_blank">CC BY 4.0</a>
-    · ${t('Rounded to °C', '攝氏溫度取整數')}</p>` : ''}`;
+    · ${t('Rounded to °C', '攝氏溫度取整數')}</p>` :
+    `<p class="field-help">${t('These examples stay the same for every stop. Check the local forecast before you go.', '各站都使用同一組示範資料。出發前請另查當地天氣預報。')}</p>`}`;
   const live = node.querySelector('[data-forecast]');
   const demo = node.querySelector('[data-sample]');
   const results = node.querySelector('.sky-results');
@@ -227,40 +362,57 @@ function forecast(node, { itinerary, trip, lang, t, esc, icon }) {
 
   function display(rows, example) {
     const formatter = new Intl.DateTimeFormat(lang, { timeZone: 'UTC', month: 'short', day: 'numeric' });
+    const labels = [t('Sample day', '示範首日'), t('Next day', '翌日'), t('Two days later', '第三日')];
     results.innerHTML = `
-      <div class="sky-label">${example ? t('Sample · fictional weather', '示範資料 · 非實際預報') : t('Forecast · local dates', '天氣預報 · 當地日期')}</div>
+      <div class="sky-label">${example ? t('Sample · fictional weather', '示範資料 · 非實際預報') :
+        t(`Forecast from ${rows[0].date} · local time`, `實際預報 · 當地 ${rows[0].date} 起`)}</div>
       ${rows.map(({ date, code, lo, hi, rain }, i) => `
         <div class="sky-day">
-          <div><strong>${example ? t('Day ' + (i + 1), '第 ' + (i + 1) + ' 天') : formatter.format(new Date(date))}</strong>
-          <span>${conditions(code, t)}</span></div>
-          <span>${t('Rain', '降水機率')} ${rain === null ? '—' : rain + '%'}</span>
+          <div><strong>${example ? labels[i] : formatter.format(new Date(date))}</strong>
+          <span>${t(...weatherLabels.get(code))}</span></div>
+          <span>${t('Precip.', '降水機率')} ${rain === null ? '—' : rain + '%'}</span>
           <b>${lo}° – ${hi}°C</b>
         </div>`).join('')}`;
   }
+  if (edition || !enabled) display(sample, true);
+  if (!enabled) return;
   demo.onclick = () => {
     display(sample, true);
     status.textContent = t('Showing a built-in sample.', '正在顯示內建範例。');
   };
-  if (!enabled) return;
   live.onclick = async () => {
-    results.replaceChildren();
-    if (!navigator.onLine) {
-      status.textContent = t('Offline. Reconnect to check the forecast or view a sample.', '目前離線，連網後即可查詢預報。也可以先查看範例。');
+    if (live.disabled) return;
+    if (navigator.onLine === false) {
+      display(sample, true);
+      status.textContent = t('Offline. Showing the sample until you reconnect and check again.', '目前離線，先顯示範例。連網後請重新查詢。');
       return;
     }
+    results.replaceChildren();
     live.disabled = demo.disabled = true;
     status.textContent = t('Checking the forecast…', '正在查詢預報…');
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 10000);
     try {
-      const response = await fetch(weatherUrl(stop, trip.timeZone), {
+      const response = await fetch(weatherUrl(stop), {
         signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store', redirect: 'error'
       });
       if (!response.ok) throw Error('Weather unavailable');
-      display(readForecast(await response.json()), false);
+      const data = await response.json();
+      const rows = readForecast(data);
+      if (typeof data.timezone !== 'string' || rows[0].date !== localDate(data.timezone)) {
+        throw Error('Not a forecast for today');
+      }
+      if (node.isConnected === false) return;
+      display(rows, false);
       status.textContent = t('Forecast updated.', '預報已更新。');
     } catch {
-      status.textContent = t('Forecast unavailable. Try again or open the sample.', '暫時查不到預報，請重試或查看範例。');
+      if (node.isConnected === false) return;
+      if (edition) {
+        display(sample, true);
+        status.textContent = t('Forecast unavailable. Showing the sample. Try again later.', '暫時查不到預報，先顯示範例，請稍後再試。');
+      } else {
+        status.textContent = t('Forecast unavailable. Try again or open the sample.', '暫時查不到預報，請重試或查看範例。');
+      }
     } finally {
       clearTimeout(timer);
       live.disabled = demo.disabled = false;
@@ -311,7 +463,7 @@ export function journalStore(scope, method, entry) {
 }
 
 // Re-encode locally to constrain browser storage and discard file metadata.
-async function photoJPEG(file) {
+export async function photoJPEG(file) {
   if (!/^image\/(jpeg|png|webp|heic|heif|avif)$/i.test(file.type) || file.size > 12 * 1024 * 1024) {
     throw Error('Unsupported photo');
   }

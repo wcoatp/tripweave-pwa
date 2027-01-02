@@ -1,31 +1,43 @@
-# TripWeave v1.2.0 · Smart Travel Companion
+# TripWeave v1.7.0 · Build your own guide with AI
 
-[**Explore Central Europe**](https://wcoatp.github.io/tripweave-pwa/central-europe/?lang=en&demo=during&day=7#/home) · [Portugal starter](https://wcoatp.github.io/tripweave-pwa/) · [Walkthrough](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-tour.gif) · [繁體中文](https://github.com/wcoatp/tripweave-pwa/blob/v1.2.0/README.zh-TW.md)
+[Central Europe](https://wcoatp.github.io/tripweave-pwa/central-europe/?lang=en#/place/6/0) · [Portugal](https://wcoatp.github.io/tripweave-pwa/?lang=en) · [User guide](https://github.com/wcoatp/tripweave-pwa/blob/main/docs/USER_GUIDE.md)
 
-Open the [Vienna story](https://wcoatp.github.io/tripweave-pwa/central-europe/?lang=en&demo=during&day=7#/place/6/0) in LINE. Follow the illustrated guide or skip it and start reading. If you copy the link into Safari or Chrome, you can continue on the same stop. Installation still needs your phone’s confirmation.
+**To create your own guide, get `tripweave-starter-v1.7.0.zip`.** Open `START-HERE.html` in the extracted folder or choose **More → Build with AI** in either app. Select a coding assistant or chat, then a simple or illustrated itinerary. The instructions are generated offline. You decide what to share.
 
-- **On the road** lets you pick any of the 14 days and adjust the sample clock. At 10:58 on day 7, the next stop is Graben in two minutes.
-- Tap **Xiaoli** in the corner for the map, itinerary, camera, journal, sample weather or install guide. Use **+** for the same shortcuts in Portugal.
-- Search offline for **Wien**, **維也納**, **D7** or **Stephansdom**. Switching languages and returning to a list keeps your reading position.
-- In **More**, adjust text size, colours and motion. Use **Offline access** to check the files on your device and download only missing or damaged items.
+[AI walkthrough](https://github.com/wcoatp/tripweave-pwa/blob/v1.7.0/docs/AI_GUIDE.md) · [Trip brief](https://github.com/wcoatp/tripweave-pwa/blob/v1.7.0/docs/TRIP_BRIEF.md) · [Two-day example](https://github.com/wcoatp/tripweave-pwa/blob/v1.7.0/examples/trip-brief.md)
 
-## 繁體中文
+Use the MIT Portugal project for both styles. Start with the included two-day practice trip, run `npm run check:trip` and build with `npm run release`. A chat assistant can provide the JSON. Someone with project access still needs to build the app.
 
-[**中歐旗艦展示**](https://wcoatp.github.io/tripweave-pwa/central-europe/?lang=zh-TW&demo=during&day=7#/home) · [葡萄牙開源範例](https://wcoatp.github.io/tripweave-pwa/) · [操作動畫](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-tour.gif)
+### More changes since v1.2.0
 
-從 LINE 開啟[維也納的故事](https://wcoatp.github.io/tripweave-pwa/central-europe/?lang=zh-TW&demo=during&day=7#/place/6/0)，可跟著圖解安裝，也能略過教學直接閱讀。複製到 Safari 或 Chrome，仍會回到同一站。最後的安裝確認由手機完成。
+Open a stop in Vienna and expand **A closer look**. Switch languages without closing the story. Across 14 days you’ll find 41 individual stop photographs, seven introductions to a new city after a transfer, and practical tips for the street and the camera.
 
-- 在「旅途中」任選 14 天中的一天。把第 7 天調到 10:58，下一站就是兩分鐘後的格拉本大街。
-- 點右下角小栗，可看行程、找地圖、拍照、寫筆記、查看模擬天氣或安裝教學。葡萄牙版用「＋」開啟同一套工具。
-- 斷網也能用「維也納」、Wien、D7 或 Stephansdom 搜尋。切換語言或回到清單可接續閱讀。
-- 到「更多」調整字級、配色與動態。開啟「離線使用」檢查已儲存的檔案，連網時只補下載缺漏或受損項目。
+- Share a selected map stop, find the closest one on request or opt in to a single location check when opening a map.
+- Check today’s destination weather separately from the fictional itinerary. Manage packing, meeting points and calendar events.
+- Save ticket copies on your device. Total expenses separately in six currencies and export CSV.
+- Print a journal with your photos. Take an encrypted backup of saved records and preview counts before merging on another device. Existing IDs are skipped. A lost password cannot be reset.
 
-## Upgrade and rights · 更新與授權
+## TripWeave v1.7.0 · 用 AI 做自己的旅遊 App
 
-Keep your bookmark. Save drafts and open each guide online, close its windows, then reopen and check **More** for v1.2.0. Keep the same browser and site data for local journals. Check offline access separately in the installed app. The dates and weather in Central Europe are simulated.
+[中歐旗艦展示](https://wcoatp.github.io/tripweave-pwa/central-europe/?lang=zh-TW#/place/6/0) · [葡萄牙範例](https://wcoatp.github.io/tripweave-pwa/?lang=zh-TW) · [操作指南](https://github.com/wcoatp/tripweave-pwa/blob/main/docs/USER_GUIDE.md)
 
-原網址及旅程識別碼不變。先存好草稿，連網開啟各版，關閉該版所有視窗再重開。到「更多」確認 v1.2.0，再用實際要帶出門的裝置和主畫面圖示檢查離線檔案。請保留原瀏覽器的網站資料，以免遺失筆記。中歐日期、時間及天氣均為模擬。
+**想做自己的旅遊 App，請下載 `tripweave-starter-v1.7.0.zip`。** 解壓後用瀏覽器開啟 `START-HERE.html`，或到任一版的「更多 → 用 AI 做旅遊 App」。依 AI 能否改檔、要做精簡行程或圖文導覽選擇指令。指令可離線產生，送給 AI 的資料由你決定。
 
-Download **tripweave-pwa-v1.2.0.zip** and **SHA256SUMS.txt** to deploy the MIT core and Portugal example. Xiaoli and the exhibition stories are reserved. Photos have individual terms. 下載包僅含 MIT 核心與葡萄牙範例。小栗與展示文章保留權利，照片依各自授權使用。
+[繁中教學](https://github.com/wcoatp/tripweave-pwa/blob/v1.7.0/docs/AI_GUIDE.zh-TW.md) · [行程需求單](https://github.com/wcoatp/tripweave-pwa/blob/v1.7.0/docs/TRIP_BRIEF.zh-TW.md) · [兩日範例](https://github.com/wcoatp/tripweave-pwa/blob/v1.7.0/examples/trip-brief.zh-TW.md)
 
-[24 mobile screens · 雙語截圖](https://github.com/wcoatp/tripweave-pwa/blob/v1.2.0/docs/SCREENSHOTS.md) · [Versions · 版本差異](https://github.com/wcoatp/tripweave-pwa/blob/v1.2.0/docs/VERSIONS.md) · [Rights · 權利說明](https://github.com/wcoatp/tripweave-pwa/blob/v1.2.0/THIRD_PARTY_NOTICES.md) · [Credits · 影像出處](https://wcoatp.github.io/tripweave-pwa/central-europe/#/credits)
+兩種風格都從葡萄牙 MIT 範本開始。可先試做內附的「河港兩日散步」，用 `npm run check:trip` 檢查行程，再用 `npm run release` 建置。一般聊天取得的 JSON 還要放回專案建置。
+
+### 自 v1.2.0 以來的其他更新
+
+在維也納景點展開「多看一點」，切換語言也能接著閱讀。14 天行程涵蓋 41 站實景、每日導讀、7 段跨城銜接與各站現場提醒和取景建議。
+
+- 地圖可分享選定的景點，也可選擇開啟時定位一次，尋找最近一站。
+- 天氣預設顯示模擬資料，可另查目的地當天起算的實際預報。行李、集合地點與行事曆集中管理。
+- 本機票券夾保留參考副本，請另存正本。支出依六種幣別分開計算，支援 CSV。
+- 圖文筆記可列印成回憶錄。換機時先下載加密備份，在新裝置核對筆數再合併。已存在的紀錄會略過。忘記備份密碼無法重設。
+
+## Package and rights · 下載與授權
+
+To host the finished Portugal sample, choose `tripweave-pwa-v1.7.0.zip`. Match your download with its line in `SHA256SUMS.txt`. Retain LICENSE. The showcase is served separately. Xiaoli and the original stories are reserved. Each photograph has its own credit and terms.
+
+若要直接架設葡萄牙範例，請選 `tripweave-pwa-v1.7.0.zip`。核對 `SHA256SUMS.txt` 中同名的那一行，保留 LICENSE。中歐展示另行提供，小栗及原創文章保留權利。照片依各自的署名與授權使用。

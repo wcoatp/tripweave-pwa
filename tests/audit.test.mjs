@@ -110,7 +110,7 @@ test('a full check without the right active worker cannot advertise an offline-r
 function fixture(t) {
   const dir = mkdtempSync(join(tmpdir(),'tripweave-audit-'))
   t.after(()=>rmSync(dir,{recursive:true,force:true}))
-  for (const name of ['src','scripts/build.mjs','package.json','LICENSE','THIRD_PARTY_NOTICES.md']) {
+  for (const name of ['src','scripts/build.mjs','scripts/check-trip.mjs','package.json','LICENSE','THIRD_PARTY_NOTICES.md']) {
     cpSync(new URL('../'+name,import.meta.url),join(dir,name),{recursive:true})
   }
   const build = () => execFileSync(process.execPath,['scripts/build.mjs'],{cwd:dir,stdio:'pipe'})

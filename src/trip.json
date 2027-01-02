@@ -21,7 +21,7 @@
       "stops": [
         {
           "time":"09:00","lat":38.7076,"lng":-9.1366,"image":"assets/lisbon.svg",
-          "title":{"en":"Praça do Comércio","zh-TW":"商業廣場"},
+          "aliases":["Commerce Square","Terreiro do Paço"], "title":{"en":"Praça do Comércio","zh-TW":"商業廣場"},
           "text":{"en":"Start at the water. Stand with your back to the river and frame the arch between the yellow arcades. Follow the paving stones inland for a coffee before the climb.","zh-TW":"先走到河岸，轉身望向廣場。兩側黃色拱廊把視線帶往街口的凱旋門。沿著石板路走進城裡，喝杯咖啡，再慢慢爬坡。"}
         },
         {
@@ -31,23 +31,23 @@
         },
         {
           "time":"16:00","lat":38.7143,"lng":-9.1256,"image":"assets/lisbon.svg",
-          "title":{"en":"Alfama lanes","zh-TW":"阿爾法瑪老街"},
+          "localName":"Alfama", "title":{"en":"Alfama lanes","zh-TW":"阿爾法瑪老街"},
           "text":{"en":"Leave time to wander. Watch for the small stairways that cut between lanes. Pick a quiet corner and write down one sound you want to remember.","zh-TW":"留一段沒有目的地的時間。巷子之間常藏著短短的階梯，找個安靜的轉角，記下今天最想帶回家的聲音。"}
         }
       ]
     },
     {
-      "city":{"en":"Sintra","zh-TW":"辛特拉"},
+      "aliases":["辛特拉鎮"],"city":{"en":"Sintra","zh-TW":"辛特拉"},
       "title":{"en":"A morning in the mist","zh-TW":"山霧裡的宮殿"},
       "stops":[
         {
           "time":"09:30","lat":38.7989,"lng":-9.3863,"image":"assets/tiles.svg",
-          "title":{"en":"Sintra station","zh-TW":"辛特拉車站"},
+          "localName":"Estação de Sintra", "title":{"en":"Sintra station","zh-TW":"辛特拉車站"},
           "text":{"en":"Step off the train and take the long way into town. Pause where the trees open up to reveal the ridge above the rooftops.","zh-TW":"下車後繞一點遠路走進小鎮。樹影散開的地方，正好能看見屋頂上方起伏的山稜。"}
         },
         {
           "time":"11:00","lat":38.7976,"lng":-9.3908,"image":"assets/sintra.svg",
-          "title":{"en":"Old town walk","zh-TW":"小鎮散步"},
+          "localName":"Centro Histórico de Sintra", "title":{"en":"Old town walk","zh-TW":"小鎮散步"},
           "text":{"en":"Follow the curves of the hillside toward the old town. Share a pastry and linger by the square. Leave a generous buffer for the hill roads.","zh-TW":"沿著山勢彎進老街，分一份甜點，在廣場旁坐一會兒。下午還要上山，記得預留一點轉車時間。"}
         },
         {
@@ -58,7 +58,7 @@
       ]
     },
     {
-      "city":{"en":"Porto","zh-TW":"波多"},
+      "aliases":["Oporto","波爾圖"],"city":{"en":"Porto","zh-TW":"波多"},
       "title":{"en":"Down to the Douro","zh-TW":"順著石階走向杜羅河"},
       "stops":[
         {
@@ -68,7 +68,7 @@
         },
         {
           "time":"15:30","lat":41.1406,"lng":-8.6131,"image":"assets/porto.svg",
-          "title":{"en":"Ribeira waterfront","zh-TW":"里貝拉河岸"},
+          "localName":"Cais da Ribeira", "title":{"en":"Ribeira waterfront","zh-TW":"里貝拉河岸"},
           "text":{"en":"Follow the lanes downhill until the river fills the view. Find a bench facing the far bank and notice how many colours fit into one row of houses.","zh-TW":"沿小巷一路下坡，直到整片河面出現在眼前。找張面向對岸的長椅，數數一排房子裡有幾種顏色。"}
         },
         {
