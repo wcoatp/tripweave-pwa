@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { translator } from '../src/core.js';
+import { esc, translator } from '../src/core.js';
+import { toolsPage } from '../src/guide.js';
+import { icon } from '../src/icons.js';
 import { cleanPreferences, companion, displaySettings, poseFor } from '../src/companion.js';
 
 const trip = {
@@ -29,6 +31,31 @@ test('the launcher uses the page context without location, time or weather reque
 });
 
 for (const lang of ['en','zh-TW']) {
+  test(lang+' custom guides explain sample-only weather, branding and public bug reports',()=>{
+    const t=translator(lang);
+    const local={...ctx,t,icon,esc,edition:false,names:{weather:t('Weather','天氣')},
+      heading:()=>'',link:(key,name)=>name || '',
+      trip:{...trip,brand:'One <Day>',logo:'assets/logo.svg',assistant:null,weather:false}};
+    const page=(view,options={})=>toolsPage({...local,view,...options});
+    const label=t('Sample weather','模擬天氣');
+    for(const view of ['more','guide','offline','privacy']) {
+      const html=page(view);
+      assert.ok(html.includes(label),view);
+      assert.doesNotMatch(html,/Open-Meteo|Live forecasts|即時預報|查詢當地實際預報/);
+    }
+    const quick=companion({...local,view:'weather'});
+    assert.ok(quick.includes(label+'</a>'));
+    assert.ok(quick.includes(t('Check a local forecast','另查當地預報')));
+    assert.match(page('about'),/<h2>One &lt;Day&gt;<\/h2>/);
+    assert.doesNotMatch(page('about'),/<Day>/);
+    assert.ok(page('more').includes(t('Report a TripWeave bug','回報 TripWeave 程式問題')));
+    assert.ok(page('more').includes(t('GitHub reports are public','GitHub 回報內容會公開')));
+    for(const options of [{edition:true},{trip:{...local.trip,weather:true}}]) {
+      assert.match(page('privacy',options),/Open-Meteo/);
+      assert.ok(companion({...local,...options,view:'weather'}).includes(local.names.weather+'</a>'));
+    }
+  });
+
   test(lang+' shortcuts keep the selected day and offer distinct photo and journal actions',()=>{
     const local = {...ctx,t:translator(lang)};
     const html = companion(local);

@@ -36,11 +36,11 @@ for(const lang of ['zh-TW','en']){
     const invalid={...trip,credits:[{...trip.credits[0],url:'javascript:void(0)',licenseUrl:'https://example.org/'}]}
     assert.doesNotMatch(rights({...ctx,trip:invalid}),/javascript:|example\.org/)
   })
-  test(lang+' maker and online weather belong to the open example only',()=>{
+  test(lang+' only the starter exports its itinerary and both explain optional weather',()=>{
     const more=toolsPage({...ctx,view:'more'})
     assert.match(more,/\[credits\]/)
     assert.doesNotMatch(more,/\[customize\]/)
-    assert.doesNotMatch(toolsPage({...ctx,view:'privacy'}),/Open-Meteo/)
+    assert.match(toolsPage({...ctx,view:'privacy'}),/Open-Meteo/)
     assert.match(toolsPage({...ctx,view:'more',edition:false}),/\[customize\]/)
   })
 }
@@ -49,4 +49,24 @@ test('default example and static documents stay independent of the showcase',()=
   assert.equal(sample.edition,undefined)
   const html=readFileSync(new URL('../src/index.html',import.meta.url),'utf8')
   assert.match(html,/translate="no"/)
+})
+test('a stop credit is resolved by image instead of its day index',()=>{
+  const gallery={...trip,credits:[trip.credits[0],{...trip.credits[0],file:'new.jpg',author:'Other',alt:single}]}
+  const html=creditLine({trip:gallery,day:0,t:translator('zh-TW'),station:true,image:'assets/new.jpg'})
+  assert.match(html,/本站實景 · 布拉格 · Other/)
+  assert.match(html,/#\/credits\/1/)
+})
+test('a reading card needs all three bilingual paragraphs and an HTTPS source',async()=>{
+  const {validateTrip}=await import('../src/core.js')
+  const {fieldNotes}=await import('../src/showcase.js')
+  const sample=JSON.parse(readFileSync(new URL('./fixtures/portugal.json',import.meta.url)))
+  const stop=sample.days[0].stops[0]
+  assert.equal(fieldNotes(stop,translator('en')),'')
+  Object.assign(stop,{story:single,shot:single,tip:single,source:'javascript:alert(1)'})
+  assert.throws(()=>validateTrip(sample),/source/)
+  stop.source='https://example.org/walk'
+  validateTrip(sample)
+  assert.match(fieldNotes(stop,translator('zh-TW')),/多看一點/)
+  delete stop.shot
+  assert.throws(()=>validateTrip(sample),/shot/)
 })
