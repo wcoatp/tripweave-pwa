@@ -1,7 +1,7 @@
 name: Publish TripWeave
 on:
   push:
-    branches: ['feature/v1.2.0']
+    branches: ['feature/v1.7.0']
     tags: ['v*']
   release:
     types: [published]
@@ -10,7 +10,7 @@ on:
       tag:
         description: Stable release tag
         required: true
-        default: v1.2.0
+        default: v1.7.0
         type: string
       new_tag:
         description: Create this release at the selected main commit after verification
@@ -29,7 +29,7 @@ jobs:
       (github.event_name != 'workflow_dispatch' || github.ref_name == github.event.repository.default_branch) &&
       (github.event_name != 'release' || github.event.release.prerelease == false)
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
       contents: read
     outputs:
@@ -38,7 +38,7 @@ jobs:
       - id: validate
         name: Select a stable version or verify the feature branch
         env:
-          TAG: ${{ inputs.tag || github.event.release.tag_name || (github.ref_type == 'branch' && 'v1.2.0') || github.ref_name }}
+          TAG: ${{ inputs.tag || github.event.release.tag_name || (github.ref_type == 'branch' && 'v1.7.0') || github.ref_name }}
         run: |
           [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
@@ -56,6 +56,10 @@ jobs:
           test "v$(node -p 'require("./package.json").version')" = "$TAG"
           npm ci --ignore-scripts
           npm run release
+          if [[ "$GITHUB_REPOSITORY" == wcoatp/tripweave-pwa && "$TAG" == v1.7.0 ]]; then
+            node scripts/release.mjs --starter
+            node scripts/check-starter.mjs
+          fi
           (cd release && sha256sum --check SHA256SUMS.txt && unzip -t "tripweave-pwa-$TAG.zip")
           cp docs/RELEASE.md release/notes.md
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -66,30 +70,30 @@ jobs:
           if-no-files-found: error
       # The open-source ZIP is sealed before adding the separately licensed exhibition.
       - name: Fetch only the reviewed display assets
-        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.2.0'
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.7.0'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 7a67b68706e99c0b60d886dbb11c5cae0c759b89 # display-v1.2.0
+          ref: 1b6f0dcc9ec3ad89d79a5822451dd267eb570486 # display-v1.7.0
           path: .artifacts/catalog
           sparse-checkout: display
           persist-credentials: false
       - name: Check out the previous public version for upgrade testing
-        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.2.0'
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.7.0'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 80025b8992e232d168d5cd4e290850ba88003170 # v1.1.0
+          ref: a23a0d201285fc327d1c1109294c0d4bce116ff8 # v1.2.0
           path: .artifacts/baseline
           persist-credentials: false
-      - name: Fetch the original v1.1.0 display for the isolated upgrade profile
-        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.2.0'
+      - name: Fetch the original v1.2.0 display for the isolated upgrade profile
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.7.0'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: 668783eb634abb841cdf14de5ee796be2a250865
+          ref: 7a67b68706e99c0b60d886dbb11c5cae0c759b89
           path: .artifacts/old-display
           sparse-checkout: display
           persist-credentials: false
       - name: Verify licensed files, exercise both offline guides and capture screens
-        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.2.0'
+        if: github.repository == 'wcoatp/tripweave-pwa' && steps.validate.outputs.tag == 'v1.7.0'
         run: |
           set -euo pipefail
           (cd .artifacts/catalog/display && sha256sum --strict -c ../../../scripts/display.sha256)
@@ -98,13 +102,15 @@ jobs:
           cp trip.json credits.json RIGHTS.md ../../edition/
           cp *.jpg guide.png poses.png ../../edition/assets/
           cd ../../..
-          node scripts/build.mjs --showcase
+          node scripts/build.mjs --pages
+          node scripts/build.mjs --showcase --pages
+          node scripts/check-editions.mjs
           (
             cd .artifacts/baseline
             mkdir -p .artifacts/edition/assets
             (cd ../old-display/display && sha256sum --strict -c ../../baseline/scripts/display.sha256)
             cp ../old-display/display/{trip.json,credits.json,RIGHTS.md} .artifacts/edition/
-            cp ../old-display/display/{*.jpg,guide.png} .artifacts/edition/assets/
+            cp ../old-display/display/{*.jpg,guide.png,poses.png} .artifacts/edition/assets/
             node scripts/build.mjs
             node scripts/build.mjs --showcase
           )
@@ -125,7 +131,12 @@ jobs:
               'scale=351:-1:flags=lanczos,split[a][b];[a]palettegen[p];[b][p]paletteuse=dither=bayer' \
               -loop 0 ".artifacts/screens/$lang-tour.gif"
           done
-          test "$(find .artifacts/screens -name '*.png' | wc -l)" -eq 24
+          test "$(find .artifacts/screens -name '*.png' | wc -l)" -eq 44
+          for lang in en zh-TW; do
+            for shot in article wallet backup checklist portugal-{home,day,place,map,kit,more}; do
+              test -s ".artifacts/screens/$lang-$shot.png"
+            done
+          done
           cp -R .artifacts/screens dist/central-europe/screens
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
@@ -151,18 +162,20 @@ jobs:
         run: |
           set -euo pipefail
           archive="tripweave-pwa-$TAG.zip"
+          files=("$archive" SHA256SUMS.txt)
+          if [[ -f "tripweave-starter-$TAG.zip" ]]; then files+=("tripweave-starter-$TAG.zip"); fi
           if [[ "$NEW_TAG" == true ]]; then
             if gh api "repos/$GH_REPO/git/ref/tags/$TAG" > /dev/null 2>&1; then
               echo "This tag already exists. Rerun with new_tag disabled."
               exit 1
             fi
             gh release create "$TAG" --target "$GITHUB_SHA" --title "TripWeave $TAG" \
-              --notes-file notes.md "$archive" SHA256SUMS.txt
+              --notes-file notes.md "${files[@]}"
             test "$(gh api "repos/$GH_REPO/commits/$TAG" --jq .sha)" = "$GITHUB_SHA"
           elif gh release view "$TAG" --json assets,isDraft,isPrerelease > existing.json; then
             jq -e '(.isDraft or .isPrerelease) | not' existing.json
             missing=()
-            for file in "$archive" SHA256SUMS.txt; do
+            for file in "${files[@]}"; do
               if jq -e --arg file "$file" '.assets[] | select(.name == $file)' existing.json > /dev/null; then
                 gh release download "$TAG" --pattern "$file" --dir prior
                 cmp "$file" "prior/$file"
@@ -173,11 +186,12 @@ jobs:
             if (( ${#missing[@]} )); then gh release upload "$TAG" "${missing[@]}"; fi
           else
             gh release create "$TAG" --verify-tag --title "TripWeave $TAG" \
-              --notes-file notes.md "$archive" SHA256SUMS.txt
+              --notes-file notes.md "${files[@]}"
           fi
-          gh release download "$TAG" --pattern "$archive" --pattern SHA256SUMS.txt --dir verified
-          cmp SHA256SUMS.txt verified/SHA256SUMS.txt
-          cmp "$archive" "verified/$archive"
+          for file in "${files[@]}"; do
+            gh release download "$TAG" --pattern "$file" --dir verified
+            cmp "$file" "verified/$file"
+          done
 
   pages:
     # GitHub Pages on the upstream repository is restricted to the default branch.

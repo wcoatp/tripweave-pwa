@@ -24,6 +24,11 @@ jobs:
           package-manager-cache: false
       - run: npm ci --ignore-scripts
       - run: npm run release
+      - name: Build a new guide from the editable ZIP
+        if: github.repository == 'wcoatp/tripweave-pwa'
+        run: |
+          node scripts/release.mjs --starter
+          node scripts/check-starter.mjs
       - name: Check the site archive
         working-directory: release
         run: |
