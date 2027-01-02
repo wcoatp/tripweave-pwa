@@ -44,7 +44,7 @@
           "time": "14:30",
           "lat": 47.49556,
           "lng": 19.04861,
-          "image": "assets/danube.jpg",
+          "image": "assets/d01s01.jpg",
           "title": {
             "en": "Danube Promenade",
             "zh-TW": "多瑙河畔散步道"
@@ -53,13 +53,30 @@
             "en": "Put the map away for your first afternoon in Budapest. From the flat Pest bank, trace the line of rooftops on the hills of Buda. When a tram rolls past, watch the opposite shore slip through its windows like a strip of film.",
             "zh-TW": "抵達布達佩斯的第一個下午，先把手上的地圖收起來。站在佩斯這側，望向河對面的山坡，找出沿著稜線起伏的屋頂。一輛電車從眼前滑過，車窗一格一格，把整片布達的風景裁成了幻燈片。"
           },
-          "localName": "Dunakorzó"
+          "localName": "Dunakorzó",
+          "aliases": [
+            "Danube Walk",
+            "多瑙河步道"
+          ],
+          "story": {
+            "en": "Dunakorzó is the stretch between Elisabeth Bridge and the Chain Bridge. Step out from Vigadó tér and look both ways for the white span at one end and the pair of stone towers at the other. You can hear cups clinking on café tables and wheels rumbling on rails. A boat slips by almost in silence. A little later, its wake reaches the bank.",
+            "zh-TW": "路牌上的 Dunakorzó 指的是伊莉莎白橋與鏈橋之間這段散步道。從維加多廣場走出來，先辨認兩座橋，一頭是醒目的白色橋身，另一頭有成對的石塔。背後咖啡座傳來杯盤碰撞的聲響，腳邊有車輪滾過鐵軌的低鳴，水上的船卻像是開了靜音，直到船尾拖出的波紋靠岸。"
+          },
+          "tip": {
+            "en": "Head toward the stone towers. If you’re waiting for friends, meet on the river side of Vigadó tér. It’s a much easier spot to find than “somewhere along the promenade.”",
+            "zh-TW": "把有石塔的那一頭當成前進方向。若一行人剛到、還在等旅伴，約在維加多廣場靠河的一側碰面，比約在綿長的河畔好找。"
+          },
+          "shot": {
+            "en": "From the promenade, frame the ridge in the upper half of a horizontal shot. Catch the front of a tram just as it enters the picture, with room to travel into.",
+            "zh-TW": "在步道上把手機橫過來，讓對岸山稜留在上半部。等電車車頭剛進入畫面才按快門，前方留一段空間給它往前開。"
+          },
+          "source": "https://www.gotobuda.com/attractions/danube-promenade-dunakorzo"
         },
         {
           "time": "15:40",
           "lat": 47.49889,
           "lng": 19.04361,
-          "image": "assets/danube.jpg",
+          "image": "assets/d01s02.jpg",
           "title": {
             "en": "Széchenyi Chain Bridge",
             "zh-TW": "塞切尼鏈橋"
@@ -68,13 +85,31 @@
             "en": "The chains look deceptively fine from the bank. Step onto the footway to see the weight of each link, then line up the stone towers with the river between them. Look back. The great lions at the entrance have dwindled to a pair of commas.",
             "zh-TW": "走到橋頭才看得出鏈條有多厚。沿著人行道走一小段，讓石造橋塔把河面框在正中。靠岸時占了大半視野的石獅子，回頭看已縮成一對小小的逗點，留在城市和河流之間。"
           },
-          "localName": "Széchenyi lánchíd"
+          "localName": "Széchenyi lánchíd",
+          "aliases": [
+            "鏈橋",
+            "鍊橋",
+            "Chain Bridge"
+          ],
+          "story": {
+            "en": "This was the first permanent bridge linking Buda and Pest. Imagine a time when you could see your destination across the water but had no fixed crossing to get there. As you walk, follow the heavy links with your eyes. They trace a surprisingly gentle curve, and the vertical rods hanging from them get shorter toward the middle.",
+            "zh-TW": "這是布達和佩斯之間第一座永久跨河的橋。試想兩岸還沒有這條固定通道的日子，隔水就看得見的目的地，究竟要多久才到得了？低頭看自己的腳步，再抬眼沿著鏈條往前追。粗重的鐵件垂出一道很柔和的弧線，一根根直直落下的吊桿，愈接近中央就愈短。"
+          },
+          "tip": {
+            "en": "The next stop is back on the Pest side. Turn around near the first tower for a shorter walk. If you pause together, keep to one side so others can get by.",
+            "zh-TW": "下一站仍在佩斯這側。想省點腳力，走到第一座石塔附近就可以折返。兩人同行時靠同一邊停下，讓出往來的走道。"
+          },
+          "shot": {
+            "en": "Fill the frame with a few links and rods against the river. Move sideways until a glint of water shows through a gap in the chain.",
+            "zh-TW": "試著只拍一段鏈條和幾根吊桿，把遠處的河面當背景。挪到鏈節的側面，讓中間的縫隙透出一小片亮亮的水光。"
+          },
+          "source": "https://budapestinfo.hu/en/chain-bridge"
         },
         {
           "time": "17:00",
           "lat": 47.50694,
           "lng": 19.04722,
-          "image": "assets/danube.jpg",
+          "image": "assets/d01s03.jpg",
           "title": {
             "en": "Kossuth Square",
             "zh-TW": "科蘇特廣場"
@@ -83,10 +118,31 @@
             "en": "Back on the Pest bank, head north to the square beside Parliament. Take in the whole sweep of windows below the red dome. Now move closer and follow the carved stonework above a single window. A forest of tiny spires comes into focus.",
             "zh-TW": "回到佩斯，沿河向北走到國會大廈旁。廣場夠寬，能看清紅色圓頂下方密密的窗格。走近一點，挑一扇窗沿著石刻往上看，剛才遠看整齊的輪廓，原來藏著這麼多細小的尖塔。"
           },
-          "localName": "Kossuth Lajos tér"
+          "localName": "Kossuth Lajos tér",
+          "story": {
+            "en": "Architect Imre Steindl drew inspiration from the Houses of Parliament in London. To spot the Gothic Revival details from the square, trace a pointed arch in the air and look for smaller versions on either side. Follow the repeating points toward the middle of the building. Suddenly your eye sweeps up and around the great curve of the dome.",
+            "zh-TW": "設計國會大廈的建築師是施泰因德爾，倫敦的國會大廈也給過他靈感。從廣場上看，最容易認出新哥德式風格的地方是尖拱。用指尖在半空描出一個拱，再找找它左右兩邊縮小了幾號的同伴。順著它們一路看下去，到了正中央，視線卻跟著圓頂轉了個大彎。"
+          },
+          "tip": {
+            "en": "There’s plenty to see from the square alone. To recognize the roofline from across the river tomorrow, pick out the tallest pair of spires and note how far they sit from the dome.",
+            "zh-TW": "今天留在廣場看外觀就很有看頭。若想明天隔河找到同一段屋頂，現在先記住圓頂兩邊哪一對尖塔最高、離得最遠。"
+          },
+          "shot": {
+            "en": "Find a corner with one wall in sunlight and the other in shade. Tap the brighter stone to set the exposure, then zoom in to see if you’ve kept the edges of the carvings.",
+            "zh-TW": "把鏡頭對準建築轉角，讓一面牆迎光、另一面藏在陰影裡。點一下較亮的石牆測光，放大檢查雕花的邊線有沒有留下來。"
+          },
+          "source": "https://www.budapestinfo.hu/en/parliament"
         }
       ],
-      "localName": "Budapest"
+      "localName": "Budapest",
+      "aliases": [
+        "布達佩思"
+      ],
+      "cover": "assets/danube.jpg",
+      "intro": {
+        "en": "Walk north along the Pest bank and pick out two landmarks to find again tomorrow. One dips low over the river. The other rises high above the rooftops.",
+        "zh-TW": "今天沿佩斯河岸往北走，找兩個明天還認得出的地標。一個低低跨過水面，一個高出整排屋頂。"
+      }
     },
     {
       "city": {
@@ -111,13 +167,30 @@
             "en": "Yesterday’s broad square looks like a small gap in the skyline from up here in Buda. Wander along the arches until one frames the whole of Parliament. Now try the next arch. Which part of the city slips out of the picture?",
             "zh-TW": "昨天走過的廣場，今天從布達這頭看，成了河岸上一小塊留白。順著漁夫堡的拱廊慢慢挪動，找到一個能裝下整座國會大廈的角度。再往旁邊走兩步，看看換了一扇窗，風景少了哪一角。"
           },
-          "localName": "Halászbástya"
+          "localName": "Halászbástya",
+          "aliases": [
+            "Fishermans Bastion",
+            "漁人堡"
+          ],
+          "story": {
+            "en": "There are seven towers at Fisherman’s Bastion. Up close, the pointed roofs and stairways overlap so much that it’s surprisingly hard to count them. See how they’re spaced from the square, then listen to your footsteps inside the arcade. Step back out into the breeze and a boat that seemed almost motionless may have sailed from one little tower to the next.",
+            "zh-TW": "漁夫堡有七座塔。站得太近，圓頂、尖帽和樓梯彼此遮擋，反而很難一口氣數完。從廣場這面看看它們怎麼錯開，再走進拱廊聽腳步聲。出了拱門，風一下吹過耳邊，河面上慢得幾乎看不出在移動的船，已經從左邊那座小塔底下，悄悄開到了右邊。"
+          },
+          "tip": {
+            "en": "Try the views from the lower level first. Check the signs at the entrance before heading up to the terraces. The church side makes a good meeting point if everyone goes off to take pictures.",
+            "zh-TW": "先從能直接走到的下層挑視角。想試上層露臺，再看入口標示和開放範圍。同行的人若分頭拍照，約好回到教堂這一側會合。"
+          },
+          "shot": {
+            "en": "Ask a friend to face the river just inside an arch. Tap the bright sky to silhouette their profile, leaving a sliver of daylight between their nose and the column.",
+            "zh-TW": "讓旅伴站在拱門內側看向河面，點選遠處明亮的天空測光。把人留成一道深色側影，鼻尖和拱柱之間記得留點空隙。"
+          },
+          "source": "https://budapestinfo.hu/hu/halaszbastya"
         },
         {
           "time": "10:15",
           "lat": 47.50201,
           "lng": 19.03426,
-          "image": "assets/bastion.jpg",
+          "image": "assets/d02s02.jpg",
           "title": {
             "en": "Matthias Church",
             "zh-TW": "馬提亞斯教堂"
@@ -126,13 +199,30 @@
             "en": "Turn away from the river and let the roof catch your eye. Pick out a handful of coloured tiles and try to guess the next row. From the edge of the square the individual pieces disappear, leaving broad bands of diamonds running up the slope.",
             "zh-TW": "轉身離開河景，教堂屋頂的彩瓦一下子搶走目光。先看一小片瓦面，猜猜下一行會排出哪種顏色。等到退回廣場邊，剛才數過的幾塊小瓦，已經接成一條條折返的菱形紋。"
           },
-          "localName": "Mátyás-templom"
+          "localName": "Mátyás-templom",
+          "aliases": [
+            "聖馬提斯教堂",
+            "馬加什教堂"
+          ],
+          "story": {
+            "en": "The shine comes from glazed tiles made by Hungary’s Zsolnay workshops. If a cloud passes overhead, give it a moment. Sunlight catches the lip of each tile first, then brings out the deeper colors. The lacework of the pale tower next door has the opposite effect. The brighter the sun, the darker the gaps in the carved stone look.",
+            "zh-TW": "瓦片上那層時亮時暗的光澤，來自匈牙利佐爾奈工坊製作的釉瓦。遇到雲影掠過屋頂，最值得多等十幾秒。陽光先落到朝外翹起的瓦緣，顏色濃的地方慢慢亮了起來。再看旁邊白色尖塔上像細花邊的石雕，明暗變化剛好相反，陽光愈強，鏤空的地方就愈黑。"
+          },
+          "tip": {
+            "en": "Compare the view from Holy Trinity Square with the one from the side. During weddings or services, leave the entrance clear. You can see the roof and tower details from the square.",
+            "zh-TW": "從聖三一廣場這頭看屋頂，再繞到側面比一比。碰上婚禮或禮拜，留出門前通道，在廣場上仍能看清瓦片和塔上的花紋。"
+          },
+          "shot": {
+            "en": "Frame just the slope of the roof and a sliver of tower with the phone upright, with the junction low in the frame. See how the pale tracery changes against a passing cloud.",
+            "zh-TW": "把手機直拿，只收一小段尖塔和斜屋頂。讓兩者交會處落在畫面下方，等一朵雲飄到塔後，看看白色石雕還剩多少輪廓。"
+          },
+          "source": "https://budapestinfo.hu/en/matthias-church-1"
         },
         {
           "time": "14:00",
           "lat": 47.49621,
           "lng": 19.03945,
-          "image": "assets/bastion.jpg",
+          "image": "assets/d02s03.jpg",
           "title": {
             "en": "Buda Castle",
             "zh-TW": "布達王宮"
@@ -141,10 +231,35 @@
             "en": "Follow Castle Hill south as the close-set rooftops give way to the long palace façade. From a spot overlooking the river, see if you can recognise yesterday’s bridge by its shape. Pair a photo from each bank for a two-sided portrait of Budapest.",
             "zh-TW": "沿城堡山往南，屋頂漸漸讓位給開闊的宮殿外牆。找到一處能望見河道的地方，試著從橋的形狀認出昨天走的路。回到手機相簿，把兩岸拍到的照片並排，替這座城市拼一幅雙面肖像。"
           },
-          "localName": "Budavári Palota"
+          "localName": "Budavári Palota",
+          "aliases": [
+            "布達舊皇宮",
+            "Buda Castle"
+          ],
+          "story": {
+            "en": "The long palace frontage bears the marks of centuries of war, rebuilding and expansion. In 1975 the Hungarian National Gallery moved into the former royal residence. As you follow the façade, use the gap between two windows as a unit of measure. How many windows does it take to get from one corner of this building to the next?",
+            "zh-TW": "眼前這一長排宮室，經過戰火、擴建與重修，才有今天的模樣。匈牙利國家藝廊在一九七五年遷進王宮，昔日王室的住所，如今也收藏著藝術家的作品。沿外牆慢慢走，試著用兩扇窗之間的距離當一把尺，數數看，從一個轉角走到下一個轉角，要經過多少扇窗。"
+          },
+          "tip": {
+            "en": "This walk stays outside the palace. Follow any diversions posted in the courtyards as you head south. Allow a separate block of time if you’d like to see the gallery as well.",
+            "zh-TW": "這一段以宮外散步為主。若庭院有圍欄或改道，先看現場指標再往南走。若想順道看展，替室內參觀另外留一段時間。"
+          },
+          "shot": {
+            "en": "Let the nearest window fill one edge of a shot looking down the façade. Turn to the river and use the same diagonal for the riverside roofs so the lines meet when you put the photos together.",
+            "zh-TW": "拍一張窗戶斜斜排開的近景，讓最靠近你的窗占滿畫面一側。轉身再用同樣的角度拍河岸，把屋頂的斜線接到上一張。"
+          },
+          "source": "https://en.mng.hu/about-the-museum/"
         }
       ],
-      "localName": "Budapest"
+      "localName": "Budapest",
+      "aliases": [
+        "布達佩思"
+      ],
+      "cover": "assets/bastion.jpg",
+      "intro": {
+        "en": "Cross over to Buda for a morning on Castle Hill, then follow the ridge south. A turn of the head takes in a stretch of Pest that took much of yesterday to walk.",
+        "zh-TW": "換到布達這一岸，上午在城堡山上看佩斯，接著沿山脊往南。昨天走了好一陣子的路，今天轉個頭就看完了。"
+      }
     },
     {
       "city": {
@@ -169,28 +284,58 @@
             "en": "Start with one painted doorway on Dumtsa Jenő Street. How far do you get before the same shade turns up on a shutter or a shop sign? By the time you reach the square you’ll have a little palette of Szentendre colours, all slightly faded by the sun.",
             "zh-TW": "到了聖安德烈，先在杜姆查街挑一扇喜歡的門。門框漆成什麼顏色？同一種顏色，走過幾間屋又出現在窗板或招牌上。沿街找下去，小鎮慢慢有了自己的色票，每一格都帶點日曬的痕跡。"
           },
-          "localName": "Dumtsa Jenő utca"
+          "localName": "Dumtsa Jenő utca",
+          "story": {
+            "en": "The street takes its name from Jenő Dumtsa, Szentendre’s first mayor. He bought a merchant’s house on nearby Péter Pál utca with living quarters above a generous cellar. With that in mind, look at the doorways along this street. Which ones might have taken a delivery? Some windows sit so low that you have to bend down to make out the color of the frames.",
+            "zh-TW": "街名裡的杜姆查・耶訥是聖安德烈的首任市長。他曾買下附近彼得保羅街上一棟商人的宅子，底下有寬敞的地窖，上面才是住家。知道這件事以後，再看沿街一道道高低不同的門，會不會好奇當年貨物怎麼搬進屋？有些貼著地面的小窗，得彎下腰才看得見窗框的顏色。"
+          },
+          "tip": {
+            "en": "Utca means street. At a fork, check the street sign and look for Fő tér to reach the main square. Admire the doors and windows from the street and give residents their privacy.",
+            "zh-TW": "匈牙利路牌上的 utca 就是街道。岔路多的地方先看一眼街名，想去主廣場就找 Fő tér。欣賞門窗時，站在街上就好，別跨進住家的門檻。"
+          },
+          "shot": {
+            "en": "Pick two openings painted a similar color but set at different heights. From across the street, level the base of the wall and leave a patch of sun-faded plaster between them.",
+            "zh-TW": "找兩扇顏色相近、高度卻差很多的門窗。站到街道另一邊，把牆腳拍平，讓中間那段被曬淡的粉牆也分到一些畫面。"
+          },
+          "source": "https://iranyszentendre.hu/en/muemlekek/dumtsa-house/"
         },
         {
           "time": "11:15",
           "lat": 47.66756,
           "lng": 19.07612,
-          "image": "assets/lanes.jpg",
+          "image": "assets/d03s02.jpg",
           "title": {
             "en": "Fő tér",
             "zh-TW": "小鎮主廣場"
           },
           "text": {
-            "en": "The lanes meet in a loose triangle at Fő tér. Rest for a moment at the edge of the square and listen to the mouths of the alleys. Voices tend to arrive before their owners, carried around the corners by the close stone walls.",
+            "en": "At Fő tér the lanes meet in a loose triangle. Pause at the edge of the square. Voices drift along the stone walls long before anyone comes into view. See if you can tell which lane the next person will step out of.",
             "zh-TW": "幾條小巷在主廣場碰頭，三角形的空地把人輕輕分往不同方向。找一處靠邊的位置歇腳，留意哪個巷口最先傳來說話聲。等腳步靠近才發現，石牆早替轉角那邊的人打了招呼。"
           },
-          "localName": "Fő tér"
+          "localName": "Fő tér",
+          "aliases": [
+            "Main Square",
+            "中央廣場"
+          ],
+          "story": {
+            "en": "Roads from Buda, Visegrád and the Pilis hills once converged here. Those three approaches help explain the shape of the square. Inside the curls of a wrought-iron fence stands the Merchants’ Cross. In 1763 local Serbian merchants put it up in gratitude that the town had been spared an outbreak of plague, on the very ground where people met to trade.",
+            "zh-TW": "從布達、維謝格拉德和皮利什山區來的路，曾經在這裡交會。原來廣場會長成三角形，和人們從哪裡來很有關係。中央有一道捲成花紋的鐵欄杆，圍著商人十字架。一七六三年，當地的塞爾維亞商人為了感謝小鎮躲過一場瘟疫，在這片過往熟人碰頭、交換貨物的地方立起了它。"
+          },
+          "tip": {
+            "en": "Locate the lane you arrived by before looking for lunch around the square. If you split up, meet on the side of the cross facing that lane. It saves a hunt from corner to corner.",
+            "zh-TW": "在中央認清剛才進來的巷口，再到廣場外圍找午餐。同行的人若要分開逛，約在十字架面向來路的那一側，就不怕各等在不同街口。"
+          },
+          "shot": {
+            "en": "Find a spot where two lanes fork away on either side of the cross. Leave a generous strip of paving at the bottom so the lines in the stone help describe the shape of the square.",
+            "zh-TW": "挑一個能看見兩條巷子分岔的位置，把十字架放在中間，畫面下緣多留一點石板地，讓交錯的鋪面也說明廣場的形狀。"
+          },
+          "source": "https://iranyszentendre.hu/en/keresztek/plague-cross/"
         },
         {
           "time": "15:00",
           "lat": 47.66765,
           "lng": 19.07769,
-          "image": "assets/lanes.jpg",
+          "image": "assets/d03s03.jpg",
           "title": {
             "en": "Duna korzó",
             "zh-TW": "多瑙河畔步道"
@@ -199,10 +344,41 @@
             "en": "Turn towards the water. The slivers of sky between buildings open into one wide expanse. Find a tree reflected in the river and wait for a breeze. The leaves barely stir, yet the tree in the water falls apart and gathers itself together again and again.",
             "zh-TW": "從廣場拐向水邊，一直被房子切成細條的天空忽然攤開。順著步道走到樹影落在河面的地方，停下來等一陣風。枝葉只是輕輕一顫，水裡那棵樹卻已經散開又拼好好幾次。"
           },
-          "localName": "Duna korzó"
+          "localName": "Duna korzó",
+          "aliases": [
+            "Danube Promenade",
+            "Danube Walk",
+            "河濱步道"
+          ],
+          "story": {
+            "en": "In Budapest the bridges tell you how far you’ve walked. Here on Szentendre’s Duna korzó, try a different set of landmarks. Pick a tree leaning over the water. Listen for the lapping at the bank, sometimes fitful, sometimes a continuous rustle. A little way along, look back through the branches. You might recognize a rooftop you passed at lunchtime.",
+            "zh-TW": "在布達佩斯，認得出一座橋，就知道自己走了多遠。到了聖安德烈，河畔步道讀起來得換一種方法。記住一棵向水面探出去的樹，聽聽腳下水聲是斷斷續續，還是連成一片。走出一小段路再回頭，從剛才那棵樹的空隙望進去，說不定能認出午餐時經過的屋頂。"
+          },
+          "tip": {
+            "en": "Note the lane back to the old town before walking on. If the river is high or the bank is muddy, stay on the upper path. You can still watch the little eddies from beneath the trees.",
+            "zh-TW": "折返前記下通往老城的巷名。水位高或岸邊泥濘時，留在上方步道，從樹蔭下也能看見水流在岸邊打出的小漩渦。"
+          },
+          "shot": {
+            "en": "Try two pictures from one spot. Focus on a leaf tip for the first, then fill the second with the reflection. Side by side you can see just how far a breeze stretches each leaf.",
+            "zh-TW": "同一個位置連拍兩張，一張對焦在眼前的葉尖，另一張只收水中的樹影。並排看時，最容易看出一陣風把葉片拉長了多少。"
+          },
+          "source": "https://szentendre.hu/pihenolepcsok-kialakitasa-a-duna-parton-nyilvanos-forum-a-tervekrol/"
         }
       ],
-      "localName": "Szentendre"
+      "localName": "Szentendre",
+      "aliases": [
+        "森坦德",
+        "聖安德列"
+      ],
+      "cover": "assets/lanes.jpg",
+      "intro": {
+        "en": "Follow a single street into the heart of Szentendre. Break for lunch around the main square, then trade the cobbles for a stretch of open sky by the river.",
+        "zh-TW": "今天跟著一條小街走進聖安德烈。把午餐時間留在主廣場附近，午後再到河畔吹風，讓腳下的石子路換成一片水光。"
+      },
+      "connection": {
+        "en": "From Budapest, take the H5 suburban train at Batthyány tér. Look for Szentendre on the destination display. The journey crosses the city boundary, so check how far your ticket covers before boarding. Walk into the old town from the station.",
+        "zh-TW": "從布達佩斯出發，可在 Batthyány tér 搭 H5 郊區電車，確認車頭顯示 Szentendre。行程會跨出市區，出發前查好車票適用範圍，抵達後再步行進老城。"
+      }
     },
     {
       "city": {
@@ -227,13 +403,30 @@
             "en": "At the entrance, look up into the ironwork holding the roof aloft. Then follow a single colour through the market. There’s the shine on a fresh pepper, the fine creases in a string of dried ones and the deep, velvety red of ground paprika.",
             "zh-TW": "今天的散步從市場大門開始。抬頭看看鐵架如何把高高的屋頂撐起來，再循著攤位上的紅色走一圈。新鮮甜椒表面反著光，乾燥後的椒串有細細皺摺，磨成粉又是另一種深沉的紅。"
           },
-          "localName": "Nagyvásárcsarnok"
+          "localName": "Nagyvásárcsarnok",
+          "aliases": [
+            "Great Market Hall",
+            "Central Market Hall"
+          ],
+          "story": {
+            "en": "The hall dates to 1897. Step out of the flow for a moment. Paper bags snap open, coins land on counters and trolley wheels rattle over joints in the floor. Under that high roof you can hear a sale a whole aisle away. Round a corner with the regular shoppers and the scent of spices gives way to the faint sweetness of freshly cut produce.",
+            "zh-TW": "這座市場建於一八九七年。挑一處不擋路的角落站一會兒，聽攤商撕開紙袋、硬幣落在檯面、推車經過接縫的聲音。高大的屋架把聲音攏在一起，隔了一排攤子還能聽見。等你跟著熟門熟路的買菜人轉個彎，一下就從辛香料的氣味走到新切蔬果的清甜裡。"
+          },
+          "tip": {
+            "en": "Taking paprika home? Ask the seller whether it’s sweet or hot, then compare the net weights. Two packets that look the same size can hold quite different amounts.",
+            "zh-TW": "真想帶包紅椒粉回家，先問攤商口味是偏甜還是偏辣，再看包裝淨重。兩包看起來差不多大，拿在手裡未必一樣重。"
+          },
+          "shot": {
+            "en": "With the seller’s permission, get close to a string of dried peppers. Side light brings out the wrinkles. A corner of plain paper bag gives the deep red something to stand out against.",
+            "zh-TW": "先問過攤主，再把鏡頭湊近一串乾椒。從側邊找一道光，讓皺皮投下細小的影子，留一角素色紙袋襯出椒皮的深紅。"
+          },
+          "source": "https://budapestinfo.hu/en/central-market-hall-great-market-hall"
         },
         {
           "time": "11:30",
           "lat": 47.4856,
           "lng": 19.055,
-          "image": "assets/market.jpg",
+          "image": "assets/d04s02.jpg",
           "title": {
             "en": "Liberty Bridge",
             "zh-TW": "自由橋"
@@ -242,10 +435,35 @@
             "en": "Cross the square to the green span of Liberty Bridge. Yesterday it took a whole town to fill a colour chart. Today one bridge will do. Compare the sunlit railing with the rivets in shade, and feel the rhythm underfoot as a tram goes by.",
             "zh-TW": "出了市場，沿廣場往綠色的自由橋走。昨天還在小鎮巷子裡找顏色，今天一整座橋就夠看了。沿人行道望過去，亮處的欄杆和陰影裡的鉚釘各有深淺，電車駛過時，橋面也跟著有了節拍。"
           },
-          "localName": "Szabadság híd"
+          "localName": "Szabadság híd",
+          "story": {
+            "en": "Liberty Bridge opened in 1896, a year before the market behind you. The sort of metalwork you had to crane your neck to see indoors is now almost at shoulder height. Up close it’s all rows of rounded rivets. Step back and triangles lock together. From farther away the whole sweep of green steel draws a surprisingly light curve over the river.",
+            "zh-TW": "自由橋在一八九六年通車，比身後的中央市場還早一年。剛才在市場裡得仰著頭看的鐵架，到了橋上，幾乎就貼在肩膀旁邊了。近看是好幾排圓頭鉚釘，退遠一點才看見一個個三角形彼此咬合。再把視線放遠，整列綠色鋼架又輕巧地勾出一道跨過河面的曲線。"
+          },
+          "tip": {
+            "en": "If your bags are full, there’s plenty to see from the Pest end. To cross, follow the outer footpath toward Szent Gellért tér in Buda, where you can find a spot to set your bags down.",
+            "zh-TW": "若買了不少東西，在佩斯橋頭看看也很過癮。想過河就走外側人行道，到布達的聖蓋勒特廣場再找地方放下提袋休息。"
+          },
+          "shot": {
+            "en": "From the footpath, wait for a tram to pass behind the green braces. Catch a window inside one of the triangular gaps. Can you fit a sliver of the river through it too?",
+            "zh-TW": "留在步道上，隔著綠色斜桿等一輛電車經過。讓車窗剛好落在三角形的空隙裡，試著也把窗外那一小塊河面拍進去。"
+          },
+          "source": "https://visithungary.com/en/places-to-go/attractions/liberty-bridge.html"
         }
       ],
-      "localName": "Budapest"
+      "localName": "Budapest",
+      "aliases": [
+        "布達佩思"
+      ],
+      "cover": "assets/market.jpg",
+      "intro": {
+        "en": "Back in Budapest, let two colors guide the morning. Start among the many reds of the market, then walk out toward that unmistakable green bridge.",
+        "zh-TW": "回到布達佩斯，挑兩樣最有記憶點的顏色當路標。早上去找一抹紅，再從市場走到那座一眼就認得出的綠橋。"
+      },
+      "connection": {
+        "en": "If you stayed in Szentendre, take the H5 back to Batthyány tér in Budapest and check onward connections to Fővám tér by the market. Already back in the city? Head straight for Fővám tér.",
+        "zh-TW": "若昨晚住在聖安德烈，可搭 H5 回布達佩斯的 Batthyány tér，再查往市場旁 Fővám tér 的接駁。已回市區過夜的話，直接以 Fővám tér 為目的地。"
+      }
     },
     {
       "city": {
@@ -270,13 +488,26 @@
             "en": "Make the pond at the Upper Belvedere your first stop in Vienna. From one side, the palace stretches diagonally into the water. Move to the centre and the windows line up with their reflections. A ripple lights up the lower row as if someone had flicked a switch.",
             "zh-TW": "維也納的第一眼，留給上美景宮前的水池。站在長邊看，宮殿斜斜地伸進水裡。走到正中間，窗戶和倒影忽然排好了隊。若有風吹過，水面那一排窗就會比岸上的早一點亮起來。"
           },
-          "localName": "Oberes Belvedere"
+          "localName": "Oberes Belvedere",
+          "story": {
+            "en": "The great pool lines up squarely with the palace steps. Start at the roof of the upside-down palace and work your way to the doors. Someone walking along the far edge might enter the reflection shoes first. As they pass the doorway, you get a fleeting sense of its true height and of the depth of the steps leading up to it.",
+            "zh-TW": "這座大水池和宮殿前的階梯對得正正好。先盯著池裡那座倒過來的宮殿，從屋頂一路找到門口。池邊有人經過時，倒影裡先伸出來的可能是一雙鞋，接著才是一整個人。原本很難估計有多高的那扇門，這時旁邊多了一把會走路的尺，連台階的深淺也看得清楚了。"
+          },
+          "tip": {
+            "en": "See the pool first, then go around the palace for the downhill gardens toward the Lower Belvedere. When meeting friends, specify the pool or the top of the slope. Both sides have a palace view.",
+            "zh-TW": "先看池子這一面，再繞到宮殿另一側找往下美景宮的花園。約旅伴碰面時，說清楚在大水池旁或在下坡的花園口，兩頭都看得見宮殿。"
+          },
+          "shot": {
+            "en": "Crop out the real palace and keep just its reflected roof and a strip of the pool’s edge. Turn the picture upside down. The ripples may be the only clue that you’re looking at water.",
+            "zh-TW": "試著把真正的宮殿全部裁掉，只留下水中的屋頂和一截池緣。回看照片時轉個半圈，波紋就是這座宮殿唯一露出的破綻。"
+          },
+          "source": "https://www.belvedere.at/en/belvedere/gardens"
         },
         {
           "time": "15:30",
           "lat": 48.19669,
           "lng": 16.37972,
-          "image": "assets/belvedere.jpg",
+          "image": "assets/d05s02.jpg",
           "title": {
             "en": "Lower Belvedere",
             "zh-TW": "下美景宮"
@@ -285,13 +516,26 @@
             "en": "Follow the terraces downhill past the fountains. Near the Lower Belvedere, turn around on one of the long straight paths. The upper palace now sits right on the skyline. Each flight of steps gives you a measure of the distance you’ve just covered.",
             "zh-TW": "順著花園的坡度往下走，經過一層又一層石階與噴泉。到了下美景宮附近，挑一條筆直的小徑回望。上美景宮被托到視線頂端，剛才一路走下來的距離，這時才有了清楚的刻度。"
           },
-          "localName": "Unteres Belvedere"
+          "localName": "Unteres Belvedere",
+          "story": {
+            "en": "Prince Eugene lived in the Lower Belvedere, and at this end of the grounds the gardens take on a more intimate scale. On the main walk it takes many steps to bring the distant palace any closer. Here, a turn by a wall can change half the view. Look for the name Kammergarten, the prince’s private garden. Which path would you take to slip away from company?",
+            "zh-TW": "下美景宮曾是歐根親王的住處，花園在這裡也有了比較私密的尺度。大花園裡走上好一段，遠處的宮殿才變大一點。到了這一端，靠近牆角，轉個身就能換掉半幅風景。找找標示 Kammergarten 的地方，想像一下當年親王想離開眾人的視線，會挑哪條小徑散步。"
+          },
+          "tip": {
+            "en": "Give your legs a rest at the bottom. Before continuing to Karlsplatz, locate Rennweg on the Lower Belvedere side of your map to avoid a climb back up through the gardens.",
+            "zh-TW": "下坡走久了，趁這裡停下來歇歇腳。要去卡爾廣場，先在地圖找靠近下美景宮的 Rennweg，免得又沿原路爬回上坡。"
+          },
+          "shot": {
+            "en": "Bring the camera down level with a hedge and follow its top toward the palace uphill. Try both sides of the path and choose the one where nearby leaves leave the line unbroken.",
+            "zh-TW": "把鏡頭放到和矮籬差不多的高度，沿著籬頂望向坡上的宮殿。左右各試一張，挑出小徑沒有被近處枝葉截斷的那一邊。"
+          },
+          "source": "https://www.belvedere.at/en/belvedere/history-and-architecture"
         },
         {
           "time": "17:30",
           "lat": 48.19828,
           "lng": 16.3719,
-          "image": "assets/belvedere.jpg",
+          "image": "assets/d05s03.jpg",
           "title": {
             "en": "Karlskirche",
             "zh-TW": "卡爾教堂"
@@ -300,10 +544,36 @@
             "en": "At dusk, look for the two columns standing guard by the dome of Karlskirche. Try to follow a spiral of figures all the way up one of them. It’s easy to lose the thread. Settle by the pool and give your eyes a rest after a day of gardens and palaces.",
             "zh-TW": "傍晚繞到卡爾廣場，兩根高柱在教堂圓頂前站得筆直。柱身的浮雕一路盤旋，眼睛跟著往上爬，總會在半途跟丟。坐到水池旁再看一次，讓一整天的宮殿與花園在這裡安靜收尾。"
           },
-          "localName": "Karlskirche"
+          "localName": "Karlskirche",
+          "story": {
+            "en": "When plague swept through Vienna in 1713, Emperor Charles VI vowed to build a church to his patron saint, Charles Borromeo, if the epidemic ended. The two columns tell the saint’s life in relief. Remember the Merchants’ Cross in Szentendre? In two different towns, the hope of getting through a terrible season took very different shapes.",
+            "zh-TW": "一七一三年，瘟疫在維也納蔓延，皇帝查理六世許願，若疫情平息，就為他的主保聖人聖嘉祿・鮑榮茂建一座教堂。兩根大柱上刻的正是這位聖人的生平。想起聖安德烈廣場上那座商人十字架了嗎？同樣是人們盼著平安度日的心情，在兩座城裡留下了大小很不一樣的紀念。"
+          },
+          "tip": {
+            "en": "Pick out a figure near the foot of one column whose gesture you can read. Follow the next scene around the side. Moving a few steps is easier on the neck than trying to see it all from one spot.",
+            "zh-TW": "挑一根柱子，先從底下找一個認得出動作的人物，再移到側面接著看下一段。浮雕繞到背後時，換位置比一直仰著脖子舒服。"
+          },
+          "shot": {
+            "en": "At dusk, brace your elbows and keep a band of color above the roof. Nudge the exposure down a little to give the dome and the tops of the columns clean outlines against the sky.",
+            "zh-TW": "天色轉暗時，靠穩手肘，把屋頂上方那片還有顏色的天空一起拍進去。稍微調暗曝光，讓圓頂邊緣和兩根柱頂分開。"
+          },
+          "source": "https://www.karlskirche.at/en/history/"
         }
       ],
-      "localName": "Wien"
+      "localName": "Wien",
+      "aliases": [
+        "Vienna Austria",
+        "維也納市"
+      ],
+      "cover": "assets/belvedere.jpg",
+      "intro": {
+        "en": "Ease into Vienna with a downhill walk through the Belvedere gardens. There are two palaces on the grounds and a third whose windows flutter at the first hint of rain or wind.",
+        "zh-TW": "抵達維也納，沿著美景宮的花園一路走下坡。今天有兩座真正的宮殿，還有一座碰上下雨或起風，窗戶就會跟著動的。"
+      },
+      "connection": {
+        "en": "For the train from Budapest, check both station names on your ticket. Wien is German for Vienna. Leave time to drop off your bags and have lunch, then start the afternoon at the Upper Belvedere end of the gardens.",
+        "zh-TW": "從布達佩斯搭火車前往維也納，先核對車票上的出發站和抵達站，德文站名裡的 Wien 就是維也納。把寄放行李和午餐的時間算進去，下午從上美景宮這一端進花園。"
+      }
     },
     {
       "city": {
@@ -328,13 +598,26 @@
             "en": "Approach the Hofburg from Michaelerplatz. The curving wings make the square feel like an open-air drawing room. If a carriage passes, listen as the wheels reach the archway. The clatter of the cobbles suddenly sounds close enough to touch.",
             "zh-TW": "從米夏埃爾廣場靠近霍夫堡，宮牆往兩旁彎開，像一間面向街道的露天大廳。留心聽聽馬車輪子在石板路上的聲音，進到拱門底下，那串規律的喀噠聲會忽然變得又近又響。"
           },
-          "localName": "Hofburg Michaelerplatz"
+          "localName": "Hofburg Michaelerplatz",
+          "story": {
+            "en": "The low walls in the middle of the square offer a glimpse of the neighborhood before there was a square at all. Craftspeople worked here outside the Roman military camp. Buildings crowded this junction for centuries. The open plaza came only in the late 1800s. Find two walls that meet at a right angle. If you walked into that room, how much sky would you see?",
+            "zh-TW": "廣場中央露出的矮牆，讓人看到這一帶還沒有大廣場以前的模樣。羅馬時期，軍營外圍有一群工匠在這裡討生活。眼前這片地方曾是個屋舍密集的路口，到了十九世紀末才開闢成廣場。從遺跡裡挑兩道互相垂直的牆，想像自己推門走進其中一間屋子，還能看見多少天空？"
+          },
+          "tip": {
+            "en": "Start at the information panel by the ruins and match the outlines before looking up at the palace gate. Let carriages pass completely before crossing, and stay still while looking at your screen.",
+            "zh-TW": "在遺跡外圍先找解說牌，對照牆線再看宮門。馬車經過時，等車身和後輪都走遠了再穿越，拍照別邊看螢幕邊往後退。"
+          },
+          "shot": {
+            "en": "From outside the railing, angle your phone down to include two ancient walls and a few pairs of passing shoes above. A thin slice of modern pavement makes the change in street level visible.",
+            "zh-TW": "站在圍欄外把手機稍微往下傾，收進兩道舊牆和上方經過的幾雙鞋。只要留下一點今天的路面，就能看出街道相差了幾層。"
+          },
+          "source": "https://www.wienmuseum.at/die_ausgrabungen_am_michaelerplatz"
         },
         {
           "time": "10:30",
           "lat": 48.20663,
           "lng": 16.36291,
-          "image": "assets/hofburg.jpg",
+          "image": "assets/d06s02.jpg",
           "title": {
             "en": "Heldenplatz",
             "zh-TW": "英雄廣場"
@@ -343,13 +626,30 @@
             "en": "The courtyards give way to the generous space of Heldenplatz. Pick one of the two bronze riders and keep an eye on it as you cross the square. There’s a moment when the horse breaks clear of the rows of palace windows and stands against open sky.",
             "zh-TW": "穿過宮院來到英雄廣場，腳下的空間一下子寬了。兩尊騎馬雕像各守一方。選定其中一匹馬，沿廣場走一段再回頭，看看牠的輪廓什麼時候從層層窗格中跳出來，落到一片天空上。"
           },
-          "localName": "Heldenplatz"
+          "localName": "Heldenplatz",
+          "aliases": [
+            "Heroes Square",
+            "Heroes’ Square"
+          ],
+          "story": {
+            "en": "The riders are Archduke Karl and Prince Eugene. You may remember Eugene from yesterday’s walk through his gardens. The curving Neue Burg along one side of the square was part of a grand imperial forum that was never finished. Look across the open side and imagine another long bank of windows there. How much of the green would still be in view?",
+            "zh-TW": "兩位騎士分別是卡爾大公和歐根親王。昨天才走過歐根親王的花園，今天在這裡又遇上了他。廣場一側是彎成半圓的新王宮，照當年的宏大構想，這一帶還要繼續興建，最後整個計畫並沒有完成。望向開闊的另一頭，想像那裡也豎起一長排窗戶，眼前還能剩下多少綠意？"
+          },
+          "tip": {
+            "en": "Look for a name on the plinth to identify the rider in your photo. For the museums, head toward the outer gate on the Ringstrasse. Following the curving palace wall can take you back the way you came.",
+            "zh-TW": "走到馬像旁，先從底座找名字，認清剛才拍的是哪一位。往博物館去時，找通往環城大道的外城門，別沿著弧形宮牆繞回去。"
+          },
+          "shot": {
+            "en": "If the horse disappears into the palace wall, try a lower angle until daylight shows between hoof and plinth. A strip of palace along the bottom keeps the rider in context.",
+            "zh-TW": "若高大的馬像老是和宮牆疊在一起，蹲低一點，讓馬蹄和底座之間透出天空。把宮牆留在最下方，仍能交代這匹馬站在哪裡。"
+          },
+          "source": "https://www.wien.info/en/art-culture/imperial-sights/imperial-palace-348842"
         },
         {
           "time": "14:30",
           "lat": 48.20455,
           "lng": 16.3608,
-          "image": "assets/hofburg.jpg",
+          "image": "assets/d06s03.jpg",
           "title": {
             "en": "Maria-Theresien-Platz",
             "zh-TW": "瑪麗亞・特蕾莎廣場"
@@ -358,10 +658,32 @@
             "en": "Across the Ring, the museums of art history and natural history face one another over the lawns. Stand by the central monument and turn from one façade to the other. Domes and windows almost match. It’s the people sitting on the steps who give each side its own character.",
             "zh-TW": "穿過環城大道，藝術史博物館和自然史博物館在草坪兩端相望。以廣場中央的紀念像為軸，依次面向兩棟建築。圓頂和窗列幾乎互為鏡像，倒是台階上各自休息的人群，讓兩邊有了不同的表情。"
           },
-          "localName": "Maria-Theresien-Platz"
+          "localName": "Maria-Theresien-Platz",
+          "story": {
+            "en": "Look at Maria Theresa’s hands. Her right hand is raised in greeting. In her left she holds a scepter and a document. The four figures below her throne represent justice, strength, gentleness and wisdom. Compare guesses with a friend. Which quality is easiest to recognize from a face or an object held in a hand?",
+            "zh-TW": "站在中央的紀念像前，看看瑪麗亞・特蕾莎的雙手。她抬起右手向人群致意，左手握著權杖和一份文書。往下看，寶座四角的人物分別代表正義、力量、仁慈與智慧。和旅伴分頭猜猜看，單靠雕像的神情和手裡的東西，哪一種品格最容易讓人一眼認出來？"
+          },
+          "tip": {
+            "en": "The museums look much alike. When arranging to meet, specify art history or natural history and send a picture of the name over the entrance. For a visit indoors, pick one collection and take your time.",
+            "zh-TW": "兩座博物館外觀相像，約人時說明是藝術史館或自然史館，再傳一張入口的名字。若想進館參觀，今天挑一座慢慢看就好。"
+          },
+          "shot": {
+            "en": "Choose a seam in the paving by the monument as your mark. Photograph each museum from there, keeping your phone at the same height. Flick between the photos and see what changes first.",
+            "zh-TW": "在紀念像旁選一條鋪面接縫當記號，面向兩座博物館各拍一張。手機維持同一高度，把兩張照片來回切換，找找最先跳出來的差異。"
+          },
+          "source": "https://www.burghauptmannschaft.at/en/Properties/Properties/Vienna/First-District-Vienna/Maria-Theresien-Platz.html"
         }
       ],
-      "localName": "Wien"
+      "localName": "Wien",
+      "aliases": [
+        "Vienna Austria",
+        "維也納市"
+      ],
+      "cover": "assets/hofburg.jpg",
+      "intro": {
+        "en": "Walk from the remains of a street below your feet, through a palace gate and out toward two museums facing each other. A few steps can take you across centuries.",
+        "zh-TW": "從地面下的舊街道，穿過宮門，走到兩座相望的博物館。今天幾步路就換一個年代，最有趣的線索在腳下和轉角。"
+      }
     },
     {
       "city": {
@@ -386,13 +708,31 @@
             "en": "A flash of zigzag tiles appears above the lane before you see the tower. From beside the cathedral, frame those sharp angles against the soft curves of the stone windows. Remember the roof on Castle Hill in Buda? The two cities meet again in your camera roll.",
             "zh-TW": "狹窄的街口忽然露出一角鋸齒般的彩色屋頂，接著才看見高塔。走到教堂側邊，把屋瓦的折線和石窗上的曲線放進同一個畫面。想起布達城堡山那一片屋頂了嗎？兩座城隔著好幾天，在相簿裡碰了面。"
           },
-          "localName": "Stephansdom Stephansplatz"
+          "localName": "Stephansdom",
+          "aliases": [
+            "St Stephens Cathedral",
+            "聖斯蒂芬大教堂",
+            "Stephansplatz"
+          ],
+          "story": {
+            "en": "The south tower is the tallest of the four, but the famous Pummerin bell hangs in the north tower. The roof rewards a change of viewpoint too. Among the patterns in the tiles are a double-headed eagle and Vienna’s coat of arms. Up against the wall you might see only a band of color. Walk toward the far side of the square and watch that zigzag shrink into a detail of a much larger picture.",
+            "zh-TW": "教堂的四座塔裡，最高的是南塔，著名的大鐘卻掛在北塔。屋頂也有值得特地換個方向看的圖案，彩瓦拼出了雙頭鷹和維也納市徽。貼著教堂走，常常只看得到一小截斜坡上的花色。穿過廣場往對街靠，等圖案慢慢露出全貌，才知道剛才那條折線在整幅圖裡有多小。"
+          },
+          "tip": {
+            "en": "Follow the rim of the square in stages. The ridge hides the far slope, so one corner won’t give you every pattern. For a look inside, check the visitor and worship notices at the door.",
+            "zh-TW": "沿著廣場外圈分段找圖案，屋脊會遮住另一面，從同一個角落很難看全。想進教堂時，先看入口的禮拜與參觀指引。"
+          },
+          "shot": {
+            "en": "Take in a whole slope first, then tighten the frame around a feather or a zigzag. Pair it with your Buda photo to compare how the two roofs build diagonals out of different colors.",
+            "zh-TW": "先拍下整片屋頂，再放大取一小塊有鷹羽或鋸齒的地方。回頭和布達那張相片放在一起，看看兩地怎麼用不同顏色排出斜線。"
+          },
+          "source": "https://www.wien.info/en/see-do/sights-from-a-to-z/st-stephens-cathedral-359690"
         },
         {
           "time": "11:00",
           "lat": 48.2087,
           "lng": 16.3698,
-          "image": "assets/stephen.jpg",
+          "image": "assets/d07s02.jpg",
           "title": {
             "en": "Graben",
             "zh-TW": "格拉本大街"
@@ -401,13 +741,26 @@
             "en": "On the Graben the crowd parts around the great column, then streams together again. Walk beside the shopfronts and watch reflections of the street mingle with the displays. Find a window where the two versions of Vienna fit neatly over each other.",
             "zh-TW": "在格拉本大街，街中央的紀念柱把行人分成兩股，過了柱子又很自然地合起來。沿著櫥窗慢走，玻璃裡會同時出現店內的陳列和身後的街景。挑一扇最有趣的窗，把這兩層維也納疊在一起。"
           },
-          "localName": "Graben"
+          "localName": "Graben",
+          "story": {
+            "en": "The Plague Column grew out of a vow made by Emperor Leopold I in 1679, a generation before the outbreak behind Karlskirche. At roughly 21 meters it stands almost as tall as the high altar inside the cathedral you just passed. To picture an object that size indoors, count how many stories of shopfronts and windows it takes to reach the top.",
+            "zh-TW": "街上的瘟疫紀念柱源於一六七九年皇帝利奧波德一世的一次許願，比促成卡爾教堂興建的那場瘟疫還早了三十多年。這根柱子約二十一公尺高，和剛才大教堂裡的主祭壇差不多。把它想像成一件搬到戶外的巨大擺設，四周店面一層又一層的窗子，倒成了量這根柱子最好用的刻度。"
+          },
+          "tip": {
+            "en": "Choose a storefront as a landmark before circling the column. When the street fills up, you’ll know which side to come back to and where to find your companions.",
+            "zh-TW": "想繞柱細看，可以先在街邊選定一家店當記號。人潮一多，回到原來那一側就能接著往前走，也方便和旅伴重新碰頭。"
+          },
+          "shot": {
+            "en": "Line up the column’s reflection with a dark patch inside a shop window. Step sideways to lose your own reflection and let passersby move out of the frame.",
+            "zh-TW": "讓紀念柱的倒影落在櫥窗裡一片深色的背景上，身體向旁邊移半步，避開自己的影子。等路人走過，留下櫥窗和街景就好。"
+          },
+          "source": "https://austria-forum.org/af/AEIOU/Pests%C3%A4ule_Graben_Wien"
         },
         {
           "time": "16:00",
           "lat": 48.20389,
           "lng": 16.37901,
-          "image": "assets/stephen.jpg",
+          "image": "assets/d07s03.jpg",
           "title": {
             "en": "Strauss Monument, Stadtpark",
             "zh-TW": "城市公園的史特勞斯像"
@@ -416,10 +769,36 @@
             "en": "A glint of gold among the trees leads to Johann Strauss II, violin at his shoulder and bow poised. Take a seat nearby. Footsteps on gravel, distant traffic and a burst of birdsong pick up the next few bars for the silent musician.",
             "zh-TW": "下午走進城市公園，樹叢間那一抹金色很好認。小約翰・史特勞斯把琴架在肩上，弓停在半空。找張長椅聽一會兒，碎石路上的腳步、遠處的車聲和鳥鳴，會替這位安靜的演奏家接上下一小節。"
           },
-          "localName": "Johann-Strauss-Denkmal"
+          "localName": "Johann-Strauss-Denkmal",
+          "aliases": [
+            "史特勞斯雕像",
+            "Johann Strauss Monument"
+          ],
+          "story": {
+            "en": "Beneath the gilding, Strauss is cast in bronze. The Vienna Philharmonic played The Blue Danube at the unveiling in 1921. By now you probably have quite a few pictures of that river, all the way back to Budapest. Look at the leaves carved into the marble arch, then at the real ones stirring nearby. Which seem to sway more to the waltz?",
+            "zh-TW": "金色的外衣底下其實是青銅。這座雕像在一九二一年揭幕，當天維也納愛樂演奏了〈美麗的藍色多瑙河〉。一路從布達佩斯走到這裡，那條河早在相簿裡出現過好多次。現在看看雕像身後大理石拱門上的枝葉，再看看旁邊被風吹動的真樹葉，哪一邊更像是跟著舞曲在搖擺？"
+          },
+          "tip": {
+            "en": "If there’s a line for pictures, take in the bow and the position of the fingers from a side path first. Step in front of the arch when it’s your turn, then make room for the next group.",
+            "zh-TW": "若正面有人排隊合照，先沿小徑從側面看看琴弓和手指的姿勢。等輪到自己再走到拱門前，拍完把位置留給下一組人。"
+          },
+          "shot": {
+            "en": "Tap the brightest part of the gold coat and ease down the exposure until the folds show again. Shift a little to set the tip of the bow against dark leaves.",
+            "zh-TW": "點一下金色外套最亮的地方，把曝光稍微往下拉，直到看得清衣襟的摺痕。向旁邊移一點，讓琴弓的尖端落在深色樹葉前。"
+          },
+          "source": "https://www.wien.info/en/art-culture/music-stage-shows/strauss-monument-360274"
         }
       ],
-      "localName": "Wien"
+      "localName": "Wien",
+      "aliases": [
+        "Vienna Austria",
+        "維也納市"
+      ],
+      "cover": "assets/stephen.jpg",
+      "intro": {
+        "en": "Start high with the cathedral roof, then come down to street level for a walk past the shop windows. In the afternoon, take a seat in the park and listen to Vienna going about its day.",
+        "zh-TW": "在維也納老城走一圈，先抬頭看彩瓦，再看櫥窗裡倒映的街道。午後把腳步放慢，去公園裡聽聽這座城市平常的聲音。"
+      }
     },
     {
       "city": {
@@ -444,13 +823,26 @@
             "en": "Look down the centre of the Mirabell Gardens. The straight lines of clipped hedges lead all the way to a white fortress on a distant hill. Step onto a side path and let a branch stray into the frame. Even a formal garden has its playful side.",
             "zh-TW": "走到米拉貝爾花園的中線，從修剪整齊的樹籬間望過去，遠處山頭的白色要塞剛好落在視線盡頭。換到旁邊的小徑，讓一根樹枝斜斜伸入畫面，看看這座端正的花園會不會多出一點俏皮。"
           },
-          "localName": "Mirabellgarten"
+          "localName": "Mirabellgarten",
+          "story": {
+            "zh-TW": "池邊那匹展翅的銅馬，原本是為要塞山腳下的洗馬池打造的。牠在舊城幾度搬家，直到一九一三年才來到這座花園。明天早上會走到當初替牠選的那座廣場，今天先看清楚翅膀的弧度，留著和明天的馬比一比。",
+            "en": "The winged copper horse by the fountain was made for a horse pond at the foot of the fortress. After several moves around the old town, Pegasus came to rest here in 1913. Take a good look at those wings. Tomorrow there’s another horse waiting in the square he was made for."
+          },
+          "tip": {
+            "zh-TW": "花園裡有好幾座噴泉。若約在水池旁見面，說好是有飛馬的那一座，和中央水池旁的四組雕像就不會弄混。",
+            "en": "Meeting by the fountain? Specify the winged horse. The central fountain with four groups of statues is a different spot."
+          },
+          "shot": {
+            "zh-TW": "在池邊找個翅膀背後全是天空的角度，手機稍微放低，留一小截水柱在下緣。即使只拍到半匹馬，也看得出牠正要躍起。",
+            "en": "Lower your phone until the wings stand clear of the trees. Let a jet of water enter the bottom of the picture and crop the horse just behind the wings to catch the spring in its movement."
+          },
+          "source": "https://www.salzburg.info/en/sights/top10/mirabell-palace-gardens"
         },
         {
           "time": "15:00",
           "lat": 47.80167,
           "lng": 13.04217,
-          "image": "assets/mirabell.jpg",
+          "image": "assets/d08s02.jpg",
           "title": {
             "en": "Marko-Feingold-Steg (formerly Makartsteg)",
             "zh-TW": "馬可・費因戈德人行橋（舊稱馬卡特橋）"
@@ -459,13 +851,30 @@
             "en": "Cross the Salzach towards the old town. Up close, the padlocks on the railings come in every shape and colour. A few paces away they merge into a thin ribbon. Halfway across, look between the domes for the fortress you spotted from the gardens.",
             "zh-TW": "到了薩爾察赫河邊，沿著人行橋往舊城走。橋欄上掛著一把把刻有名字的小鎖，近看各有顏色和形狀，遠看卻連成一條細帶。走過橋中央，試著在教堂的圓頂之間找回花園裡看見的要塞。"
           },
-          "localName": "Marko-Feingold-Steg Makartsteg"
+          "localName": "Marko-Feingold-Steg",
+          "aliases": [
+            "Makartsteg",
+            "馬卡特橋"
+          ],
+          "story": {
+            "zh-TW": "橋名裡的馬可・費因戈德是納粹集中營的倖存者。戰後他在薩爾茲堡定居，長年帶領當地猶太社群，也一次次向年輕世代訴說親身經歷。市議會在二〇二〇年決議以他的名字為橋命名。欄杆上有許多人的名字，這一個值得停下來讀。",
+            "en": "Among all the names on this bridge, spare a moment for Marko Feingold. A survivor of Nazi concentration camps, he settled in Salzburg after the war. He led the local Jewish community and shared his experiences with younger generations. In 2020 the city council voted to give the bridge his name."
+          },
+          "tip": {
+            "zh-TW": "舊地圖上的 Makartsteg 指的也是這座橋。往糧食巷走，認準要塞所在的那一岸。若想停下來看水，先讓出橋面中央的通道。",
+            "en": "Older maps may call this crossing Makartsteg. For Getreidegasse, head towards the bank below the fortress. Step out of the flow of walkers before pausing."
+          },
+          "shot": {
+            "zh-TW": "從側面沿著橋欄取景，讓最前方的小鎖遮去刻字，只留一點金屬反光。對焦在河對岸，鎖的顏色就會散成柔和的光斑。",
+            "en": "Aim along the rail with the inscriptions turned away. Focus on the far bank, letting a glint of metal and a few patches of soft colour linger in the foreground."
+          },
+          "source": "https://www.stadt-salzburg.at/marko-feingold"
         },
         {
           "time": "16:15",
           "lat": 47.8,
           "lng": 13.04333,
-          "image": "assets/mirabell.jpg",
+          "image": "assets/d08s03.jpg",
           "title": {
             "en": "Getreidegasse",
             "zh-TW": "糧食巷"
@@ -474,10 +883,36 @@
             "en": "Iron shop signs reach into the narrow street. Before you read the lettering, try guessing what each shop sells from the shape of its sign. Check your guesses at the windows on the way to the yellow house where Mozart was born.",
             "zh-TW": "糧食巷兩旁伸出好多鐵招牌，有些字小得看不清，輪廓倒很鮮明。和旅伴各挑一塊，先猜店裡賣些什麼，再走近櫥窗找答案。走到莫札特出生的黃色房子前，抬頭看看今天最容易認出的一個名字。"
           },
-          "localName": "Getreidegasse"
+          "localName": "Getreidegasse",
+          "story": {
+            "zh-TW": "有些店面之間藏著名叫 Durchhaus 的通道，走進一棟房子，能從另一條街出來。正午的光到了拱頂下只剩兩端各一小塊，巷口的說話聲淡了，鞋跟在石地上倒是格外響亮。偶爾碰到一方小院，抬頭才知道剛才從幾層樓底下穿了過來。",
+            "en": "A Durchhaus is a house you can walk right through to the next street. Beneath the vault, daylight pools at either end. Voices fade behind you and your heels ring on stone. If the passage opens onto a courtyard, look up to see how many storeys you’ve just walked under."
+          },
+          "tip": {
+            "zh-TW": "挑有公共通行標示的穿廊，別誤入住宅樓梯。進去前記下門邊的店名，繞到隔壁街再折返，就容易找回原來的位置。",
+            "en": "Choose a passage marked for public use and leave residential stairways to the people who live here. Note a shop name at the entrance so you can find your way back."
+          },
+          "shot": {
+            "zh-TW": "從拱廊裡朝街上拍，點一下出口旁的亮牆測光。等鐵招牌的輪廓和對街窗框錯開，讓整圈深色拱頂包住明亮的街景。",
+            "en": "Shoot out towards the street, tapping the sunlit wall for exposure. Shift sideways until a hanging sign clears the windows opposite, framed by the dark curve of the arch."
+          },
+          "source": "https://www.salzburg.info/en/magazin/scenes/salzburg-s-getreidegasse-and-its-through-houses-a-unique-liaison_a_373539"
         }
       ],
-      "localName": "Salzburg"
+      "localName": "Salzburg",
+      "aliases": [
+        "薩爾斯堡",
+        "薩爾茨堡"
+      ],
+      "cover": "assets/mirabell.jpg",
+      "intro": {
+        "zh-TW": "薩爾茲堡的第一個下午，讓山上的白色要塞帶路。花園裡看得最清楚，到了橋上還能認出來，走進糧食巷卻只剩兩排屋簷夾住的天空。這時候，輪到頭頂的鐵招牌指路了。",
+        "en": "Keep an eye on the white fortress as you walk into Salzburg. It’s easy to spot from the garden and still in sight on the footbridge. When the eaves close in overhead on Getreidegasse, let the iron shop signs take over."
+      },
+      "connection": {
+        "zh-TW": "從維也納抵達薩爾茲堡後，先安頓行李。下午從米拉貝爾花園這一岸出發，過橋後就在舊城散步。和旅伴約好要在哪一頭的橋口會合，省得隔著一條河找人。",
+        "en": "Drop off your bags on arrival from Vienna. Begin on the Mirabell side of the river and spend the rest of the afternoon in the old town. If you split up, agree which end of the footbridge to meet at."
+      }
     },
     {
       "city": {
@@ -493,7 +928,7 @@
           "time": "09:00",
           "lat": 47.79722,
           "lng": 13.0467,
-          "image": "assets/salzburg.jpg",
+          "image": "assets/d09s01.jpg",
           "title": {
             "en": "Kapitelplatz",
             "zh-TW": "卡皮特爾廣場"
@@ -502,13 +937,26 @@
             "en": "Start below the fortress. In one direction, rock, rooftops and ramparts crowd together. Turn around and there’s a sweep of paving beside the cathedral, wide enough to hear your own footsteps. Slow down and listen for the little hitch as your heel meets a joint in the stone.",
             "zh-TW": "一早從要塞山腳下的廣場出發。山壁、屋頂和遠處的城牆擠在同一個方向，轉個身，教堂旁的空地卻大得能讓人聽清腳步。試著放慢一點，聽鞋底踩過石板接縫時那一下很輕的停頓。"
           },
-          "localName": "Kapitelplatz"
+          "localName": "Kapitelplatz",
+          "story": {
+            "zh-TW": "廣場一角有座氣派的水池，海神手裡握著三叉戟，身下的海馬正仰著頭。仔細看池邊，會發現一條緩坡直通水裡，當年馬匹就是從這裡下水的。想起昨天花園裡的飛馬了嗎？同樣是一座洗馬池的主角，一匹長了翅膀，一匹有魚尾巴。",
+            "en": "Find Neptune with his trident at the edge of the square, riding a sea horse. A broad slope leads straight into the pool. Horses once walked down it into the water. Remember the Pegasus in Mirabell? Two horses designed for a pond, one with wings and the other with a fish’s tail."
+          },
+          "tip": {
+            "zh-TW": "從池子側面比較看得出坡度。停在乾燥的鋪面上，沿著斜坡的邊線往上找，便能想像從前馬蹄走過的路。",
+            "en": "The slope is easiest to see in profile. From dry paving beside the pool, trace its edge back up to the square to imagine the path of the hooves."
+          },
+          "shot": {
+            "zh-TW": "拍噴泉時，讓水花落在深色石壁前。連拍幾張，放大看看水珠離開雕像的瞬間，再挑出一顆顆水滴分得最開的那張。",
+            "en": "Set the spray against dark stone and shoot a short burst. Zoom in afterwards to find the frame where individual drops hang clear of the sculpture."
+          },
+          "source": "https://www.salzburg.info/en/sights/squares-streets/kapitelplatz-kapitelschwemme"
         },
         {
           "time": "10:15",
           "lat": 47.79781,
           "lng": 13.04687,
-          "image": "assets/salzburg.jpg",
+          "image": "assets/d09s02.jpg",
           "title": {
             "en": "Salzburg Cathedral",
             "zh-TW": "薩爾茲堡主教座堂"
@@ -517,13 +965,29 @@
             "en": "Through the arches, a patch of sky appears between the two bell towers. Take a seat facing the cathedral doors. If the bells ring while you’re here, stay for the last note. Listen to the voices in the square rise again as the sound rolls away over the roofs.",
             "zh-TW": "從拱廊轉入教堂前的廣場，兩座鐘樓之間露出一小塊天空。選個能看見整面正門的位置坐下來。若正巧遇上鐘響，先別急著走，等最後一聲從屋脊那邊退下去，街上的談話聲才又慢慢浮上來。"
           },
-          "localName": "Salzburger Dom"
+          "localName": "Salzburger Dom",
+          "aliases": [
+            "Salzburg Cathedral"
+          ],
+          "story": {
+            "zh-TW": "廣場另一頭看來整齊的一排入口，走近才發現中間那扇比兩旁稍大。三扇青銅門分別談信、望、愛，最大的那扇留給了愛。再低頭找找門把，兩位主教的身影藏在手掌會碰到的地方。那麼高的一座教堂，偏有一件雕塑要到伸手可及的距離才看得清。",
+            "en": "From across the square the three bronze doors look evenly matched. Up close, the middle one is a little bigger. Of the three virtues depicted here, faith, hope and love, it’s love that gets the extra space. Look down for the figures of two bishops on the handles, just where a visitor’s hand would fall."
+          },
+          "tip": {
+            "zh-TW": "有人進出或正在舉行禮拜，就留在門廊側邊看浮雕。和旅伴走散時，約在教堂外同一側的拱門，避開正門的人流。",
+            "en": "During services or a rush at the doors, view the reliefs from one side. Pick an archway outside as a meeting point, clear of the entrance."
+          },
+          "shot": {
+            "zh-TW": "挑一片有斜光的青銅門，從旁邊拍下凸起的線條和細短的影子。把閃光燈關掉，金屬表面的深淺就留得住了。",
+            "en": "Come in at an angle where light skims the bronze and casts tiny shadows under the relief. Switch off the flash to keep the patina visible."
+          },
+          "source": "https://www.salzburg.info/en/magazin/scenes/exploring-salzburg-cathedral_a_397659"
         },
         {
           "time": "13:30",
           "lat": 47.79885,
           "lng": 13.04746,
-          "image": "assets/salzburg.jpg",
+          "image": "assets/d09s03.jpg",
           "title": {
             "en": "Mozartplatz",
             "zh-TW": "莫札特廣場"
@@ -532,10 +996,32 @@
             "en": "Spend a little of the afternoon watching life at the foot of Mozart’s statue. A phone goes up, a map unfolds, someone finishes a pastry. Jot down a line of music in words, using one sound from each of the three squares you visited today.",
             "zh-TW": "午後繞到莫札特廣場，看看雕像腳下的人在做些什麼。有人舉起手機，有人攤開地圖，也有人只是把手裡的點心吃完。替這段散步寫一行筆記，把今天在三座廣場聽到的聲音排成一小節。"
           },
-          "localName": "Mozartplatz"
+          "localName": "Mozartplatz",
+          "story": {
+            "zh-TW": "這座紀念像原訂在莫札特逝世五十週年揭幕，偏偏工地底下出現一幅古羅馬馬賽克。為了取出鑲嵌畫，典禮推遲了一年，到了揭幕那天，莫札特的兒子們也來了。今天在雕像腳邊還能找到馬賽克的複製品，腳下那段歷史比頭頂的音樂家更早。",
+            "en": "Mozart’s monument was due to be unveiled fifty years after his death. A Roman mosaic turned up during the work, and recovering it delayed the ceremony by a year. Mozart’s sons attended the unveiling. Look for a copy of the mosaic at the foot of the statue, a glimpse of a much older Salzburg."
+          },
+          "tip": {
+            "zh-TW": "沿著基座外圍慢慢繞，比站在遠處容易辨認地上的拼花。廣場若有活動擋住視線，就留在外圈，別跨進圍起來的區域。",
+            "en": "Follow the edge of the pedestal to spot the pattern underfoot. If an event blocks the view, stay outside the barriers and enjoy the square from its edges."
+          },
+          "shot": {
+            "zh-TW": "給雕像和腳下的圖案各一張直幅。拍第二張時把手機放平，留一角基座入鏡。翻看兩張照片時，那一角就能接起上下兩幅畫面。",
+            "en": "Make a pair of portraits, one looking up at Mozart and one looking straight down. Keep a corner of the plinth in both so the two pictures join up as you swipe."
+          },
+          "source": "https://www.salzburg.info/en/sights/squares-streets/mozartplatz"
         }
       ],
-      "localName": "Salzburg"
+      "localName": "Salzburg",
+      "aliases": [
+        "薩爾斯堡",
+        "薩爾茨堡"
+      ],
+      "cover": "assets/salzburg.jpg",
+      "intro": {
+        "zh-TW": "昨天隔著河望見的鐘樓，今天就在耳邊。從山腳下的洗馬池走到主教座堂，再繞去莫札特廣場，路很短，適合把每一站的最後一分鐘留給耳朵，聽聽水聲、鐘聲和人聲誰先飄過來。",
+        "en": "The towers you saw across the river yesterday are within earshot today. It’s a short walk from the old horse pond to the cathedral and on to Mozartplatz. Spend the last minute of each stop listening for water, bells and conversation."
+      }
     },
     {
       "city": {
@@ -560,13 +1046,26 @@
             "en": "Look back from the north end of the village. Roofs tumble down the hillside until the church spire catches them at the water’s edge. Watch its reflection bend in a boat’s wake. Stay on the public path and let the ripples do the work of animating the postcard.",
             "zh-TW": "在村子北側的湖岸望回去，屋頂順著山腳一層層跌向水面，教堂尖塔剛好把它們攔住。船過後，湖裡的塔尖會輕輕折彎。留在公共步道上等一會兒，讓水紋成為這張明信片唯一會動的地方。"
           },
-          "localName": "Gosaumühlstraße"
+          "localName": "Gosaumühlstraße",
+          "story": {
+            "zh-TW": "從這裡看，碼頭像是從屋子底下抽出的一小塊木板。沿著岸邊往山上數，第一排房子的屋脊，幾乎就碰到上一排的窗臺。湖和岩壁之間能平著走的地方有限，難怪一條短短的巷子，轉個彎就得換成一段階梯。",
+            "en": "The landing stage looks like a little plank pulled out from under the houses. Follow the roofs uphill. The ridge of one house almost meets the windowsill of the next. With so little level ground between rock and water, it’s easy to see how a lane might turn into a flight of steps."
+          },
+          "tip": {
+            "zh-TW": "眺望點旁邊就是住家。把自拍棒收好，留出車道和門前的空間。人多時先在較寬的路段等一等，別靠著住戶的窗戶排隊。",
+            "en": "People live beside this viewpoint. Stow selfie sticks, keep the road and doorways clear, and wait on a wider stretch of path if the view is busy."
+          },
+          "shot": {
+            "zh-TW": "讓塔尖和倒影都離畫面邊緣一點。扶穩手機，船來前後各拍一次，回頭滑動兩張照片，山和房子沒動，湖裡的村莊卻換了形狀。",
+            "en": "Give both the spire and its reflection a little breathing room. Hold still for a pair of shots before and after a boat passes. Swipe between them to watch a second village shift on the water."
+          },
+          "source": "https://www.hallstatt.net/about-hallstatt/sehenswertes-en-US/hallstatt-photo-point/"
         },
         {
           "time": "14:00",
           "lat": 47.56268,
           "lng": 13.64956,
-          "image": "assets/lake.jpg",
+          "image": "assets/d10s02.jpg",
           "title": {
             "en": "Lakeside Protestant church",
             "zh-TW": "湖畔新教教堂"
@@ -575,13 +1074,26 @@
             "en": "Beside the church you saw from afar, you have to crane your neck to see the spire. Turn your back on it. Across the lake, layers of woodland come into focus and a boat trails a long white seam. The water that filled one corner of your picture now fills the whole view.",
             "zh-TW": "走到剛才遠遠看見的教堂旁，塔身已經高到要仰起頭才能看全。試著背對它，換個方向看湖。對岸山壁上的樹林有了深淺，船行過的白線也比想像中長，剛才擠在照片角落的湖面忽然成了主角。"
           },
-          "localName": "Evangelische Christuskirche"
+          "localName": "Evangelische Christuskirche",
+          "story": {
+            "zh-TW": "尖塔在湖邊這麼顯眼，很難想像當地的新教徒起初只有一間祈禱所。一七八五年，信徒有了聚會的地方，又過了將近八十年，才在一八六三年迎來這座新教堂。門口有塊德英雙語說明牌，可以在上面找找這兩個相隔好幾代人的年份。",
+            "en": "It’s hard to picture this shore without its spire. Hallstatt’s Protestant community first gathered in a prayer house built in 1785. Nearly eighty years passed before the new church was completed in 1863. The German and English panel at the entrance tells the story behind those two dates."
+          },
+          "tip": {
+            "zh-TW": "碼頭附近有人拉著行李往來。想坐下來歇腳，先離開上下船的動線。若教堂內正在禮拜，留在湖邊也能把塔身看得很清楚。",
+            "en": "Leave the route to the landing clear for people with luggage. If a service is in progress, the waterfront gives you a good view of the tower from outside."
+          },
+          "shot": {
+            "zh-TW": "站得近時，讓石牆佔去直幅畫面的一側，把對岸山林放在另一側。焦點落在牆角，粗糙的石面和遠方柔軟的樹影就有了對照。",
+            "en": "At close range, run the church wall down one edge of a vertical frame with the wooded shore opposite. Focus on the corner of the building to set rough stone against soft trees."
+          },
+          "source": "https://dachstein.salzkammergut.at/en/visitor-information/our-world-heritage/oesterreich-poi/detail/401188/evangelical-church-of-christ-in-hallstatt.html"
         },
         {
           "time": "15:15",
           "lat": 47.5623,
           "lng": 13.6491,
-          "image": "assets/lake.jpg",
+          "image": "assets/d10s03.jpg",
           "title": {
             "en": "Market Square",
             "zh-TW": "市集廣場"
@@ -590,10 +1102,36 @@
             "en": "The lake vanishes as you step into the little square. Let your gaze wander from shutter to balcony to overhanging eaves. When the water comes back into view down a lane, save a picture of just that sliver of blue between the houses.",
             "zh-TW": "拐進屋舍之間的小廣場，湖水暫時看不見了。沿著四周的牆面找找，有多少種不同的木窗、陽台和屋簷？從巷子再度望見湖面的那一刻，記下夾在兩棟房子中間的那一小片藍。"
           },
-          "localName": "Marktplatz"
+          "localName": "Marktplatz",
+          "story": {
+            "zh-TW": "廣場中央的聖三一雕像立起來才六年，村裡便在一七五〇年遭逢大火，市中心有三十五間房屋付之一炬。如今坐在廣場邊，沿著一戶又一戶相接的外牆看過去，會忽然發覺，從這扇窗到隔壁的屋簷，原來只隔著這麼短的一段距離。",
+            "en": "The Holy Trinity statue in the square was just six years old when fire swept through Hallstatt in 1750. Thirty-five houses in the centre burned down. From a seat at the edge of the square, follow the line of façades. See how little space separates one family’s window from the next roof."
+          },
+          "tip": {
+            "zh-TW": "拿中央雕像當集合點，比用隨處可見的花箱好認。巷子裡若見到私人庭院或住家出入口，從廣場這一側欣賞陽台就好。",
+            "en": "Meet at the central statue. It’s easier to pick out than a particular flower box. For a look at the balconies, stay on the square and leave private courtyards to their residents."
+          },
+          "shot": {
+            "zh-TW": "挑一扇有顏色的窗板，讓同色的招牌或花盆出現在對角，四周留一圈素牆。小小一個廣場，常能拍出好幾組互相呼應的顏色。",
+            "en": "Start with the colour of a shutter and look diagonally across the frame for a matching sign or pot. A little plain wall around the pair helps the colours stand out."
+          },
+          "source": "https://www.hallstatt.net/about-hallstatt/sehenswertes-en-US/market-square/"
         }
       ],
-      "localName": "Hallstatt"
+      "localName": "Hallstatt",
+      "aliases": [
+        "哈爾施塔特",
+        "哈修塔特"
+      ],
+      "cover": "assets/lake.jpg",
+      "intro": {
+        "zh-TW": "留半天給湖邊這一小段路。從村北把整排屋頂收進眼裡，到教堂旁聽船靠岸，最後鑽進市集廣場。一路看著同一座尖塔從遠處的小黑點變得高不可攀，轉過一個街角又不見了。",
+        "en": "Give this short stretch of shore half a day. Start with the sweep of rooftops from the north, listen for boats by the church and slip into the market square. A tiny spire grows taller with every step, then disappears around a corner."
+      },
+      "connection": {
+        "zh-TW": "從薩爾茲堡前往哈斯塔特，先看清抵達點在湖的哪一側。若需搭船進村，把船班與下一段交通一起核對，記下回程碼頭的位置，再往村北散步。",
+        "en": "Coming from Salzburg, check which shore you’ll arrive on. If your route involves a boat, match the sailing to your onward connection and mark the return landing before walking north through the village."
+      }
     },
     {
       "city": {
@@ -609,22 +1147,39 @@
           "time": "15:00",
           "lat": 48.8118,
           "lng": 14.31569,
-          "image": "assets/bend.jpg",
+          "image": "assets/d11s01.jpg",
           "title": {
             "en": "Lazebnický Bridge",
             "zh-TW": "拉澤布尼茨基橋"
           },
           "text": {
-            "en": "From Lazebnický Bridge, the houses hug the Vltava and the castle tower floats above the roofs. Walk a few streets in what feels like a straight line and the river can turn up on the other side. Trace the bend on a map to see how the town fits inside it.",
-            "zh-TW": "從橋上看伏爾塔瓦河，屋子緊挨著水岸，城堡塔樓則遠遠高出屋頂。剛才過來的路明明一直往前，走到下個街口，河水卻又從另一邊冒出來。打開地圖，沿著這道河彎，替小鎮描一次輪廓。"
+            "en": "From Lazebnický Bridge, the houses hug the Vltava and the castle tower floats above the roofs. Walk a few streets in what feels like a straight line and the river can turn up on the other side. When you’re online, open Google Maps below and trace the bend around the old town.",
+            "zh-TW": "從橋上看伏爾塔瓦河，屋子緊挨著水岸，城堡塔樓則遠遠高出屋頂。剛才過來的路明明一直往前，走到下個街口，河水卻又從另一邊冒出來。連上網路，點下方的 Google Maps，沿著河彎看看小鎮的輪廓。"
           },
-          "localName": "Lazebnický most"
+          "localName": "Lazebnický most",
+          "aliases": [
+            "Lazebnicky Bridge",
+            "理髮師橋"
+          ],
+          "story": {
+            "zh-TW": "走到靠城堡的橋頭，想像前方還有一道城門。河這邊的拉特朗和對岸的舊城曾是各自獨立的兩座城鎮，直到一五五五年才合併。城門後來在重修橋梁時拆除了。今天走過去，兩旁的房子接得這麼順，誰會想到腳下曾是一座城的入口？",
+            "en": "Picture a gate at the castle end of the bridge. Latrán on this bank and the Old Town opposite were separate towns until 1555. The gate disappeared when the bridge was rebuilt. Now the houses seem to carry on from one bank to the next without a break."
+          },
+          "tip": {
+            "zh-TW": "看到 Latrán 路牌，就知道自己在城堡這一側。找旅伴時說清楚是在拉特朗端還是舊城端，比說「塔樓下面」更好找。",
+            "en": "A Latrán street sign means you’re on the castle side. Use that name or the Old Town end when arranging to meet. The tower looms over both."
+          },
+          "shot": {
+            "zh-TW": "從橋頭朝對岸拍，讓兩條欄杆在遠處靠攏。等有人走到橋的另一端再按快門，留一個小小的背影，兩岸的距離就看得出來了。",
+            "en": "Look down the length of the bridge and let the rails converge. A single figure reaching the far end, seen from behind, gives the crossing a sense of scale."
+          },
+          "source": "https://encyklopedie.ckrumlov.cz/docs/en/mesto_histor_lazbra.xml"
         },
         {
           "time": "16:00",
           "lat": 48.81265,
           "lng": 14.31305,
-          "image": "assets/bend.jpg",
+          "image": "assets/d11s02.jpg",
           "title": {
             "en": "Cloak Bridge",
             "zh-TW": "斗篷橋"
@@ -633,13 +1188,29 @@
             "en": "Look up from the foot of the Cloak Bridge. Pillars carry arches, and rows of windows sit above the arches like a long house lifted clear of the ground. A few steps to the side reveal how that improbable house spans the gap between two slopes.",
             "zh-TW": "沿著城堡外側走到斗篷橋下方，先從最低的一層拱門向上看。石柱撐起拱券，拱券上方又疊著窗戶，像一座被抬到空中的長屋。移到橋身側面，才看得出這棟長屋連起了兩邊的山坡。"
           },
-          "localName": "Plášťový most"
+          "localName": "Plášťový most",
+          "aliases": [
+            "Cloak Bridge"
+          ],
+          "story": {
+            "zh-TW": "這座橋跨過城堡西邊的壕溝，名字來自昔日的防禦工事。上面兩條有窗的長廊各有去處，下層把化裝舞會廳和劇院接起來，上層從畫廊通往花園。想像一個散場的雨夜，觀眾沿著長廊走回去，腳下這麼高，鞋底卻能一路保持乾燥。",
+            "en": "The bridge takes its name from the defences above the western moat. Its lower corridor linked the Masquerade Hall to the theatre, while the upper one led from the gallery to the gardens. Imagine going home after a performance on a rainy night, crossing that great drop in dry shoes."
+          },
+          "tip": {
+            "zh-TW": "城堡裡不同高度的路線在平面地圖上很容易重疊。要看整座拱橋，就先確認路牌指的是橋下通道，別把高處的窗廊當成步行捷徑。",
+            "en": "Paths at different levels overlap on a map. Check signs for the route below the bridge if you want the full view. The enclosed corridors overhead aren’t a pedestrian shortcut."
+          },
+          "shot": {
+            "zh-TW": "走到能從第一道拱門望見第二道的地方，讓兩道曲線錯開一點。以最靠近自己的石柱為準，把手機扶正，柱子就不會往中央倒。",
+            "en": "Find a view through one arch into another and separate the curves by a sliver of daylight. Keep the nearest pier parallel with the edge of your screen to avoid a toppling effect."
+          },
+          "source": "https://castle.ckrumlov.cz/en/zamek_5nadvori_plmost/"
         },
         {
           "time": "17:30",
           "lat": 48.81074,
           "lng": 14.31536,
-          "image": "assets/bend.jpg",
+          "image": "assets/d11s03.jpg",
           "title": {
             "en": "Svornosti Square",
             "zh-TW": "協和廣場"
@@ -648,10 +1219,38 @@
             "en": "Follow the river bend back into town while there’s still light. Nothing quite lines up around the square, from the heights of the windows to the pitches of the roofs. Yet the houses stand shoulder to shoulder like a family posing for a portrait. Leave room for a passer-by.",
             "zh-TW": "沿河彎折回舊城，趁天還亮，看看廣場上並排的屋子。窗戶的高度不同，屋頂的斜度也不同，偏偏肩靠著肩，像是特地排好隊來照一張合影。替這一天選張照片，留一點空白給走進畫面的人。"
           },
-          "localName": "náměstí Svornosti"
+          "localName": "náměstí Svornosti",
+          "story": {
+            "zh-TW": "繞著噴泉數一圈，石池有六條邊。池裡的紀念瘟疫的聖母柱建於十八世紀初，圍繞它的這座水池卻到一八四四年才修成。廣場上從前還有裝著活魚的流水槽。想像買魚的人提著籃子在石板路上等，耳邊多了幾聲魚尾拍水的響動。",
+            "en": "Count the sides of the fountain. The six-sided basin dates from 1844, more than a century after the Marian plague column it surrounds. Earlier still, tanks of running water kept fish alive here. Imagine waiting with a basket while a tail slapped the surface."
+          },
+          "tip": {
+            "zh-TW": "如果約在噴泉等，先挑好面向哪一排房子。柱子和雕像會擋住對面的人，沿著池邊走半圈，往往就能找到早到的旅伴。",
+            "en": "Pick a row of houses to face when meeting at the fountain. The column hides people on the far side, so walk halfway round before deciding your friends are late."
+          },
+          "shot": {
+            "zh-TW": "用石池的兩條邊在畫面下方拼出一個角，讓角尖指向最喜歡的那棟房子。若天光已暗，雙肘貼緊身體，等手機拍完再放下。",
+            "en": "Use two edges of the basin to form an arrow pointing towards a favourite façade. In fading light, tuck in your elbows and keep still until the camera finishes the exposure."
+          },
+          "source": "https://www.ckrumlov.info/en/sights-and-culture-130-fountain-on-svornosti-square/"
         }
       ],
-      "localName": "Český Krumlov"
+      "localName": "Český Krumlov",
+      "aliases": [
+        "克倫洛夫",
+        "捷克克魯姆洛夫",
+        "庫倫諾夫",
+        "CK小鎮"
+      ],
+      "cover": "assets/bend.jpg",
+      "intro": {
+        "zh-TW": "今天在庫倫洛夫走過兩座很不一樣的橋。一座讓人從水邊走到對岸，另一座把長廊抬到半空中。傍晚回到廣場，沿著噴泉繞一圈，聽聽同一條河彎裡還藏著多少水聲。",
+        "en": "Two very different bridges shape this afternoon in Český Krumlov. One takes you across the river, the other carries corridors high above your head. End the walk beside a fountain within the bend of the Vltava."
+      },
+      "connection": {
+        "zh-TW": "從哈斯塔特往捷克的庫倫洛夫移動，先和住宿處確認下車點到門口的走法。石板路上拖行李費力，放妥行李再上橋。查車或看路標時，認完整地名 Český Krumlov。",
+        "en": "On the way from Hallstatt to Czechia, ask your host for directions from your drop-off point. Leave your bags before tackling the cobbled walk to the bridge. Look for the full name Český Krumlov on signs and tickets."
+      }
     },
     {
       "city": {
@@ -676,13 +1275,31 @@
             "en": "Here in Prague the same Vltava you met in Krumlov stretches wide between the bridge towers. Walk west from the Old Town. The distant spires of the castle district play hide-and-seek among the statues, vanishing behind a stone shoulder and reappearing a few steps later.",
             "zh-TW": "在庫倫洛夫看過的伏爾塔瓦河，來到布拉格，已經寬到能把兩岸的橋塔分得很遠。從老城這頭往西走，留心石欄上的雕像。遠處城堡的尖頂時而藏進雕像背後，時而又從兩座雕像之間探出來。"
           },
-          "localName": "Karlův most"
+          "localName": "Karlův most",
+          "aliases": [
+            "查理老橋",
+            "查理橋",
+            "Charles Bridge"
+          ],
+          "story": {
+            "zh-TW": "兩邊橋欄上有三十組雕像，許多是砂岩雕成的，當中卻有一尊青銅的聖若望，頭旁圍著星星。石頭把光留在衣褶邊緣，青銅則會在鼻尖和手背亮起一小點。有些原作歷經洪水或風吹雨打，已經移到室內，橋上留下複製品繼續迎風。",
+            "en": "Among the thirty sculptures lining the bridge, look for stars around the head of St John of Nepomuk. His bronze catches little pinpoints of light, quite unlike the broad folds in the sandstone figures nearby. Floods and weather have taken a toll. Some originals now shelter indoors, with copies out on the bridge."
+          },
+          "tip": {
+            "zh-TW": "從老城往小城區走，出口那一頭有兩座高低不同的橋塔。遇到人潮先找塔樓辨認方向，走到橋邊的空位再停下來看雕像。",
+            "en": "The pair of towers of unequal height marks the Lesser Town end. In a crowd, use them to get your bearings and wait for a space by the parapet before stopping."
+          },
+          "shot": {
+            "zh-TW": "下午往西容易迎著亮光。點一下天空調暗曝光，讓雕像只剩側臉和衣襬的剪影，替遠方的尖塔留一小段沒有遮擋的天空。",
+            "en": "Walking west in the afternoon can put the light in your eyes. Tap the bright sky to turn a profile and a sweep of drapery into silhouettes, leaving clear sky around the distant spires."
+          },
+          "source": "https://prague.eu/en/objevujte/charles-bridge-karluv-most/"
         },
         {
           "time": "15:45",
           "lat": 50.085,
           "lng": 14.40833,
-          "image": "assets/bridge.jpg",
+          "image": "assets/d12s02.jpg",
           "title": {
             "en": "Kampa Island",
             "zh-TW": "坎帕島"
@@ -691,13 +1308,26 @@
             "en": "Down on Kampa Island, the bridge you’ve just walked across is now above eye level. Find a spot by the water where you can see the arches clearly. Frame a passing boat inside one of them and watch how long the water remembers it.",
             "zh-TW": "從查理大橋一帶下到坎帕島，剛才還在腳下的橋面，如今已高過視線。沿著水邊走到能看清橋拱的位置，試著把河上的船留在拱門中央。等船慢慢開走，看看水面還記得它多久。"
           },
-          "localName": "Kampa"
+          "localName": "Kampa",
+          "story": {
+            "zh-TW": "島的另一側藏著一條叫 Čertovka 的人工水道，河面忽然窄到看得清對面窗臺上的東西。沿水道找找舊磨坊留下的大水車。把目光從一片片木板移向下面的水，想像水流推著這麼大的輪子時，每一片木板要舀起多少水。",
+            "en": "On the far side of Kampa, the man-made Čertovka channel is so narrow you can pick out objects on the windowsills opposite. Find the old mill wheel and follow its wooden blades down to the water. How much water would each blade lift as the wheel turned?"
+          },
+          "tip": {
+            "zh-TW": "面對寬闊的伏爾塔瓦河時，水車在身後那一帶。穿過島往小城區走，從跨越窄水道的小橋看磨坊，接著去藍儂牆很順路。",
+            "en": "Facing the broad Vltava, you have the mill behind you. Cross the island towards the Lesser Town. A small bridge over the channel offers a view of the wheel on the way to the Lennon Wall."
+          },
+          "shot": {
+            "zh-TW": "用直幅把水車的一段圓弧和水裡的倒影接起來。若水面太亮，將手機略往下傾，少放一點天空，木頭的紋理會更清楚。",
+            "en": "Try a vertical frame that joins the rim of the wheel to its reflection. Tilt down to lose a strip of bright sky and bring out the grain of the wood."
+          },
+          "source": "https://prague.eu/en/objevujte/kampa/"
         },
         {
           "time": "17:00",
           "lat": 50.08624,
           "lng": 14.40695,
-          "image": "assets/bridge.jpg",
+          "image": "assets/d12s03.jpg",
           "title": {
             "en": "Lennon Wall",
             "zh-TW": "藍儂牆"
@@ -706,10 +1336,36 @@
             "en": "Leave the river for the narrow streets around the Lennon Wall. Up close, older letters peep through layers of colour, sometimes no more than a hook or a stroke. Finish one of them in your imagination, then step back and watch it dissolve into the crowd of words.",
             "zh-TW": "離開河岸，穿過小街去看藍儂牆。靠近一點，有些字被後來的顏色蓋住，只剩半個彎鉤或一截筆畫。試著在心裡補完那個字，然後退後幾步，看看它又怎麼融回整面熱鬧的牆。"
           },
-          "localName": "Lennonova zeď"
+          "localName": "Lennonova zeď",
+          "story": {
+            "zh-TW": "約翰・藍儂過世後，有人在這裡畫下他的臉，點起蠟燭。悼念的文字旁，漸漸出現對和平的盼望，還有對當時政權的抗議。如今來到牆前，挑一個自己讀得懂的詞，再找找附近有沒有另一種語言也在說同一件事。",
+            "en": "After John Lennon died, a portrait and candles appeared here. Tributes soon shared the wall with hopes for peace and protests against the government of the day. Pick a word you recognise and see if someone nearby has found a way to say the same thing in another language."
+          },
+          "tip": {
+            "zh-TW": "牆面有管理規範，別帶噴漆來。想回應牆上的話，可以把它記在旅程筆記裡，寫下自己的回答。拍照前也看看後面有沒有人要經過。",
+            "en": "Spray paint is prohibited. If a message strikes a chord, answer it in your travel journal. Before stepping back for a picture, check for people passing behind you."
+          },
+          "shot": {
+            "zh-TW": "請旅伴站到一塊顏色比較單純的地方，讓衣服和牆面各占畫面一半。避開剛好穿過頭頂的粗線條，側身望向字跡，比正面擺姿勢更自然。",
+            "en": "Find a patch of plain colour and split the picture between your companion’s coat and the wall. Keep bold lines clear of their head and catch them turning to read a message."
+          },
+          "source": "https://prague.eu/en/objevujte/john-lennon-wall-zed-johna-lennona/"
         }
       ],
-      "localName": "Praha"
+      "localName": "Praha",
+      "aliases": [
+        "布拉格市",
+        "Prag"
+      ],
+      "cover": "assets/bridge.jpg",
+      "intro": {
+        "zh-TW": "昨天伏爾塔瓦河繞著小鎮轉彎，今天它在布拉格分出一條窄窄的水道，圍成坎帕島。從橋上石像的肩頭看到水車輪緣，接著轉進小巷，把午後最後一眼留給一面寫滿話的牆。",
+        "en": "Yesterday the Vltava curled around a town. In Prague, a narrow channel curls away from the river to form Kampa Island. Walk from the statues on the bridge to a mill wheel, then follow the lanes to a wall covered in messages."
+      },
+      "connection": {
+        "zh-TW": "離開庫倫洛夫前往布拉格。抵達後先把行李寄放好，將老城橋塔設為散步起點。今天一路往小城區走，回程查交通時，記得從藍儂牆附近出發。",
+        "en": "Travel from Český Krumlov to Prague and leave your bags before heading for the Old Town Bridge Tower. This walk ends across the water in the Lesser Town, so plan your return from the Lennon Wall."
+      }
     },
     {
       "city": {
@@ -725,7 +1381,7 @@
           "time": "09:30",
           "lat": 50.08944,
           "lng": 14.39611,
-          "image": "assets/castle.jpg",
+          "image": "assets/d13s01.jpg",
           "title": {
             "en": "Hradčany Square",
             "zh-TW": "布拉格城堡廣場"
@@ -734,13 +1390,26 @@
             "en": "Begin on the square west of Prague Castle. Near its southern edge, red roofs spill down the hillside towards the river. Yesterday you looked up from the bridge. Today try to pick out its towers among the roofs and treetops below.",
             "zh-TW": "從城堡西側的廣場開始今天的散步。靠近廣場南緣，紅瓦屋頂順著坡地往河邊鋪開。昨天從橋上抬頭找城堡，今天換個方向，試著在屋頂和樹梢之間認出查理大橋兩端的塔樓。"
           },
-          "localName": "Hradčanské náměstí"
+          "localName": "Hradčanské náměstí",
+          "story": {
+            "zh-TW": "廣場上的施瓦岑貝格宮有面會捉弄眼睛的外牆。遠看像一塊塊稜角分明、中央高高隆起的石頭，靠近才看見深淺交錯的線條。這種叫做 sgraffito 的裝飾，利用不同顏色的灰泥，刮去表層讓底色露出來，平面的牆於是有了立體感。",
+            "en": "From across the square, the Schwarzenberg Palace appears to be faced with blocks of stone that bulge to a point. Up close, the shadows resolve into a pattern of light and dark. In sgraffito, artists scratch through one layer of plaster to reveal a different colour below."
+          },
+          "tip": {
+            "zh-TW": "找宮殿時認廣場二號。先從遠處看牆面，再沿著同側的人行空間靠近。低頭看路再換位置，這段石板路有些高低差。",
+            "en": "Look for number 2 on the square. Take in the whole façade from a distance, then follow the pedestrian route closer. Watch the uneven paving as you change position."
+          },
+          "shot": {
+            "zh-TW": "讓手機背面和牆平行，框進三四排完整的花紋，再留一扇真窗戶在邊上。窗洞裡真正的陰影，剛好可以和牆上畫出來的陰影並排比較。",
+            "en": "Keep your phone parallel to the wall. Fill the frame with three or four rows of the pattern and the edge of a window, so a real shadow sits beside an illusion."
+          },
+          "source": "https://www.ngprague.cz/en/about/buildings/schwarzenberg-palace"
         },
         {
           "time": "11:00",
           "lat": 50.09047,
           "lng": 14.40105,
-          "image": "assets/castle.jpg",
+          "image": "assets/d13s02.jpg",
           "title": {
             "en": "St Vitus Cathedral",
             "zh-TW": "聖維特主教座堂"
@@ -749,13 +1418,26 @@
             "en": "The cathedral rises so abruptly from the courtyard that there never seems to be quite enough room to photograph it all. Give one pointed window the whole frame. Follow the stone as it branches into ever finer patterns until it looks almost like lace.",
             "zh-TW": "穿過城堡的院落，眼前忽然立起一整面細密的石雕。要把教堂從頭到腳拍進去，總覺得還差幾步。索性只挑一扇尖拱窗，看看石頭如何一層層分岔，到了窗頂，竟像一小片編織得很細的蕾絲。"
           },
-          "localName": "Katedrála svatého Víta"
+          "localName": "Katedrála svatého Víta",
+          "story": {
+            "zh-TW": "這座教堂從一三四四年開始興建，工程走走停停，直到一九二九年才舉行祝聖典禮。如今看來連貫的尖拱和窗花，出自相隔好幾個世紀的工匠之手。沿著外牆望向南塔，尖細的石線到了上頭忽然轉成圓潤的穹頂，又是另一代人的手筆。",
+            "en": "Work began in 1344, but the cathedral wasn’t consecrated until 1929. Behind the apparent unity of the arches and tracery are generations of builders separated by centuries. Look up at the great south tower, where the sharp stone lines give way to a rounded dome added much later."
+          },
+          "tip": {
+            "zh-TW": "進入教堂前先看當天開放範圍與攝影標示。若只能在院子裡停留，順著第三庭院找金門，這是昔日舉行儀式時使用的入口。",
+            "en": "Check which areas are open and where photography is allowed. If you’re staying outdoors, look for the Golden Gate in the Third Courtyard, the cathedral’s ceremonial entrance."
+          },
+          "shot": {
+            "zh-TW": "室內允許拍照時，對著彩窗最亮的一片玻璃點一下，再把亮度拉低一點。石柱暗下來沒關係，先保住紅、藍兩色交界的小細節。",
+            "en": "Where photography is permitted, tap a bright pane of stained glass and lower the exposure a touch. Let the pillars go dark to keep the fine detail where red meets blue."
+          },
+          "source": "https://www.hrad.cz/en/prague-castle-for-visitors/objects-for-visitors/st.-vitus-cathedral-10330"
         },
         {
           "time": "14:00",
           "lat": 50.09194,
           "lng": 14.40389,
-          "image": "assets/castle.jpg",
+          "image": "assets/d13s03.jpg",
           "title": {
             "en": "Golden Lane",
             "zh-TW": "黃金巷"
@@ -764,10 +1446,36 @@
             "en": "If your chosen castle route includes Golden Lane, save it for after the cathedral. A moment ago you were craning your neck. Here the eaves seem almost within reach. Notice how little wall there is above each door. Life inside the castle has changed scale in a few short steps.",
             "zh-TW": "若選了包含黃金巷的參觀路線，把這條小街留到大教堂之後。剛才還要高高仰頭，現在一伸手彷彿就碰得到屋簷。留意門框上方的一小截牆面，短短幾步，城堡裡的生活就換了尺度。"
           },
-          "localName": "Zlatá ulička"
+          "localName": "Zlatá ulička",
+          "aliases": [
+            "黃金小巷",
+            "Golden Lane"
+          ],
+          "story": {
+            "zh-TW": "城堡北側築起防禦工事後，牆邊陸續有了小屋。守城的射手、金匠和他們的家人都曾住在這裡，最後一批住戶到一九五三年才搬走。站在一扇小門前，想像冬天披著厚外套，手裡還提著一籃東西，得怎麼側身才能進屋。",
+            "en": "Small houses grew up against the castle’s northern defences. Castle marksmen, goldsmiths and their families lived here, and the last residents left in 1953. Imagine coming home in a heavy winter coat with a basket on your arm. How far would you have to turn to fit through that door?"
+          },
+          "tip": {
+            "zh-TW": "時間有限，可以記住兩個門牌。十三號看守城砲手的住處，二十二號則和作家卡夫卡有關。屋內狹窄，等裡面的人先出來再進去。",
+            "en": "Two numbers to remember on a short visit are 13, a castle gunner’s home, and 22, where Franz Kafka once lived. Give people room to come out before you step inside."
+          },
+          "shot": {
+            "zh-TW": "把鏡頭降到門把的高度，橫著拍相鄰兩戶，讓屋簷一路連過畫面。等旅伴走到門旁，對照一下肩膀和窗臺的位置，房子就更顯小巧。",
+            "en": "Lower the camera to handle height and frame two cottages side by side under the eaves. Catch your companion walking past so you can compare shoulder height with a windowsill."
+          },
+          "source": "https://www.hrad.cz/en/prague-castle-for-visitors/objects-for-visitors/golden-lane-10334"
         }
       ],
-      "localName": "Praha"
+      "localName": "Praha",
+      "aliases": [
+        "布拉格市",
+        "Prag"
+      ],
+      "cover": "assets/castle.jpg",
+      "intro": {
+        "zh-TW": "從山坡上回望昨天走過的河岸，再走進城堡看三種尺寸的細節。廣場上有整面牆的幾何花紋，教堂裡有高高的彩窗，巷子裡還有小得讓人想低頭的門。",
+        "en": "Look back towards yesterday’s river walk from the castle hill. Then follow a change of scale from a palace wall covered in patterns to a cathedral window high overhead and a cottage door that makes you duck."
+      }
     },
     {
       "city": {
@@ -792,13 +1500,26 @@
             "en": "Spend your last morning with the skyline of Old Town Square. The twin towers of Týn Church rise above a row of houses, then slowly disappear as you approach them. Retrace your steps to find the place where the view opens up again.",
             "zh-TW": "最後一天，先到老城廣場看一眼天際線。泰恩教堂兩座高塔從一排房子背後冒出來，走近前排的屋子，塔尖反而一點一點消失。找回剛才站的位置，記住這個得往後退幾步才看得清的角度。"
           },
-          "localName": "Staroměstské náměstí"
+          "localName": "Staroměstské náměstí",
+          "story": {
+            "zh-TW": "地上的石板之間藏著一條布拉格子午線。從前天氣晴朗的日子，聖母柱的影子落到這條線上，廣場上的人便知道正午到了。蹲下來看線旁的捷克文和拉丁文，再抬頭望望柱頂。兩個離得這麼遠的地方，曾靠一道影子天天碰面。",
+            "en": "Among the paving stones lies the Prague meridian. On clear days, the shadow of the Marian column once told the square it was noon by reaching this line. Read the Czech and Latin lettering at your feet, then find the top of the column. A shadow once brought the two together every sunny day."
+          },
+          "tip": {
+            "zh-TW": "先找廣場上的聖母柱，再往北側地面找線。上午來，影子多半還在別處。若碰上陰天，就從石板上刻的文字辨認位置。",
+            "en": "Start at the Marian column and look at the paving to its north. In the morning the shadow will be elsewhere. On an overcast day, the inscription is your best clue."
+          },
+          "shot": {
+            "zh-TW": "挑一條石板接縫從畫面下方通向教堂，直幅拍進一小截地面。手指遮住照片下半部再放開，看看多了這條線，目光會往哪裡走。",
+            "en": "Find a joint in the paving that leads towards the church. Include it at the foot of a vertical picture, then cover and uncover the bottom half with your hand to see how it guides your eye."
+          },
+          "source": "https://prague.eu/en/objevujte/old-town-square-staromestske-namesti"
         },
         {
           "time": "10:15",
           "lat": 50.08701,
           "lng": 14.42092,
-          "image": "assets/square.jpg",
+          "image": "assets/d14s02.jpg",
           "title": {
             "en": "Prague Astronomical Clock",
             "zh-TW": "布拉格天文鐘"
@@ -807,13 +1528,30 @@
             "en": "Around the south side of the Old Town Hall, wait for a gap in the crowd. Follow the off-centre arcs across the face of the astronomical clock. After two weeks of glancing at the time on a phone, it feels rather good to spend a few whole minutes looking at a clock.",
             "zh-TW": "轉到舊市政廳南面，天文鐘前的人群大多仰著頭。等人散開一些，再看看鐘面上幾道不同心的圓弧。這趟旅行一直用手機看時間，到了最後一天，不妨容許自己花上幾分鐘，慢慢看一座鐘。"
           },
-          "localName": "Pražský orloj"
+          "localName": "Pražský orloj",
+          "aliases": [
+            "Astronomical Clock",
+            "舊城天文鐘"
+          ],
+          "story": {
+            "zh-TW": "先把牆面分成上下兩個圓。上面的金色太陽沿著鐘面移動，外圈一列數字還留著從日落算起新一天的古老計時法。下面那一圈是日曆，月份用一幅幅小畫來表現。若只顧著等上方小窗打開，很容易漏看這些把一年排成一圈的圖畫。",
+            "en": "Start with the two great circles. A golden sun travels across the upper dial, whose outer ring preserves an old way of counting a new day from sunset. The lower dial is a calendar. Its little pictures of the months are easy to miss if you’re watching the windows above."
+          },
+          "tip": {
+            "zh-TW": "先挑一個想看的細節。想讀鐘面，就等整點過後人群散開再靠近。若和旅伴分開看，約在離鐘面稍遠、雙方都看得見的街角。",
+            "en": "For a closer look at the dial, let the crowd thin out after the hour. If you’re watching from different places, agree on a visible corner away from the clock to meet afterwards."
+          },
+          "shot": {
+            "zh-TW": "用手機的兩倍鏡頭各拍一個圓盤，四邊留出一點石牆。回看照片時，沿著外圈慢慢放大，就能從容比較兩組數字的字形。",
+            "en": "If your phone has a 2× lens, give each dial its own frame with a border of stone. Later you can zoom in and compare the different styles of numerals at leisure."
+          },
+          "source": "https://prague.eu/en/objevujte/old-town-hall-with-astronomical-clock-staromestska-radnice-s-orlojem/"
         },
         {
           "time": "16:00",
           "lat": 50.08979,
           "lng": 14.41539,
-          "image": "assets/square.jpg",
+          "image": "assets/d14s03.jpg",
           "title": {
             "en": "Rudolfinum riverfront",
             "zh-TW": "魯道夫音樂廳河岸"
@@ -822,10 +1560,32 @@
             "en": "End beside the Rudolfinum, looking across the Vltava to the castle. Pull up your first riverside photograph from Budapest. Both views hold a stretch of riverbank, a hillside and a city reflected in water. Give each a one-line caption so you’ll remember which bank you stood on.",
             "zh-TW": "繞到魯道夫音樂廳旁的河岸，再看一次對面的城堡。翻出第一天在布達佩斯拍的河景，兩張照片裡都有一段水岸、有山坡，也都有一座城市映在水裡。替它們各寫一句話，往後再翻開，就知道自己當時站在哪一岸。"
           },
-          "localName": "Rudolfinum"
+          "localName": "Rudolfinum",
+          "story": {
+            "zh-TW": "身後的魯道夫音樂廳從設計之初就替音樂和美術各留了一席之地。捷克愛樂在這裡演奏，同一棟建築裡也有藝廊。站在河邊，閉上眼睛聽一會兒，船的引擎聲、橋上的車聲、風掠過耳朵的沙沙聲，哪一種會讓你立刻想起布拉格？",
+            "en": "The Rudolfinum behind you was designed for both music and art. The Czech Philharmonic plays here and a gallery shares the building. Close your eyes by the river. A boat engine, traffic on the bridge, the rustle of wind past your ears. Which sound would bring you straight back to Prague?"
+          },
+          "tip": {
+            "zh-TW": "先把回程需要的地址和時間記下來，再找能看見對岸的位置歇腳。若要整理旅行照片，留在座位上慢慢選，走到路口時就把手機收好。",
+            "en": "Note your return address and departure time before finding a seat facing the far bank. Sort your photos while you’re sitting down, then put the phone away for the walk back."
+          },
+          "shot": {
+            "zh-TW": "照著布達佩斯那張照片，把今天的河岸線放在同樣的高度。兩張圖並排時，水面像是一路接了過去，多瑙河的下一段忽然成了伏爾塔瓦河。",
+            "en": "Match the height of the riverbank in your Budapest picture. Place the two photos side by side and the water almost flows across the join, from the Danube straight into the Vltava."
+          },
+          "source": "https://www.rudolfinum.cz/en/building/"
         }
       ],
-      "localName": "Praha"
+      "localName": "Praha",
+      "aliases": [
+        "布拉格市",
+        "Prag"
+      ],
+      "cover": "assets/square.jpg",
+      "intro": {
+        "zh-TW": "最後一天，把兩種看時間的方法放在一起。老城廣場的地上有一條靠太陽報時的線，市政廳牆上則是一座裝得下四季的鐘。下午去河邊坐坐，看看從第一張照片到今天，自己最常拍下的是什麼。",
+        "en": "For your last day, try two ways of telling time. A line on the square once marked noon by the sun. A clock on the town hall tracks the changing seasons. Down by the river this afternoon, leaf through your photos and see what kept catching your eye."
+      }
     }
   ]
 }

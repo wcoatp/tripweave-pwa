@@ -5,7 +5,11 @@
     "author": "Florian Fèvre",
     "url": "https://commons.wikimedia.org/wiki/File:Danube_and_Hungarian_Parliament_Building_by_night.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The Danube and the Hungarian Parliament at night",
+      "zh-TW": "多瑙河與匈牙利國會大廈夜景"
+    }
   },
   {
     "file": "bastion.jpg",
@@ -13,7 +17,11 @@
     "author": "Jorge Franganillo",
     "url": "https://commons.wikimedia.org/wiki/File:Budapest_Fisherman%27s_Bastion_%2854185500750%29.jpg",
     "license": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": {
+      "en": "The terraces of Fisherman’s Bastion at dusk",
+      "zh-TW": "入夜後點燈的漁夫堡露台"
+    }
   },
   {
     "file": "lanes.jpg",
@@ -21,7 +29,11 @@
     "author": "Antal Gertheis, 2020",
     "url": "https://commons.wikimedia.org/wiki/File:Dumtsa_Jen%C5%91_Street%2C_Szentendre_03.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Church tower above the shops on Dumtsa Jenő Street",
+      "zh-TW": "敦察街店鋪後方的教堂鐘塔"
+    }
   },
   {
     "file": "market.jpg",
@@ -29,7 +41,11 @@
     "author": "Yair-haklai",
     "url": "https://commons.wikimedia.org/wiki/File:Grand_Market_Hall%2C_Budapest_%28interior%29.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Iron roof trusses above the Great Market Hall",
+      "zh-TW": "中央市場上方的鋼鐵桁架"
+    }
   },
   {
     "file": "belvedere.jpg",
@@ -37,7 +53,11 @@
     "author": "Moahim",
     "url": "https://commons.wikimedia.org/wiki/File:WLM_-_2020_-_Schloss_Belvedere_-_Oberes_Belvedere_im_Winter.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Upper Belvedere beyond the snow-covered garden",
+      "zh-TW": "積雪庭園後方的上美景宮"
+    }
   },
   {
     "file": "hofburg.jpg",
@@ -45,7 +65,11 @@
     "author": "Thomas Ledl",
     "url": "https://commons.wikimedia.org/wiki/File:Wien_Michaelerplatz_Hofburg.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The Hofburg curves around Michaelerplatz",
+      "zh-TW": "霍夫堡沿米歇爾廣場延伸的弧形立面"
+    }
   },
   {
     "file": "stephen.jpg",
@@ -53,7 +77,11 @@
     "author": "Trafoberk~commonswiki",
     "url": "https://commons.wikimedia.org/wiki/File:Stephansdom_Wien_Roof.jpg",
     "license": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": {
+      "en": "Patterned roof tiles of St Stephen’s Cathedral",
+      "zh-TW": "聖史蒂芬大教堂屋頂的彩瓦圖案"
+    }
   },
   {
     "file": "mirabell.jpg",
@@ -61,7 +89,11 @@
     "author": "Andrew Bossi",
     "url": "https://commons.wikimedia.org/wiki/File:1807_-_Salzburg_-_Mirabellgarten_and_Festung_Hohensalzburg.JPG",
     "license": "CC BY-SA 2.5",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "alt": {
+      "en": "Mirabell Gardens with the fortress in the distance",
+      "zh-TW": "米拉貝爾花園與遠處的要塞"
+    }
   },
   {
     "file": "salzburg.jpg",
@@ -69,7 +101,11 @@
     "author": "Gerhard mauracher",
     "url": "https://commons.wikimedia.org/wiki/File:Altstadt_Salzburg_im_Schnee.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Snow over Salzburg’s old town",
+      "zh-TW": "雪中的薩爾茲堡舊城"
+    }
   },
   {
     "file": "lake.jpg",
@@ -77,7 +113,11 @@
     "author": "Ioan Sendroiu",
     "url": "https://commons.wikimedia.org/wiki/File:Blue_Hallstatt_%28204466021%29.jpeg",
     "license": "CC0 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "alt": {
+      "en": "Hallstatt and its lakeshore at blue hour",
+      "zh-TW": "暮色中的哈修塔特湖岸與村落"
+    }
   },
   {
     "file": "bend.jpg",
@@ -85,7 +125,11 @@
     "author": "Ludmila Zellner Rotbauerová",
     "url": "https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov_%E2%80%93_winter_view_from_the_Cloak_Bridge.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Český Krumlov from the Cloak Bridge in winter",
+      "zh-TW": "從斗篷橋俯瞰冬日庫倫洛夫"
+    }
   },
   {
     "file": "bridge.jpg",
@@ -93,7 +137,11 @@
     "author": "Estec Co.Ltd, Prague Hotel Operator",
     "url": "https://commons.wikimedia.org/wiki/File:Prague_charles_bridge_winter.jpg",
     "license": "CC BY 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "alt": {
+      "en": "A snowy Charles Bridge and its tower",
+      "zh-TW": "雪中的查理大橋與橋塔"
+    }
   },
   {
     "file": "castle.jpg",
@@ -101,7 +149,11 @@
     "author": "P. Hughes ©2022",
     "url": "https://commons.wikimedia.org/wiki/File:Prague_-_Prague_Castle.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Prague Castle above the city",
+      "zh-TW": "布拉格城堡"
+    }
   },
   {
     "file": "square.jpg",
@@ -109,6 +161,382 @@
     "author": "Yair Haklai",
     "url": "https://commons.wikimedia.org/wiki/File:Old_Town_Square_%28Prague%29.jpg",
     "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/"
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Horse-drawn carriages on Prague’s Old Town Square",
+      "zh-TW": "布拉格舊城廣場上的馬車"
+    }
+  },
+  {
+    "file": "d01s01.jpg",
+    "title": "Tram in Budapest.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Tram_in_Budapest.jpg",
+    "author": "Federico Orsini",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": {
+      "en": "Yellow tram on the Pest bank of the Danube",
+      "zh-TW": "黃色電車駛過多瑙河佩斯岸"
+    }
+  },
+  {
+    "file": "d01s02.jpg",
+    "title": "Sunset over the Danube - Budapest.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Sunset_over_the_Danube_-_Budapest.jpg",
+    "author": "b k",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "alt": {
+      "en": "Chain Bridge silhouetted against the sunset",
+      "zh-TW": "落日映照下的塞切尼鏈橋"
+    }
+  },
+  {
+    "file": "d01s03.jpg",
+    "title": "Hungarian Parliament Building 1.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_1.jpg",
+    "author": "kallerna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The Parliament façade facing Kossuth Square",
+      "zh-TW": "匈牙利國會大廈面向科蘇特廣場的一側"
+    }
+  },
+  {
+    "file": "d02s02.jpg",
+    "title": "Matthias Church 191103.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Matthias_Church_191103.jpg",
+    "author": "Grigorius m",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The spire and patterned roof of Matthias Church",
+      "zh-TW": "馬提亞斯教堂的尖塔與彩瓦"
+    }
+  },
+  {
+    "file": "d02s03.jpg",
+    "title": "Buda Castle (Royal Palace) from across the Danube, Budapest (2025).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Buda_Castle_%28Royal_Palace%29_from_across_the_Danube%2C_Budapest_%282025%29.jpg",
+    "author": "Paul Colin Hennig · firstdorsal.eu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Buda Castle from the opposite bank",
+      "zh-TW": "隔著多瑙河望向布達城堡"
+    }
+  },
+  {
+    "file": "d03s02.jpg",
+    "title": "20190502 Fő tér Szentendre 1250 2069 DxO.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:20190502_F%C5%91_t%C3%A9r_Szentendre_1250_2069_DxO.jpg",
+    "author": "Jakub Hałun",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The cross and tiled roofs on Fő tér",
+      "zh-TW": "主廣場的十字架和紅瓦屋頂"
+    }
+  },
+  {
+    "file": "d03s03.jpg",
+    "title": "Danube in Szentendre from 'Szentendre Belváros' boat station toward south. - Szentendre, Danube Promenade.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Danube_in_Szentendre_from_%27Szentendre_Belv%C3%A1ros%27_boat_station_toward_south._-_Szentendre%2C_Danube_Promenade.JPG",
+    "author": "Globetrotter19",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": {
+      "en": "Rocky bank along Szentendre’s Danube promenade",
+      "zh-TW": "聖安德烈多瑙河步道旁的石岸"
+    }
+  },
+  {
+    "file": "d04s02.jpg",
+    "title": "Liberty Bridge Budapest.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Liberty_Bridge_Budapest.jpg",
+    "author": "Silyba",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Green steel spans of Liberty Bridge",
+      "zh-TW": "自由橋的綠色鋼構"
+    }
+  },
+  {
+    "file": "d05s02.jpg",
+    "title": "AT-68612 Unteres Belvedere Wien 01.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:AT-68612_Unteres_Belvedere_Wien_01.JPG",
+    "author": "Hubertl / Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The garden façade of Lower Belvedere",
+      "zh-TW": "下美景宮面向庭園的立面"
+    }
+  },
+  {
+    "file": "d05s03.jpg",
+    "title": "Karlskirche on Karlsplatz, Vienna.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Karlskirche_on_Karlsplatz%2C_Vienna.jpg",
+    "author": "KenB59240",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The dome and twin columns of Karlskirche",
+      "zh-TW": "卡爾教堂的圓頂與雙柱"
+    }
+  },
+  {
+    "file": "d06s02.jpg",
+    "title": "Riding Horse.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Riding_Horse.jpg",
+    "author": "Donatas Dabravolskas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Equestrian monument on Heldenplatz",
+      "zh-TW": "英雄廣場上的騎馬雕像"
+    }
+  },
+  {
+    "file": "d06s03.jpg",
+    "title": "Maria-Theresien-Platz and the identical buildings, the Naturhistoriches Museum and the Kunsthist (4609604048).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Maria-Theresien-Platz_and_the_identical_buildings%2C_the_Naturhistoriches_Museum_and_the_Kunsthist_%284609604048%29.jpg",
+    "author": "Jorge Láscar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": {
+      "en": "Twin museums framing Maria-Theresien-Platz",
+      "zh-TW": "瑪麗亞特蕾莎廣場兩側相對的博物館"
+    }
+  },
+  {
+    "file": "d07s02.jpg",
+    "title": "Vienna's Graben - A Lively Street Scene.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Vienna%27s_Graben_-_A_Lively_Street_Scene.jpg",
+    "author": "Sandor Somkuti",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The plague column rising above Graben",
+      "zh-TW": "格拉本大街中央的黑死病紀念柱"
+    }
+  },
+  {
+    "file": "d07s03.jpg",
+    "title": "Vienna Johann Strauss monument (52035520198).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Vienna_Johann_Strauss_monument_%2852035520198%29.jpg",
+    "author": "Jorge Franganillo",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": {
+      "en": "Gilded Strauss statue framed by a marble arch",
+      "zh-TW": "大理石拱門裡的金色史特勞斯雕像"
+    }
+  },
+  {
+    "file": "d08s02.jpg",
+    "title": "Makartsteg 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Makartsteg_2.jpg",
+    "author": "Eweht",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": {
+      "en": "The footbridge spanning the Salzach",
+      "zh-TW": "橫越薩爾察赫河的人行橋"
+    }
+  },
+  {
+    "file": "d08s03.jpg",
+    "title": "Salzburg Getreidegasse Schilder.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Salzburg_Getreidegasse_Schilder.jpg",
+    "author": "Andreas Praefcke",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "alt": {
+      "en": "Wrought-iron shop signs on Getreidegasse",
+      "zh-TW": "糧食胡同上方的鍛鐵招牌"
+    }
+  },
+  {
+    "file": "d09s01.jpg",
+    "title": "Salzburg Kapitelplatz 01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Salzburg_Kapitelplatz_01.jpg",
+    "author": "Clemens Stockner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "View from Kapitelplatz up to the fortress",
+      "zh-TW": "從主教廣場仰望薩爾茲堡要塞"
+    }
+  },
+  {
+    "file": "d09s02.jpg",
+    "title": "Salzburger Cathedral.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Salzburger_Cathedral.JPG",
+    "author": "Wikiolo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The twin towers of Salzburg Cathedral",
+      "zh-TW": "薩爾茲堡主教座堂的雙塔"
+    }
+  },
+  {
+    "file": "d09s03.jpg",
+    "title": "Mozart Statue in Mozartplatz, Salzburg.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Mozart_Statue_in_Mozartplatz%2C_Salzburg.jpg",
+    "author": "Ken Eckert",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Mozart’s statue in the middle of the square",
+      "zh-TW": "莫札特廣場中央的雕像"
+    }
+  },
+  {
+    "file": "d10s02.jpg",
+    "title": "Hallstatt Evangelische Kirche.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Hallstatt_Evangelische_Kirche.jpg",
+    "author": "H. Helmlechner",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "A church spire against the mountains in Hallstatt",
+      "zh-TW": "哈修塔特的教堂尖塔與山壁"
+    }
+  },
+  {
+    "file": "d10s03.jpg",
+    "title": "Marktplatz, Hallstatt, 17.05.2019.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Marktplatz%2C_Hallstatt%2C_17.05.2019.jpg",
+    "author": "Liberaler Humanist",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": {
+      "en": "Painted houses around Hallstatt’s market square",
+      "zh-TW": "市集廣場周圍的彩色房屋"
+    }
+  },
+  {
+    "file": "d11s01.jpg",
+    "title": "Lazebnický most.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lazebnick%C3%BD_most.jpg",
+    "author": "Petr Kadlec",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Lazebnický Bridge over the Vltava",
+      "zh-TW": "橫跨伏爾塔瓦河的理髮師橋"
+    }
+  },
+  {
+    "file": "d11s02.jpg",
+    "title": "Castle Český Krumlov – view from the Vltava River with the Cloak Bridge.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Castle_%C4%8Cesk%C3%BD_Krumlov_%E2%80%93_view_from_the_Vltava_River_with_the_Cloak_Bridge.jpg",
+    "author": "Ludmila Zellner Rotbauerová",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "The arches of the Cloak Bridge from the river",
+      "zh-TW": "從河岸看斗篷橋的層層拱洞"
+    }
+  },
+  {
+    "file": "d11s03.jpg",
+    "title": "Svornosti Square in Český Krumlov.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Svornosti_Square_in_%C4%8Cesk%C3%BD_Krumlov.jpg",
+    "author": "Knowledge2need",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Svornosti Square and its stone column",
+      "zh-TW": "斯沃諾斯蒂廣場和石柱"
+    }
+  },
+  {
+    "file": "d12s02.jpg",
+    "title": "Roman Boed - Velkopřevorský mlýn.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Roman_Boed_-_Velkop%C5%99evorsk%C3%BD_ml%C3%BDn.jpg",
+    "author": "Roman Boed",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": {
+      "en": "The mill beside the channel at Kampa",
+      "zh-TW": "康帕島水道旁的磨坊"
+    }
+  },
+  {
+    "file": "d12s03.jpg",
+    "title": "2021-10-04 John Lennon Wall, Prague.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:2021-10-04_John_Lennon_Wall%2C_Prague.jpg",
+    "author": "Bradley Weber",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": {
+      "en": "Layers of portraits and lettering on the Lennon Wall",
+      "zh-TW": "藍儂牆上層疊的人像與文字"
+    }
+  },
+  {
+    "file": "d13s01.jpg",
+    "title": "Hradčanské náměstí - Praha, Česká republika - May 17, 2019.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Hrad%C4%8Dansk%C3%A9_n%C3%A1m%C4%9Bst%C3%AD_-_Praha%2C_%C4%8Cesk%C3%A1_republika_-_May_17%2C_2019.jpg",
+    "author": "Giorgio Galeotti",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "alt": {
+      "en": "The open square at the gates of Prague Castle",
+      "zh-TW": "布拉格城堡入口前的廣場"
+    }
+  },
+  {
+    "file": "d13s02.jpg",
+    "title": "Interior of St. Vitus Cathedral, Nave, Prague 20160809 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Interior_of_St._Vitus_Cathedral%2C_Nave%2C_Prague_20160809_2.jpg",
+    "author": "Daniel Vorndran / DXR",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Vaults over the nave of St Vitus Cathedral",
+      "zh-TW": "聖維特大教堂中殿上方的拱頂"
+    }
+  },
+  {
+    "file": "d13s03.jpg",
+    "title": "Golden Lane Prague Castle 1.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Golden_Lane_Prague_Castle_1.JPG",
+    "author": "Janmad",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "alt": {
+      "en": "Small painted houses lining Golden Lane",
+      "zh-TW": "黃金巷兩旁的小屋"
+    }
+  },
+  {
+    "file": "d14s02.jpg",
+    "title": "Czech-2013-Prague-Astronomical clock face.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Czech-2013-Prague-Astronomical_clock_face.jpg",
+    "author": "Andrew Shiva / Wikipedia",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": {
+      "en": "Detail of the astronomical dial in Prague",
+      "zh-TW": "布拉格天文鐘的星盤細節"
+    }
+  },
+  {
+    "file": "d14s03.jpg",
+    "title": "Lascar The Rudolfinum (4504598688).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Lascar_The_Rudolfinum_%284504598688%29.jpg",
+    "author": "Jorge Láscar",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "alt": {
+      "en": "The Rudolfinum seen across the fountain",
+      "zh-TW": "從噴泉旁望向魯道夫音樂廳"
+    }
   }
 ]
