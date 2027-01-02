@@ -6,6 +6,10 @@ import { mkdirSync, readFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import { chromium, devices } from 'playwright'
+import { translator } from '../src/core.js'
+import { creatorPrompt } from '../src/creator.js'
+import { exerciseTools } from './tools-check.mjs'
+import { exerciseWallet } from './wallet-check.mjs'
 import { serve } from './serve.mjs'
 
 const origin = 'http://127.0.0.1:4173'
@@ -176,6 +180,33 @@ async function lineTest(lang,ios,width){
 }
 
 
+async function checkCreator(page, base, lang, width, press) {
+  await press('nav a[href^="#/more"]')
+  await press('.menu a[href="#/create"]')
+  const instructions = page.locator('#creator-text')
+  await instructions.waitFor()
+  assert.equal(page.url(), base + '#/create')
+  const check = async (mode, style, language = lang) => {
+    assert.equal(await page.locator('[data-creator] input[name=mode]:checked').inputValue(), mode)
+    assert.equal(await page.locator('[data-creator] input[name=style]:checked').inputValue(), style)
+    assert.equal(await instructions.inputValue(), creatorPrompt(translator(language), { mode, style }))
+  }
+  await check('project', 'simple')
+  await layout(page, width)
+  await press('[data-creator] input[value=illustrated]')
+  await check('project', 'illustrated')
+  await press('[data-creator] input[value=chat]')
+  await check('chat', 'illustrated')
+  await press('[data-lang]')
+  await check('chat', 'illustrated', lang === 'en' ? 'zh-TW' : 'en')
+  await layout(page, width)
+  await press('[data-lang]')
+  await press('[data-creator] input[value=simple]')
+  await check('chat', 'simple')
+  await press('[data-creator] input[value=project]')
+  await check('project', 'simple')
+}
+
 async function run(lang, width) {
   const mobile = width <= 390
   const context = await browser.newContext({
@@ -212,6 +243,15 @@ async function run(lang, width) {
   await page.goto(portugal)
   await ready(page, portugal, lang)
   await heading(sample.title[lang])
+  if(width===390){
+    await capture('portugal-home')
+    for(const [view,selector] of [['day/0','.timeline'],['place/0/0','.landscape'],['map/0','.atlas'],['kit/0','[data-calendar]'],['more','.menu']]){
+      await page.goto(portugal+'#/'+view)
+      await page.locator(selector).waitFor({state:'attached'})
+      await page.evaluate(()=>scrollTo(0,0))
+      await capture('portugal-'+view.split('/')[0])
+    }
+  }
   await page.goto(portugal + '#/customize')
   await page.locator('.maker').waitFor()
   const download = page.waitForEvent('download')
@@ -234,6 +274,10 @@ async function run(lang, width) {
     }))
   })
   await capture('home')
+  if(width===390){
+    await exerciseTools(page,europe,lang)
+    await exerciseWallet(page,europe,lang,capture,press)
+  }
   for (const phase of ['during', 'after', 'before']) {
     const selector = '[data-phase="' + phase + '"]'
     await press(selector)
@@ -271,10 +315,12 @@ async function run(lang, width) {
   await page.waitForFunction(()=>scrollY===0)
   await press('.tw-find-link')
   const query=page.locator('[data-query]')
-  for(const name of ['D7維也納','Wien','Vienna','Stephansdom']){
+  for(const name of ['D7維也納','維也納 D7','Wien','Vienna','Stephansdom']){
     await query.fill(name)
     await page.locator('[data-results] a[href="#/place/6/0"]').waitFor()
   }
+  await query.fill('森坦德')
+  await page.locator('[data-results] a[href="#/place/2/0"]').waitFor()
   await query.fill('10/5')
   assert.equal(await page.locator('[data-results] a[href="#/day/10"]').count(),0)
   await query.fill('Wien')
@@ -291,7 +337,7 @@ async function run(lang, width) {
   await page.locator('[data-close]').click()
   await page.locator('[data-pref=mascot]').check()
   await page.locator('html[data-large][data-tone=dark][data-contrast][data-still]').waitFor({state:'attached'})
-  for(const view of ['home','install','weather/6','place/6/0','map/6','more']){
+  for(const view of ['home','install','weather/6','place/6/0','map/6','kit/6','wallet/6','memories/6','more']){
     await page.goto(europe+'#/'+view)
     await page.waitForFunction(v=>location.hash==='#/'+v && document.querySelector('main h1'),view)
     await layout(page,width)
@@ -323,24 +369,53 @@ async function run(lang, width) {
   assert.equal(await page.locator('#day').inputValue(), '6')
   await page.evaluate(()=>scrollTo(0,0))
   await capture('day')
+  await press('nav a[href="#/more/6"]')
+  await page.locator('.menu a[href="#/wallet/6"]').waitFor()
+  await press('.menu a[href="#/kit/6"]')
+  assert.equal(await page.locator('#day').inputValue(),'6')
+  await press('nav a[href="#/day/6"]')
+  await heading(day.title[lang])
   await press('nav a[href="#/map/6"]')
   await page.locator('.atlas').waitFor()
   assert.equal(await page.locator('[data-marker]').count(), day.stops.length)
   await capture('map')
   await press('[data-pick="1"]')
   await page.locator('[data-marker="1"][aria-pressed=true]').waitFor()
+  for (let i=0;i<2;i++){
+    assert.equal(new URL(page.url()).hash,'#/map/6/1')
+    await press('[data-lang]')
+    await page.locator('[data-marker="1"][aria-pressed=true]').waitFor()
+  }
   await press('nav a[href="#/day/6"]')
   await press('.stop[href="#/place/6/0"]')
   await heading(story.title[lang])
   await capture('story')
+  await press('.tw-story summary')
+  const paragraphs=language=>['story','tip','shot'].map(k=>story[k][language])
+  assert.deepEqual(await page.locator('.tw-story[open] p').allTextContents(),paragraphs(lang))
+  assert.equal(await page.locator('.tw-story[open] a').getAttribute('href'),story.source)
+  await page.locator('.tw-story').evaluate(el=>el.scrollIntoView({block:'start'}))
+  await capture('article')
+  await layout(page,width)
   const other = lang === 'en' ? 'zh-TW' : 'en'
   await press('[data-lang]')
   await heading(story.title[other])
   assert.equal(page.url(), europe + '#/place/6/0')
-  await page.goto(europe + '#/credits')
+  assert.deepEqual(await page.locator('.tw-story[open] p').allTextContents(),paragraphs(other))
+  const credit=trip.credits.findIndex(c=>'assets/'+c.file===story.image)
+  await press('article .credit')
+  await page.locator('#photo-'+credit+':focus').waitFor()
+  assert.equal(new URL(page.url()).hash,'#/credits/'+credit)
+  if(width===390){
+    const decoded=await page.locator('.credits img').evaluateAll(async images=>{
+      for(const img of images){img.loading='eager';await img.decode()}
+      return images.filter(img=>img.naturalWidth && img.alt.trim()).length
+    })
+    assert.equal(decoded,trip.credits.length)
+  }
   const links = page.locator('main a[href^="https://commons.wikimedia.org/wiki/File:"]')
   await links.first().waitFor({ state: 'attached' })
-  assert.equal(new Set(await links.evaluateAll(items => items.map(a => a.href))).size, 14)
+  assert.equal(new Set(await links.evaluateAll(items => items.map(a => a.href))).size, trip.credits.length)
   await layout(page, width)
   await page.goto(europe + '#/customize')
   await links.first().waitFor({ state: 'detached' })
@@ -360,6 +435,7 @@ async function run(lang, width) {
     await ready(page, base, language)
     await page.locator('.hero').waitFor()
     await layout(page, width)
+    await checkCreator(page, base, language, width, press)
   }
   await page.goto(europe + '#/place/6/0')
   await heading(story.title[other])
@@ -380,7 +456,7 @@ try {
     for (const ios of [true,false])for(const width of [390,320]) await lineTest(lang,ios,width)
   }
   assert.deepEqual(errors, [])
-  console.log('Showcase passed. 24 screenshots in .artifacts/screens/')
+  console.log('Showcase passed. 44 screenshots in .artifacts/screens/')
 } finally {
   try { await browser?.close() } finally {
     server.close()

@@ -147,7 +147,7 @@ async function screenshots(lang, base) {
   await reopen(page, base)
   await heading(trip.days[1].title[lang])
   assert.equal(await page.locator('#day').inputValue(), '1')
-  assert.match(await page.locator('.eyebrow').innerText(), /today|今天/i)
+  assert.match(await page.locator('main > .eyebrow').innerText(), /today|今天/i)
   await capture(3)
 
   await page.locator('#day').selectOption('2')
@@ -193,7 +193,7 @@ async function screenshots(lang, base) {
   assert.equal(await page.locator('.field-entry').count(), 2)
   await capture(8)
 
-  await go('nav a[href="#/more"]', '.menu')
+  await go('nav a[href^="#/more"]', '.menu')
   await go('.menu a[href="#/offline"]', '.tools [data-cache]')
   await reopen(page, base + '#/offline', true)
   await page.locator('[data-cache]').filter({ hasText: zh ? '已備妥離線行程' : 'Saved offline' }).waitFor()
@@ -207,7 +207,7 @@ async function screenshots(lang, base) {
   await capture(10)
   await page.context().setOffline(false)
 
-  await go('nav a[href="#/more"]', '.menu')
+  await go('nav a[href^="#/more"]', '.menu')
   await go('.menu a[href="#/install"]', 'details[open]')
   assert.equal(await page.locator('details').count(), 2)
   assert.equal(await page.locator('details .steps li').count(), 6)
@@ -215,7 +215,7 @@ async function screenshots(lang, base) {
   await page.locator('details[open]').evaluate(el => el.scrollIntoView({ block: 'center' }))
   await capture(11)
 
-  await go('nav a[href="#/more"]', '.menu')
+  await go('nav a[href^="#/more"]', '.menu')
   await go('.menu a[href="#/customize"]', '.maker')
   await page.locator('[name=en]').fill('A long weekend in Portugal')
   await page.locator('[name=zh-TW]').fill('葡萄牙的週末小旅行')
@@ -334,7 +334,7 @@ try {
     ['[data-locate]', '.atlas-plot:not(:has(.atlas-user)) [data-marker="1"][aria-pressed=true]'],
     ['[data-place]', '.landscape']
   ])
-  await animate('offline', ['nav a[href="#/more"]', '.menu'], [
+  await animate('offline', ['nav a[href^="#/more"]', '.menu'], [
     ['.menu a[href="#/install"]', 'details[open]'],
     ['details:first-of-type summary', 'details:first-of-type[open]'],
     ['.tools a[href="#/offline"]', '.tools [data-cache]'],

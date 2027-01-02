@@ -1,5 +1,5 @@
 // Run after assembling both versions. The baseline must be the unmodified
-// v1.1.0 site including central-europe/. All changes are in a fresh context.
+// v1.2.0 site including central-europe/. All changes are in a fresh context.
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { once } from 'node:events'
@@ -37,7 +37,7 @@ function build(folder, name) {
 // Match the more specific path first, just as the browser must do.
 const guides = ['central-europe/', ''].map(name=>{
   const old = build(previous,name), current = build(next,name)
-  assert.ok(!old.files.has('audit.js') && current.files.has('audit.js'))
+  assert.ok(old.files.has('audit.js') && current.files.has('audit.js'))
   assert.notDeepEqual(old.files.get('app.js'),current.files.get('app.js'))
   const photo = JSON.parse(current.files.get('trip.json')).cover
   assert.ok(current.files.has(photo))
@@ -146,7 +146,7 @@ async function update(guide,mode) {
   assert.equal(state,mode==='current'?'installed':'redundant',guide.name+' '+mode)
   if (mode!=='current') assert.ok(guide.faults>0,'Fault injection was not exercised')
   await checkCache(guide,guide.old)
-  console.log(guide.name,mode,state,'· v1.1.0 intact')
+  console.log(guide.name,mode,state,'· v1.2.0 intact')
 }
 
 try {
@@ -189,7 +189,7 @@ try {
     const page = await launch(guide,true)
     await journal(page,guide)
     await page.close()
-    console.log(guide.name,'v1.2.0 reopened offline, all files checked and original journal photo retained')
+    console.log(guide.name,'updated guide reopened offline, all files checked and original journal photo retained')
   }
   assert.deepEqual(errors,[])
 } finally {
