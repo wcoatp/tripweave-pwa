@@ -45,3 +45,16 @@
   .showcase .tile{gap:12px}
   .preview{display:flex}.mode{width:45%}.invitation{flex:1;padding-inline:20px}
 }
+.sample-label{display:block;margin:8px 0 12px;color:var(--primary);font-size:.86rem;line-height:1.5;font-weight:650}
+.local-name{color:var(--muted);font-weight:550;line-height:1.45;margin:-10px 0 16px}
+.credit{font-size:.82rem}
+.tw-lead{line-height:1.85;margin:.9rem 0 1.2rem}
+.tw-transfer{margin:0 0 1.2rem;background:var(--wash);border-inline-start:3px solid var(--primary);padding:14px 16px;line-height:1.8;border-radius:0 12px 12px 0}
+.tw-transfer strong{display:block;color:var(--primary)}
+.tw-story{border-block:1px solid var(--line);margin:1.2rem 0 1.6rem;line-height:1.75;overflow-wrap:anywhere}
+.tw-story summary{padding:14px 0;font-weight:700;color:var(--primary);cursor:pointer}
+.tw-story p{margin:0 0 1.25rem}
+.tw-story h2{font-size:1.06rem;color:var(--accent)}
+.tw-story a{display:inline-block;padding:10px 0 18px}
+.credits li{scroll-margin-top:100px;overflow-wrap:anywhere}
+.credits li:focus{outline:2px solid var(--primary);border-radius:8px}

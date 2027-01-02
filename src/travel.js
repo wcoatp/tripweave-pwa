@@ -71,26 +71,38 @@ export function folded(text){
     .replace(/[’'‘]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 }
 function textOf(...parts){return folded(parts.flatMap(x=>typeof x==='string'?x:[x?.en,x?.['zh-TW']]).join(' '));}
+function namesOf(title,item){return textOf(title,item.localName,item.aliases?.join(' '));}
 export function makeIndex(trip) {
   const rows=[];
   trip.days.forEach((d,i)=>{
-    const date=dateAt(trip.start,i), common=textOf(d.city,d.localName);
-    const append=(stop,label,body,local)=>rows.push({day:i,date,stop,title:label,local,
-      name:textOf(label,local),words:textOf(common,label,local,body)});
-    append(-1,d.city,d.title,d.localName);
-    d.stops.forEach((s,j)=>append(j,s.title,s.text,s.localName));
+    const date=dateAt(trip.start,i), city=namesOf(d.city,d);
+    rows.push({day:i,date,stop:-1,title:d.city,local:d.localName,
+      name:city,words:city+' '+textOf(d.title)});
+    d.stops.forEach((s,j)=>{
+      const name=namesOf(s.title,s);
+      rows.push({day:i,date,stop:j,title:s.title,local:s.localName,
+        name,words:city+' '+name+' '+textOf(s.text,s.story,s.tip,s.shot)});
+    });
   });
   return rows;
 }
 export function findRows(rows,query){
-  const raw=String(query).normalize('NFKC').trim();
-  const date=/^(?:(\d{4})[-/.])?(\d{1,2})[-/.月](\d{1,2})(?!\d)日?/.exec(raw);
-  const matchDate=date && [date[1],date[2].padStart(2,'0'),date[3].padStart(2,'0')].filter(Boolean).join('-');
-  const q=folded(date?raw.slice(date[0].length):raw);
-  if(!q&&!date)return [];
-  const day=/^(?:d(?:ay)?\s*0*(\d+)|第\s*0*(\d+)\s*天)(?!\d)/.exec(q);
-  const terms=q.slice(day?.[0].length||0).split(' ').filter(Boolean);
-  const matches=rows.filter(r=>(!date||r.date.endsWith(matchDate))&&(!day||r.day===Number(day[1]||day[2])-1)&&terms.every(s=>r.words.includes(s)));
+  // Extract dates before folding removes punctuation. All filters must agree,
+  // regardless of their order or whether a Chinese place name touches them.
+  const dates=[],days=[];
+  const raw=String(query).normalize('NFKC').replace(
+    /(^|[^\d])(?:(\d{4})[-/.年])?(\d{1,2})[-/.月](\d{1,2})(?!\d)日?/g,
+    (_,prefix,year,month,day)=>{
+      dates.push([year,month.padStart(2,'0'),day.padStart(2,'0')].filter(Boolean).join('-'));
+      return prefix+' ';
+    });
+  const words=folded(raw).replace(/(^|[^a-z0-9])d(?:ay)? *(\d+)|第 *(\d+) *天/g,(_,prefix,en,zh)=>{
+    days.push(Number(en||zh)-1);
+    return (prefix||'')+' ';
+  });
+  const terms=words.split(' ').filter(Boolean);
+  if(!terms.length&&!dates.length&&!days.length)return [];
+  const matches=rows.filter(r=>dates.every(d=>r.date.endsWith(d))&&days.every(d=>r.day===d)&&terms.every(s=>r.words.includes(s)));
   const rank=r=>terms.every(s=>r.name.includes(s))?0:r.stop<0?1:2;
   return terms.length?matches.sort((a,b)=>rank(a)-rank(b)):matches;
 }

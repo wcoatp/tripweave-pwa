@@ -25,6 +25,7 @@ export function translator(lang) {
 export function validateTrip(trip) {
   function check(test, path) { if (!test) throw new Error('Invalid trip field • ' + path); }
   const string = s => typeof s === 'string' && s.trim().length > 0;
+  const aliases = list => list === undefined || (Array.isArray(list) && list.every(string));
   const localized = (val, key) => check(string(val?.en) && string(val?.['zh-TW']),key);
   const image = (val, key) => check(typeof val === 'string' && /^assets\/[a-z0-9_-]+\.(svg|png|webp|jpg)$/i.test(val),key);
   check(trip && typeof trip.id === 'string' && /^[a-z0-9-]{1,60}$/.test(trip.id),'id');
@@ -46,14 +47,23 @@ export function validateTrip(trip) {
   trip.days.forEach((d,i)=>{
     const prefix = 'days['+i+'].';
     check(d?.localName===undefined || string(d.localName),prefix+'localName');
+    check(aliases(d?.aliases),prefix+'aliases');
+    if (d.cover!==undefined) image(d.cover,prefix+'cover');
+    for (const k of ['intro','connection']) if (d[k]!==undefined) localized(d[k],prefix+k);
     localized(d?.city,prefix+'city');
     localized(d?.title,prefix+'title');
     check(Array.isArray(d.stops) && d.stops.length >= 1 && d.stops.length <= 50,prefix+'stops');
     d.stops.forEach((s,j)=>{
       const key = prefix+'stops['+j+'].';
       check(s?.localName===undefined || string(s.localName),key+'localName');
+      check(aliases(s?.aliases),key+'aliases');
       localized(s?.title,key+'title');
       localized(s.text,key+'text');
+      if (['story','tip','shot','source'].some(k=>s[k]!==undefined)) {
+        for (const k of ['story','tip','shot']) localized(s[k],key+k);
+        check(string(s.source) && /^https:\/\/[^\s]+$/.test(s.source) && URL.canParse(s.source) &&
+          !new URL(s.source).username && !new URL(s.source).password,key+'source');
+      }
       image(s.image,key+'image');
       check(string(s.time) && /^([01]\d|2[0-3]):[0-5]\d$/.test(s.time) && (!j || s.time >= d.stops[j-1].time),key+'time');
       check(Number.isFinite(s.lat) && Math.abs(s.lat)<=90 && Number.isFinite(s.lng) && Math.abs(s.lng)<=180,key+'coordinates');

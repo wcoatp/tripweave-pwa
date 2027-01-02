@@ -1,0 +1,57 @@
+.tw-wallet .tw-money {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6.3rem, .55fr);
+  gap: .75rem;
+}
+.tw-wallet textarea {
+  width: 100%;
+  min-width: 0;
+  resize: vertical;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+.tw-wallet [hidden] { display: none; }
+.tw-wallet [type=file] { overflow: hidden; }
+.tw-wallet [role=status]:not(:empty) { margin-top: 12px; }
+.tw-wallet table {
+  width: 100%;
+  font-size: .92rem;
+  text-align: right;
+  background: var(--wash);
+  border-radius: 14px;
+  padding: 8px;
+  margin-bottom: 1rem;
+  border-spacing: 0;
+}
+.tw-wallet th, .tw-wallet td { padding: .32rem; line-height: 1.4; }
+.tw-wallet th:first-child { width: 25%; text-align: left; }
+.tw-wallet th { font-size: .85rem; color: var(--primary); }
+.tw-wallet tbody :is(td, th) { border-top: 1px solid var(--line); }
+.tw-wallet table, .tw-wallet .tw-item strong { font-variant-numeric: tabular-nums; }
+.tw-wallet .tw-item strong { display: block; }
+.tw-wallet [data-list=expense] { margin-top: 1rem; }
+.tw-wallet [data-list=ticket] { margin-bottom: 1rem; }
+.tw-wallet details { padding: .5rem 0; border-block-start: 1px solid var(--line); }
+.tw-wallet details:last-child { border-block-end: 1px solid var(--line); }
+.tw-wallet summary { font-weight: 700; min-height: 44px; padding-block: .55rem; }
+.tw-wallet details p { white-space: pre-wrap; color: var(--ink); }
+.tw-wallet .tw-ticket {
+  display: grid;
+  justify-items: center;
+  gap: .5rem;
+  padding: .75rem;
+  background: var(--wash);
+  color: var(--primary);
+  font-weight: 600;
+  border-radius: 12px;
+  width: 100%;
+}
+.tw-wallet .tw-ticket img { width: 100%; max-height: 100px; object-fit: contain; }
+.tw-wallet .tw-ticket[aria-expanded=true] { padding-inline: 0; }
+.tw-wallet .tw-ticket[aria-expanded=true] img { max-height: none; }
+.tw-wallet .tw-ticket-actions { display: flex; flex-wrap: wrap; gap: 0 1rem; }
+.tw-wallet [data-remove] { color: var(--accent); }
+.tw-wallet [data-csv] { gap: .4rem; }
+@media print { .tw-wallet { display: none; } }

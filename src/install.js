@@ -9,6 +9,7 @@ const indexIn = (n,list) => Number.isInteger(n) && n>=0 && n<list.length;
 function publicRoute({view,day,stop,trip,edition}) {
   if(view==='credits' && edition) return '#/credits';
   if(!['day','place','map','weather'].includes(view) || !indexIn(day,trip.days)) return '#/home';
+  if(view==='map' && indexIn(stop,trip.days[day].stops)) return '#/map/'+day+'/'+stop;
   if(view!=='place') return '#/'+view+'/'+day;
   return indexIn(stop,trip.days[day].stops) ? '#/place/'+day+'/'+stop : '#/day/'+day;
 }
@@ -88,9 +89,8 @@ export function installSteps(t,ios) {
 
 // Crop the active guide's own artwork into a browser illustration. No visitor
 // screenshot, OS branding, remote image or content from another guide is needed.
-function picture({trip,t,ios,step,url}) {
+function picture({trip,t,ios,step,url,brand}) {
   const site=esc(new URL(url).host);
-  const brand=esc(trip.brand);
   const mark='<img src="./assets/icon-192.png" alt="">';
   const button=label=>'<b class="ig-highlight">'+label+'</b>';
   const cover='<div class="ig-cover"><img alt="" src="'+esc(trip.cover)+'"><strong>'+esc(t(trip.title))+'</strong></div>';
@@ -130,9 +130,12 @@ function banner(ctx,{t,ios,step,lang,device,modal}) {
 function slide(ctx,model,url) {
   const {t,ios,step}=model;
   const s=installSteps(t,ios)[step-1];
-  return '<div class="ig-slide" data-ig-slide="'+step+'"><div class="ig-pic" aria-hidden="true">'+picture({...ctx,t,ios,step,url})+'</div>'+
+  // Match the manifest short_name shown below the installed icon.
+  const brand=esc(ctx.edition?'Central Europe':ctx.trip.brand.trim() || 'TripWeave');
+  const name=step===7 ? t(' Look for “'+brand+'”.','請找「'+brand+'」圖示。') : '';
+  return '<div class="ig-slide" data-ig-slide="'+step+'"><div class="ig-pic" aria-hidden="true">'+picture({...ctx,t,ios,step,url,brand})+'</div>'+
     '<small>'+t('Illustration','操作示意')+' · '+(ios?'Safari':'Chrome')+'</small>'+
-    '<div aria-live="polite" aria-atomic="true"><h3><span>'+step+' / 7</span> '+s.title+'</h3><p>'+s.body+'</p></div></div>';
+    '<div aria-live="polite" aria-atomic="true"><h3><span>'+step+' / 7</span> '+s.title+'</h3><p>'+s.body+name+'</p></div></div>';
 }
 
 export function installPanel(ctx,model,href) {
@@ -299,7 +302,8 @@ export function mountInstall(ctx) {
   if(activeKey && key!==activeKey) { previousPage=null;sessionChoice=undefined;arrived=false; }
   activeKey=key;
   const publicView=routes.includes(ctx.view);
-  if(publicView) previousPage={view:ctx.view,day:ctx.day,stop:ctx.stop};
+  // A map selection updates ctx.stop in place without remounting this guide.
+  if(publicView) previousPage={view:ctx.view,day:ctx.day,get stop(){return ctx.stop;}};
   const modal=ctx.view!=='install';
   const preference=sessionChoice ?? read(key);
   const installed=ctx.installed();
