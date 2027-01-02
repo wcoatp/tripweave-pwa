@@ -8,12 +8,17 @@ Open the [Portugal demo](https://wcoatp.github.io/tripweave-pwa/) on your phone.
 
 Use sample notes in the demo. Journal entries belong to that browser’s storage. A different browser, device or deployment can have a separate journal.
 
+## Start with an AI assistant
+
+Use the editable **Portugal** template for both a short itinerary and a guide like Central Europe with your own writing and artwork. In either v1.7.0 guide, **More → Build with AI** gives you instructions to paste into your AI tool. Follow [Start here](../START-HERE.md) for a two-day practice trip or the [AI walkthrough](AI_GUIDE.md) for your own. A chat assistant can help write `trip.json`. Only a built site can be hosted.
+
 ## Run your own copy
 
-Install [Node.js](https://nodejs.org/) 22.2.0 or later with npm (24 recommended). Download and extract [the v1.2.0 source](https://github.com/wcoatp/tripweave-pwa/archive/refs/tags/v1.2.0.zip), or clone the repository. Open a terminal in the folder containing `package.json`.
+Install [Node.js](https://nodejs.org/) 22.2.0 or later with npm (24 recommended). Download the [editable Starter](https://github.com/wcoatp/tripweave-pwa/releases/download/v1.7.0/tripweave-starter-v1.7.0.zip), [check its checksum](DEPLOYMENT.md#verify-one-zip) and extract it. For GitHub Actions use the [full source](https://github.com/wcoatp/tripweave-pwa/archive/refs/tags/v1.7.0.zip) or clone the repository. Open a terminal in the folder containing `package.json`.
 
 ```sh
 npm ci
+npm run check:trip
 npm run build
 npm test
 npm start
@@ -24,10 +29,10 @@ Open [the local preview](http://127.0.0.1:4173/) on the **same computer**. The [
 ### Make one change
 
 1. In [`src/trip.json`](../src/trip.json), replace the top-level `title` with `{"en":"A weekend by the river","zh-TW":"河畔週末小旅行"}`. Keep the commas between fields.
-2. Stop the preview with Ctrl+C. Run `npm run build`, `npm test` and `npm start` again.
+2. Stop the preview with Ctrl+C. Run `npm run check:trip`, `npm run build`, `npm test` and `npm start` again.
 3. Visit the preview online and check the title in **Overview** in both languages. If you still see the old guide, let the new version download, close every tab and installed window using this preview, then reopen it.
 
-Continue with [dates, stops and branding](CUSTOMIZATION.md). For a prebuilt site, use the **tripweave-pwa-v1.2.0.zip** release asset and [deployment guide](DEPLOYMENT.md).
+Continue with [dates, stops and branding](CUSTOMIZATION.md). For a prebuilt site, use the **tripweave-pwa-v1.7.0.zip** release asset and [deployment guide](DEPLOYMENT.md).
 
 | Symptom | What to check |
 | --- | --- |
@@ -44,19 +49,23 @@ Continue with [dates, stops and branding](CUSTOMIZATION.md). For a prebuilt site
 
 示範站請使用虛構筆記。筆記保存在目前瀏覽器的儲存空間，換瀏覽器、裝置或網站可能會看到另一份紀錄。
 
-### 想製作自己的行程
+### 請 AI 幫忙
 
-安裝含 npm 的 [Node.js](https://nodejs.org/) 22.2.0 以上版本（建議 24），下載並解壓縮 [v1.2.0 原始碼](https://github.com/wcoatp/tripweave-pwa/archive/refs/tags/v1.2.0.zip)，或複製程式倉庫。在有 `package.json` 的目錄開啟終端機，依序執行上方四個指令。
+精簡行程和圖文導覽都用 **MIT 葡萄牙範本**，可參考中歐的版面，搭配自己的文章和圖片。v1.7.0 兩版都能到「更多 → 用 AI 做旅遊 App」複製指令，貼到自己的 AI 工具。可以[先練習兩天四站](../START-HERE.md)，也能直接照[教學](AI_GUIDE.zh-TW.md)換成自己的旅程。一般聊天能協助寫出 `trip.json`，還要經過建置才能架站。
+
+### 在電腦上動手做
+
+安裝含 npm 的 [Node.js](https://nodejs.org/) 22.2.0 以上版本（建議 24），下載 [Starter 可編輯範本](https://github.com/wcoatp/tripweave-pwa/releases/download/v1.7.0/tripweave-starter-v1.7.0.zip)，[核對檔案](DEPLOYMENT.md#核對下載檔)後解壓縮。想使用 GitHub Actions，請選[完整原始碼](https://github.com/wcoatp/tripweave-pwa/archive/refs/tags/v1.7.0.zip)或複製程式倉庫。在有 `package.json` 的目錄開啟終端機，依序執行[上方五個指令](#run-your-own-copy)。
 
 在**同一台電腦**開啟[本機預覽](http://127.0.0.1:4173/)。另有[子路徑預覽](http://127.0.0.1:4173/tripweave-pwa/)可模擬 GitHub Pages 的目錄結構。確認封面、每日清單和景點頁都能顯示。本機伺服器僅接受這台電腦的連線，手機實測請使用[自己架設的 HTTPS 網站](DEPLOYMENT.md)。
 
 ### 先改一次標題
 
 1. 開啟 [`src/trip.json`](../src/trip.json)，將最外層的 `title` 值換成 `{"en":"A weekend by the river","zh-TW":"河畔週末小旅行"}`，保留欄位間的逗號。
-2. 按 Ctrl+C 停止預覽，再依序執行 `npm run build`、`npm test`、`npm start`。
+2. 按 Ctrl+C 停止預覽，再依序執行 `npm run check:trip`、`npm run build`、`npm test`、`npm start`。
 3. 連線開啟預覽，在「總覽」切換語言核對標題。若仍顯示舊版，等新版下載完成，關閉所有開著這份預覽的分頁與已安裝 App 視窗，再重新開啟。
 
-接著可調整[日期、景點與品牌](CUSTOMIZATION.md)。若要直接架站，可下載正式發布附件 **tripweave-pwa-v1.2.0.zip**，並參閱[部署說明](DEPLOYMENT.md)。
+接著可調整[日期、景點與品牌](CUSTOMIZATION.md)。若要直接架設葡萄牙範例，請選部署包 **tripweave-pwa-v1.7.0.zip**，並參閱[部署說明](DEPLOYMENT.md)。
 
 | 遇到的狀況 | 建議檢查 |
 | --- | --- |

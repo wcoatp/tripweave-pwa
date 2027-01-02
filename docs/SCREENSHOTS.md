@@ -1,4 +1,4 @@
-# Central Europe · 中歐旗艦展示 v1.2.0
+# Central Europe · 中歐旗艦展示 v1.7.0
 
 [Open the showcase · 體驗中歐版](https://wcoatp.github.io/tripweave-pwa/central-europe/) · [Credits and terms · 影像來源與授權](../THIRD_PARTY_NOTICES.md)
 
@@ -27,7 +27,26 @@ The installation panels use the guide’s actual cover and illustrative browser 
 | LINE · Android | [<img alt="LINE · Android en" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-android-install.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-android-install.png) | [<img alt="LINE · Android zh-TW" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-android-install.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-android-install.png) |
 | Chrome · 選單 | [<img alt="Chrome · 選單 en" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-android-step4.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-android-step4.png) | [<img alt="Chrome · 選單 zh-TW" src="https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-android-step4.png" width="215">](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-android-step4.png) |
 
-## Portugal · 葡萄牙開源版 v1.0.0
+## Travel tools and Portugal · 旅途工具與葡萄牙範例
+
+The release workflow captures these ten views per language in a clean browser profile with fictional data. The archive below preserves the original layout.
+
+發布驗收會使用全新的瀏覽器設定檔和示範資料，為每種語言擷取以下十個畫面。下方另保留最初版本的介面。
+
+| View · 畫面 | English | 繁中 |
+| --- | --- | --- |
+| A closer look · 多看一點 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-article.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-article.png) |
+| Trip checklist · 行前與住宿 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-checklist.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-checklist.png) |
+| Expenses · 支出 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-wallet.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-wallet.png) |
+| Memories · 回憶與備份 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-backup.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-backup.png) |
+| Portugal · 葡萄牙總覽 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-portugal-home.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-portugal-home.png) |
+| Itinerary · 行程 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-portugal-day.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-portugal-day.png) |
+| Place · 景點 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-portugal-place.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-portugal-place.png) |
+| Route · 路線 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-portugal-map.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-portugal-map.png) |
+| Checklist · 行李 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-portugal-kit.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-portugal-kit.png) |
+| More · 更多 | [English PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/en-portugal-more.png) | [繁中 PNG](https://wcoatp.github.io/tripweave-pwa/central-europe/screens/zh-TW-portugal-more.png) |
+
+## Portugal archive · 葡萄牙開源版存檔 v1.0.0
 
 ### A trip in 12 screens · 十二個旅行畫面
 
